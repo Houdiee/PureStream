@@ -222,6 +222,23 @@ Every test command, with what it needs and how long it takes, is in `docs/testin
 another port (e.g. 8091) with a scratch database, leaving your own API on 8080. Stop test servers by PID only, and
 leave your Postgres container running.
 
+## Releasing
+
+Only the extension has versions. The API and the website deploy from `main`; what they keep is the contract with every
+extension version still installed (`docs/api.md`, _The contract with the extension_).
+
+1. **The version** is in `extension/package.json` (WXT puts it in the manifest): 1 to 4 numbers, no suffix, higher than
+   the last upload, which every store requires. The middle number for features, the last for fixes. The example
+   requests in `api/cmd/api/testdata/contract.json` carry it too.
+2. **The checks** (_Setup and checks_), all three.
+3. **The zips:** `cd extension && pnpm run zip && pnpm run zip:firefox` writes `.output/purestream-extension-<version>-`
+   `chrome.zip` (the Chrome Web Store and Edge Add-ons), `-firefox.zip` and `-sources.zip` (addons.mozilla.org asks for
+   the source, built as this file's setup says). They're built where `pnpm run dev` writes, replacing the dev build
+   until the dev server builds again.
+4. **Tag and release:** the commit tagged `v<version>`, and a GitHub Release with short notes and the three zips.
+5. **The stores:** each upload is reviewed, with the listing text and images in `website/store/` (`docs/website.md`).
+   Browsers then update on their own schedule.
+
 ## Roadmap
 
 1. **Optional accounts that claim the anonymous ID** (lower priority): never required to report; for keeping reports
