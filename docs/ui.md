@@ -208,7 +208,7 @@ under it, [No] [Not sure] [Yes], with Adjust, 8 s.
   the right over the main view, which drifts left and dims; the back button (‹) slides it out. The popup always opens
   on the main view.
 - **Size:** the main view's, fixed: Settings covers exactly that and scrolls under its header, so the popup never
-  resizes between them. As wide as its widest line plus a 24 px gap before each row's control (`w-max`, `gap-6`; the
+  resizes between them. As wide as its widest line plus a 12 px gap before each row's control (`w-max`, `gap-3`; the
   window sizes to it). What was read from the page is cut to fit instead (`contain: inline-size`), so a long title
   doesn't widen it.
 - **The on/off switch** in the main view's top right corner, not in Settings, labelled ON / OFF so it isn't taken for a setting (`config.enabled`):

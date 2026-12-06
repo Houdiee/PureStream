@@ -31,7 +31,7 @@ const SupportLink = () => (
 const BUG_REPORT_URL = "https://github.com/Houdiee/PureStream/issues/new?template=bug_report.yml";
 
 // A row of a settings group, as in iOS Settings.
-const ROW = "flex w-full items-center justify-between gap-6 px-3 py-2.5 text-left";
+const ROW = "flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left";
 
 const Group = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="flex flex-col gap-1.5">

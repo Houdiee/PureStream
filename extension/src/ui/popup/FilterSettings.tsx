@@ -36,7 +36,7 @@ const FilterRow = ({
   muted: boolean;
   onToggleMute: () => void;
 }) => (
-  <div className="flex items-center justify-between gap-6">
+  <div className="flex items-center justify-between gap-3">
     <div className="flex min-w-0 flex-col">
       <span className="flex items-center gap-1.5 text-xs font-medium text-white">
         <span className={`size-2 shrink-0 rounded-full ${SEVERITY_DOT[severity]}`} />
