@@ -18,8 +18,8 @@ for.
   implied sex"), 3 Explicit ("Nudity or sex shown", partial nudity included). No gore category: interrupting fight
   scenes is usually the wrong call.
 - **Per severity, the viewer picks an action:** Skip, Blur, Blackout or Nothing, each optionally muted.
-- **Cross-browser:** a Chromium build (MV3), for the Chrome Web Store and the Edge Add-ons store and run as it is by
-  Brave, Opera, Vivaldi and Arc, and a Firefox build (MV2). Every feature works in both.
+- **Cross-browser:** a Chromium build (MV3) on the Chrome Web Store, which Edge, Brave, Opera, Vivaldi and Arc
+  install from too, and a Firefox build (MV2). Every feature works in both.
 - **Not released yet:** no production API, website or store listing (_Known gaps_).
 
 ## The docs
@@ -232,7 +232,7 @@ extension version still installed (`docs/api.md`, _The contract with the extensi
    requests in `api/cmd/api/testdata/contract.json` carry it too.
 2. **The checks** (_Setup and checks_), all three.
 3. **The zips:** `cd extension && pnpm run zip && pnpm run zip:firefox` writes `.output/purestream-extension-<version>-`
-   `chrome.zip` (the Chrome Web Store and Edge Add-ons), `-firefox.zip` and `-sources.zip` (addons.mozilla.org asks for
+   `chrome.zip` (the Chrome Web Store), `-firefox.zip` and `-sources.zip` (addons.mozilla.org asks for
    the source, built as this file's setup says). They're built where `pnpm run dev` writes, replacing the dev build
    until the dev server builds again.
 4. **Tag and release:** the commit tagged `v<version>`, and a GitHub Release with short notes and the three zips.

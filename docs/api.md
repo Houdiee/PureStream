@@ -181,6 +181,14 @@ in `migrations.sum` and this doc. Earlier migrations keep the old name, indexes 
 never sees column names. That's one release when the host stops the old server before starting the new one, and three
 when deploys overlap.
 
+## Backups
+
+The reports are the project's lasting value. Railway keeps them (Pro plan, the Postgres service's Backups tab):
+
+- **Point-in-time recovery:** the database can be rewound to any minute in about the last four weeks. A restore creates
+  a new Postgres service beside the old one; point the API's `DATABASE_URL` at it.
+- **Scheduled backups** of the database's volume, daily, restored in place.
+
 ## The contract with the extension
 
 The extension and the API share no code. **Change both sides in the same piece of work.**

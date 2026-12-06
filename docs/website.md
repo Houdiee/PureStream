@@ -30,14 +30,14 @@ The landing page, in order:
 ```
 index.html        every section, including the extension's UI copied in HTML: the popup, the toasts, the report panel, the scene manager
 src/style.css     Tailwind and the fonts (Inter, Inter Tight for headings, IBM Plex Mono for timecodes), the extension's glass (`surface`), its popup page, cards and controls (`popup-page`, `ui-card`, `ui-control`), the scene photos (`scene-hero`, `scene-skip`, `scene-blur`, `scene-question`), a frame's darkened foot (`frame-foot`), a soft light behind a panel (`stand`), the logos' strip (`marquee`)
-src/main.ts       the visitor's browser gets the white store button (Edge's replaces Chrome's on Edge: same Chrome build, its own store), in each `data-downloads` group; the severity example's buttons (`data-choice`), one pressed per severity
+src/main.ts       the visitor's browser gets the white store button (Firefox's on Firefox, Chrome's everywhere else), in each `data-downloads` group; the severity example's buttons (`data-choice`), one pressed per severity
 share/index.html  the share page, served at /share/: a shared title, its scenes, how to add them (in PureStream's scene manager), Copy link, and the store buttons
 src/share.ts      reads the link to show it (nothing after the `#`: the homepage); Copy link (a tick for 1.5 s); another link pasted over it reloads the page
 donate/index.html the donate page, served at /donate/ (_Donations_)
 src/donate.ts     the choices and the button: it asks /api/checkout for a checkout and goes there; it also asks it for the mode (the TEST MODE badge) and the customer portal's link, so the page always matches the key in use
 worker/index.ts   the Worker: /api/checkout to the checkout, every other address to the built site (wrangler.jsonc: dist/, its 404 page, the slash added to /share, public/_headers)
 worker/checkout.ts  GET /api/checkout { mode, manage } from the Stripe settings; POST /api/checkout { often, cents }: checks them (once or monthly, $1–1,000 AUD, the site's own page only), starts a Stripe Checkout in AUD (one-time with a Donate button, or monthly) for the donation product, with Managed Payments off (it refuses donations), and answers its url; back to /donate/?thanks
-store/            the store listings (not deployed; the Chrome Web Store, Edge Add-ons and addons.mozilla.org ask for the same): listing.md has the text for every dashboard field; index.html lays out five 1280×800 screenshots, the 440×280 promo tile, the 1400×560 marquee and the 1200×630 link preview, store.ts copies in the landing page's UI (its `data-shot` pieces), `bash store/render.sh` (with `pnpm run dev` running) saves them to store/images/, the link preview to public/og.png
+store/            the store listings (not deployed; the Chrome Web Store and addons.mozilla.org ask for the same): listing.md has the text for every dashboard field; index.html lays out five 1280×800 screenshots, the 440×280 promo tile, the 1400×560 marquee and the 1200×630 link preview, store.ts copies in the landing page's UI (its `data-shot` pieces), `bash store/render.sh` (with `pnpm run dev` running) saves them to store/images/, the link preview to public/og.png
 public/logos/     the services' wordmarks, from Wikimedia Commons (public-domain artwork, still trademarks), in their own colours; black or navy parts (Apple TV, HBO Max, Disney+'s lettering) made white, as those brands do on dark backgrounds
 public/scenes/    the four scene photos (_The UI copies and the photos_)
 public/og.png     the link preview every page names in og:image (rendered from store/, above)
@@ -129,7 +129,7 @@ names, same sizes), then `bash store/render.sh` again, for the store images and 
 
 - **The header** on every page: Questions, Donate, GitHub, and "Get PureStream", which goes to the landing page's
   closing band (`#install`), whose store buttons suit the visitor's browser (a fixed "Add to Chrome" would be wrong for
-  Firefox and Edge). "Donate" in the header and the footer, since "Support" reads as a support team.
+  Firefox). "Donate" in the header and the footer, since "Support" reads as a support team.
 - **Donations are voluntary support, never a purchase:** "support" and "donate", never "buy" or "get"; no perks in
   return (perks would make them sales, with VAT abroad); no coffee themes. The page says they aren't tax-deductible.
   Paid features or perks would need a merchant of record (Polar, Paddle) instead of plain Stripe.
@@ -163,7 +163,7 @@ names, same sizes), then `bash store/render.sh` again, for the store images and 
 ## Known issues
 
 - **The store links are placeholders** (`href="#"` on the `data-store` buttons: twice in `index.html`, the hero and the
-  closing band, and in `share/index.html`): put in the Chrome Web Store, addons.mozilla.org and Edge Add-ons addresses
+  closing band, and in `share/index.html`): put in the Chrome Web Store and addons.mozilla.org addresses
   once the listings exist.
 - **The supported sites are listed by hand,** in `index.html` and in the README's strip of their logos
   (`docs/images/works-on.png`: the logos in `public/logos/` on a dark strip like the landing page's, 960 × 96 px with a

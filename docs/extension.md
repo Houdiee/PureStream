@@ -51,7 +51,7 @@ src/
   url.ts               API_URL, SITE_URL and DONATE_URL, picked by build: this machine in dev builds, the deployed ones in release
 
   api/                 client.ts (fetch to the API with the reporter ID and the extension's version, FetchError), listings.ts (apiHandlers: GET_SEGMENTS, PUT_REPORTS), reporter-id.ts
-  background/          the background's own: storage-migrations.ts (what's stored, brought to this version's format on update: _Storage and updates_), theme-icon.ts (the toolbar icon by the browser's theme on Chromium: watchTheme, showThemeIcon: _The toolbar icon_)
+  background/          the background's own: theme-icon.ts (the toolbar icon by the browser's theme on Chromium: watchTheme, showThemeIcon: _The toolbar icon_)
   platforms/           platform.ts (the Platform interface, readListing and helpers, PlatformErr), one adapter per site, index.ts (PLATFORMS, getPlatform), main-world.ts
   session/             session.ts (state + teardown), video-monitor.ts (polling), controller.ts (what a read means, activating), listing-rules.ts (pure rules), tab-messages.ts (the popup's requests), donation.ts (the occasional donation ask: counts titles watched, asks every TITLES_PER_ASK)
   scenes/              scene-store.ts (the episode's scenes: holds them, saves what changed), scene-rules.ts (its pure rules: what applies, the rows, every edit), segment.ts (Segment, origin), personal-reports.ts (browser storage)
@@ -308,7 +308,6 @@ saves what changed.
 | `local:debugLogs`                                                                                                               | the background only | the last 2000 log entries, cleared on every install, update or reload (in dev, every rebuild)                                                                                      |
 | `local:personalReports:show:<platform>:<title>:<season>:<episode>` / `…:movie:<title>`, the title normalized (`normalizeTitle`) | the content script  | `PersonalReports` `{ upvotes, downvotes, off, overrides, link }`; removed when empty (a link's set is kept); a show stays on its site                                              |
 | `local:donation`                                                                                                                | the content script  | the donation ask's count (`docs/ui.md`, _Donations_)                                                                                                                               |
-| `local:storageVersion`                                                                                                          | the background      | the format of what's stored (_Storage and updates_)                                                                                                                                |
 
 - **Config** is read with `loadConfig` (each missing field and severity gets its default; unreadable storage gives the
   defaults, which filter the most) and written with `saveConfig`.
@@ -319,31 +318,17 @@ saves what changed.
 
 ### Storage and updates
 
-`background/storage-migrations.ts`. Once released, an update must still read what older versions stored. Reading already merges
-over defaults (`loadConfig`, `loadPersonalReports`), so **adding a field needs nothing**. Renaming, re-meaning or
-re-keying does.
+Once released, an update must still read what older versions stored. Reading merges over defaults (`loadConfig`,
+`loadPersonalReports`), so **adding a field needs nothing**. Renaming, re-meaning or re-keying does:
 
-- **The hook:** `local:storageVersion`, and `STORAGE_STEPS`, an ordered list empty at the first release (its format is
-  version 1).
-- **The background runs `migrateStorage`** from `onInstalled`, and as an update at every start (one run at a time), so a
-  step the browser cut short finishes without waiting for the next update. An install records the latest version; an
-  update runs every step past the recorded one, recording after each (none recorded is version 1).
-- **A step** must be safe to run twice, keeps the old data readable until it's done (write the new, then remove the
-  old), since a page opened just after an update may read storage first, and is added with its case in
-  `tests/background/storage-migrations.test.ts`.
-- **Synced data** (`sync:config`, `sync:reporterId`) **never gets a step.** A user's other browsers may run an older
-  version for days, and would read a rewritten value as missing.
-
-The three cases:
-
-- **A local field renamed** (`off` to `switchedOff` in every "Just me" set): a step rewrites each
-  `local:personalReports:*` value in one write, skipping one already done; `loadPersonalReports` also reads the old name
-  for a release.
-- **A synced setting renamed** (`promptsEnabled` to `feedbackPrompts`): no step. Add the new field, read
-  `new ?? old ?? default`, and write both until no older version is installed.
-- **"Just me" sets re-keyed** (title reading or normalising changed, so every key built from a title moved): a step
-  recomputes each key, merges two that now meet, and writes the new key before removing the old. Without it, viewers
-  silently lose their "Just me" scenes.
+- **A field renamed:** read the new name, falling back to the old (`new ?? old ?? default`), and write the new. For synced
+  data (`sync:config`, `sync:reporterId`) write both names until no older version is installed: a user's other browsers
+  may run an older version for days.
+- **"Just me" sets re-keyed** (title reading or normalising changed, so every key built from a title moved): look up the
+  new key, falling back to the old one, and save under the new. Without it, viewers silently lose their "Just me"
+  scenes.
+- **A change that needs everything converted at once** gets a conversion step, run by the background on update. Every
+  install so far is on the first format (1.0.0 recorded `local:storageVersion` as 1; none recorded means the same).
 
 Share links are never migrated: `v: 1` stays readable forever, and a new format is `v: 2` beside it.
 

@@ -1,8 +1,9 @@
 # Store listing
 
-The text for the Chrome Web Store (and addons.mozilla.org and Microsoft Edge Add-ons, which ask for the same; Edge takes the same zip as Chrome, `pnpm run zip`). Paste each part into
+The text for the Chrome Web Store (and addons.mozilla.org, which asks for the same). Paste each part into
 the dashboard field it names. It follows the website's conventions (`docs/website.md`, _Conventions_): what the viewer gets,
-never a claim that every title is filtered, no audience claims.
+never a claim that every title is filtered, no audience claims, and no list of the services' names (the Chrome Web Store
+rejected one as keyword spam): the website lists them.
 
 ## Name
 
@@ -10,7 +11,8 @@ PureStream
 
 ## Summary (132 characters at most)
 
-Censors sexual content in any show or movie on Netflix, Prime Video, HBO Max, Disney+ and more.
+Censors sexual content in shows and movies on popular streaming sites: skip, blur or black out each scene, by your own
+rules.
 
 ## Description
 
@@ -35,13 +37,12 @@ SHARE WHAT YOU'VE SCREENED
 Copy a link to the scenes filtered in a title and send it to anyone. They paste it into PureStream while watching,
 and get exactly the scenes you checked.
 
-WORKS ON
-Netflix, Prime Video, HBO Max, Paramount+, Disney+, Crunchyroll and Apple TV, in Chrome, Edge and Firefox.
+The supported streaming sites are listed at purestream.dev.
 
 Free, with no account. PureStream filters the scenes viewers have reported: a title nobody has reported yet
 plays as it is until someone marks its scenes.
 
-PureStream isn't affiliated with any of the streaming services named here.
+PureStream isn't affiliated with any streaming service.
 
 ## Category
 
@@ -65,7 +66,7 @@ blacking it out.
   logs, in the browser.
 - **scripting:** Reads the playing title and the player's position on streaming sites whose player can only
   be read from the page itself, to filter at the right moment.
-- **offscreen** (Chrome and Edge only): Reads whether the browser uses a light or dark theme, to show the
+- **offscreen** (the Chrome build only): Reads whether the browser uses a light or dark theme, to show the
   toolbar icon that suits it.
 - **Host permissions (the streaming sites):** Detects what's playing and skips, blurs or blacks out its
   reported scenes on those sites only.
