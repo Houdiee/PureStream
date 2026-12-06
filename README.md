@@ -65,7 +65,7 @@ Load unpacked), and open a supported site. `pnpm run dev:firefox` runs it in Fir
 
 ## Contributing
 
-Bugs and ideas go in the [issues](https://github.com/Houdiee/PureStream/issues); the popup's "Report a bug" (in Settings) opens one.
+Bugs and ideas go in the [issues](https://github.com/Houdiee/PureStream/issues); "Report a bug" in the popup's Settings opens one.
 Before a pull request, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## License
