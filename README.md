@@ -13,7 +13,6 @@
 <p align="center">
   <a href="https://purestream.dev"><img src="https://img.shields.io/badge/website-purestream.dev-22c55e.svg" alt="Website: purestream.dev"></a>
   <img src="https://img.shields.io/badge/Chrome-MV3-4285F4.svg" alt="Chrome">
-  <img src="https://img.shields.io/badge/Edge-MV3-0078D7.svg" alt="Edge">
   <img src="https://img.shields.io/badge/Firefox-140%2B-FF7139.svg" alt="Firefox 140+">
 </p>
 
@@ -37,8 +36,8 @@ already use. Free, with no account.
 
 ## Install
 
-Coming to the Chrome Web Store, Firefox Add-ons and Microsoft Edge Add-ons, linked from
-[purestream.dev](https://purestream.dev). Brave, Opera, Vivaldi and Arc use the Chrome Web Store.
+Coming to the Chrome Web Store and Firefox Add-ons, linked from [purestream.dev](https://purestream.dev). Edge, Brave,
+Opera, Vivaldi and Arc use the Chrome Web Store.
 
 ## Development
 
