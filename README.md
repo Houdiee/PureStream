@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <img src="website/store/images/promo-marquee.png" alt="A scene blurred on a streaming site, with PureStream's popup open" width="100%">
+  <img src="store/images/promo-marquee.png" alt="A scene blurred on a streaming site, with PureStream's popup open" width="100%">
 </p>
 
 A browser extension that skips, blurs or blacks out sexual scenes in shows and movies, on the streaming sites you
