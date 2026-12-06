@@ -14,8 +14,10 @@ export type Config = {
   // Off: PureStream does nothing on any tab until it's turned on again.
   enabled: boolean;
   severities: Record<Severity, SeveritySetting>;
-  // Only in settings, not on the prompt, so turning prompts off is never a reflexive tap.
+  // The question after a scene, and the skip question. Only in settings, not on the questions, so turning one off is
+  // never a reflexive tap.
   promptsEnabled: boolean;
+  skipPromptsEnabled: boolean;
   // Off = only the viewer's own reports apply.
   communityReportsEnabled: boolean;
 };
@@ -28,6 +30,7 @@ const defaultConfig: Config = {
     3: { action: "Skip", mute: false },
   },
   promptsEnabled: true,
+  skipPromptsEnabled: true,
   communityReportsEnabled: true,
 };
 
@@ -38,7 +41,13 @@ type StoredConfig = Partial<Omit<Config, "severities">> & { severities?: Partial
 // Per field and per severity, so a field missing from storage gets its default.
 const withDefaults = (stored: StoredConfig | null): Config => {
   const severity = (s: Severity) => ({ ...defaultConfig.severities[s], ...stored?.severities?.[s] });
-  return { ...defaultConfig, ...stored, severities: { 1: severity(1), 2: severity(2), 3: severity(3) } };
+  return {
+    ...defaultConfig,
+    ...stored,
+    // 1.0.0 had one switch for both questions.
+    skipPromptsEnabled: stored?.skipPromptsEnabled ?? stored?.promptsEnabled ?? true,
+    severities: { 1: severity(1), 2: severity(2), 3: severity(3) },
+  };
 };
 
 // Unreadable storage falls back to the defaults, which filter the most.

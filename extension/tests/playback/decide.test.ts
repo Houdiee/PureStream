@@ -18,6 +18,7 @@ const base: Config = {
   severities: { 1: { action: "Blur", mute: false }, 2: { action: "Blur", mute: false }, 3: { action: "Skip", mute: false } },
   enabled: true,
   promptsEnabled: true,
+  skipPromptsEnabled: true,
   communityReportsEnabled: true,
 };
 const config = (changes: Partial<Config> = {}): Config => ({ ...base, ...changes });

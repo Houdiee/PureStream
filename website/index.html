@@ -54,7 +54,7 @@
           </p>
           <!-- The visitor's browser gets the white button (main.ts); without JavaScript, Chrome's. -->
           <div class="mt-8">
-            <div data-downloads class="flex flex-col gap-2.5 sm:flex-row items-center sm:items-start lg:justify-start">
+            <div data-downloads class="flex flex-col items-center gap-2.5 sm:flex-row sm:justify-center lg:justify-start">
               <a
                 data-store="chrome"
                 href="#"
@@ -719,8 +719,9 @@
             </svg>
             <ul class="mt-4 grid w-full grid-cols-3 gap-y-3 sm:mt-0 sm:grid-cols-6">
               <li class="flex flex-col items-center gap-2.5 pt-3">
-                <img src="/logos/primevideo.svg" alt="Prime Video" class="h-[18px] w-auto max-w-[86%]" /><span
-                  class="flex items-center gap-1.5 text-[11.5px] text-white/55"
+                <span class="flex h-7 w-full items-center justify-center"
+                  ><img src="/logos/primevideo.svg" alt="Prime Video" class="h-[18px] w-auto max-w-[86%]" /></span
+                ><span class="flex items-center gap-1.5 text-[11.5px] text-white/55"
                   ><svg
                     class="size-[11px] text-emerald-400"
                     viewBox="0 0 12 12"
@@ -734,8 +735,9 @@
                 >
               </li>
               <li class="flex flex-col items-center gap-2.5 pt-3">
-                <img src="/logos/hbomax.svg" alt="HBO Max" class="h-[18px] w-auto max-w-[86%]" /><span
-                  class="flex items-center gap-1.5 text-[11.5px] text-white/55"
+                <span class="flex h-7 w-full items-center justify-center"
+                  ><img src="/logos/hbomax.svg" alt="HBO Max" class="h-[22px] w-auto max-w-[86%]" /></span
+                ><span class="flex items-center gap-1.5 text-[11.5px] text-white/55"
                   ><svg
                     class="size-[11px] text-emerald-400"
                     viewBox="0 0 12 12"
@@ -749,8 +751,9 @@
                 >
               </li>
               <li class="flex flex-col items-center gap-2.5 pt-3">
-                <img src="/logos/paramountplus.svg" alt="Paramount+" class="h-[15px] w-auto max-w-[86%]" /><span
-                  class="flex items-center gap-1.5 text-[11.5px] text-white/55"
+                <span class="flex h-7 w-full items-center justify-center"
+                  ><img src="/logos/paramountplus.svg" alt="Paramount+" class="h-[16px] w-auto max-w-[86%]" /></span
+                ><span class="flex items-center gap-1.5 text-[11.5px] text-white/55"
                   ><svg
                     class="size-[11px] text-emerald-400"
                     viewBox="0 0 12 12"
@@ -764,8 +767,9 @@
                 >
               </li>
               <li class="flex flex-col items-center gap-2.5 pt-3">
-                <img src="/logos/disneyplus.svg" alt="Disney+" class="h-[26px] w-auto max-w-[86%]" /><span
-                  class="flex items-center gap-1.5 text-[11.5px] text-white/55"
+                <span class="flex h-7 w-full items-center justify-center"
+                  ><img src="/logos/disneyplus.svg" alt="Disney+" class="h-[26px] w-auto max-w-[86%]" /></span
+                ><span class="flex items-center gap-1.5 text-[11.5px] text-white/55"
                   ><svg
                     class="size-[11px] text-emerald-400"
                     viewBox="0 0 12 12"
@@ -779,8 +783,9 @@
                 >
               </li>
               <li class="flex flex-col items-center gap-2.5 pt-3">
-                <img src="/logos/crunchyroll.svg" alt="Crunchyroll" class="h-[15px] w-auto max-w-[86%]" /><span
-                  class="flex items-center gap-1.5 text-[11.5px] text-white/55"
+                <span class="flex h-7 w-full items-center justify-center"
+                  ><img src="/logos/crunchyroll.svg" alt="Crunchyroll" class="h-[13px] w-auto max-w-[86%]" /></span
+                ><span class="flex items-center gap-1.5 text-[11.5px] text-white/55"
                   ><svg
                     class="size-[11px] text-emerald-400"
                     viewBox="0 0 12 12"
@@ -794,8 +799,9 @@
                 >
               </li>
               <li class="flex flex-col items-center gap-2.5 pt-3">
-                <img src="/logos/appletv.svg" alt="Apple TV" class="h-[18px] w-auto max-w-[86%]" /><span
-                  class="flex items-center gap-1.5 text-[11.5px] text-white/55"
+                <span class="flex h-7 w-full items-center justify-center"
+                  ><img src="/logos/appletv.svg" alt="Apple TV" class="h-[20px] w-auto max-w-[86%]" /></span
+                ><span class="flex items-center gap-1.5 text-[11.5px] text-white/55"
                   ><svg
                     class="size-[11px] text-emerald-400"
                     viewBox="0 0 12 12"
@@ -949,15 +955,18 @@
               <div class="surface flex w-[88%] max-w-md flex-col gap-2.5 rounded-2xl p-4 text-xs" aria-hidden="true">
                 <span class="text-[11px] tracking-[0.1em] text-white/55 uppercase">From a link</span>
                 <span class="text-sm font-medium">Night Harbor · S2 E5</span>
-                <span class="flex items-center gap-3">
-                  <span class="font-medium">3 scenes</span>
+                <!-- One row as in the extension; on a narrow screen the buttons take their own line. -->
+                <span class="flex flex-wrap items-center gap-x-3 gap-y-2.5">
+                  <span class="font-medium whitespace-nowrap">3 scenes</span>
                   <span class="flex flex-1 gap-2.5 text-white/75 tabular-nums">
                     <span class="flex items-center gap-1"><span class="size-2 rounded-full bg-red-500"></span>1</span>
                     <span class="flex items-center gap-1"><span class="size-2 rounded-full bg-orange-500"></span>1</span>
                     <span class="flex items-center gap-1"><span class="size-2 rounded-full bg-yellow-300"></span>1</span>
                   </span>
-                  <span class="ui-control">Cancel</span>
-                  <span class="flex h-7 items-center rounded-md bg-white px-2.5 text-xs font-medium text-black">Use these scenes</span>
+                  <span class="ml-auto flex gap-2 whitespace-nowrap">
+                    <span class="ui-control">Cancel</span>
+                    <span class="flex h-7 items-center rounded-md bg-white px-2.5 text-xs font-medium text-black">Use these scenes</span>
+                  </span>
                 </span>
               </div>
             </div>

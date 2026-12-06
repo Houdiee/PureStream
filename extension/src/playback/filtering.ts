@@ -125,7 +125,7 @@ export const startFiltering = ({ video, platform, context, scenes, onOff }: Filt
     canAsk: (skip, extending) =>
       !stopped &&
       !suspended &&
-      currentConfig().promptsEnabled &&
+      currentConfig().skipPromptsEnabled &&
       !adPlaying(platform) &&
       content.now() !== null &&
       currentPanel() === null &&
@@ -455,7 +455,10 @@ export const startFiltering = ({ video, platform, context, scenes, onOff }: Filt
     },
 
     configChanged: () => {
-      if (!currentConfig().promptsEnabled) toast.closeQuestion();
+      // One question at a time: the one open is the skip question while it's asking.
+      const { promptsEnabled, skipPromptsEnabled } = currentConfig();
+      if (!skipPromptsEnabled) skips.close();
+      if (!promptsEnabled && !skips.asking()) toast.closeQuestion();
       refresh();
     },
   };

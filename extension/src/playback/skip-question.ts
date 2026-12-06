@@ -78,5 +78,11 @@ export const createSkipWatch = ({ ask, canAsk }: { ask: (skip: Skip) => SkipAsk;
       skip = null;
       asked = null;
     },
+    close: () => {
+      asked?.close();
+      skip = null;
+      asked = null;
+    },
+    asking: () => !!asked?.open(),
   };
 };

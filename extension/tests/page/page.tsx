@@ -227,8 +227,9 @@ export const createPage = async ({ community = [] as Range[], readable = true, f
     // The viewer changes a severity's action in the popup.
     setAction: (severity: Severity, setting: SeveritySetting) =>
       act(() => updateConfig((config) => ({ ...config, severities: { ...config.severities, [severity]: setting } }))),
-    // The popup's "Feedback prompts" switch.
+    // The popup's switches for the question after a scene, and for the skip question.
     setPrompts: (promptsEnabled: boolean) => act(() => updateConfig((config) => ({ ...config, promptsEnabled }))),
+    setSkipPrompts: (skipPromptsEnabled: boolean) => act(() => updateConfig((config) => ({ ...config, skipPromptsEnabled }))),
     // The popup's on/off switch.
     setEnabled: (enabled: boolean) => act(() => updateConfig((config) => ({ ...config, enabled }))),
     // The page goes: PureStream stops as on an extension reload, and its key listener answers no more.

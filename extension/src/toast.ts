@@ -158,7 +158,7 @@ export const toast = {
   isOpen: (id: string) => contents.has(id),
   anyOpen: () => contents.size > 0,
 
-  // Feedback prompts were turned off.
+  // Its switch was turned off.
   closeQuestion: () => {
     if (openQuestionId) toast.close(openQuestionId);
   },

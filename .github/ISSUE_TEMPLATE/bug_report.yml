@@ -1,5 +1,5 @@
 name: Bug report
-description: Something PureStream did wrong while you watched (the popup's bug button opens this).
+description: Something PureStream did wrong while you watched (the popup's "Report a bug" opens this).
 labels: ["bug"]
 body:
   - type: markdown

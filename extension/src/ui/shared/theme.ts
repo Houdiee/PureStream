@@ -41,12 +41,10 @@ export const OPTION_OFF = "bg-white/[0.04] text-white/75 hover:bg-white/[0.08] h
 // How long a copy button shows its tick.
 export const COPIED_MS = 1500;
 
-// An unfilled icon button at the control height, with no hover text colour: a button adds exactly one, since
-// with two the stylesheet's order decides, not the class order (live: a red hover never showed).
-export const ICON_BUTTON_BASE =
-  "flex size-7 shrink-0 items-center justify-center rounded-md text-white/55 transition-colors hover:bg-white/10";
-// An icon button that turns white on hover: closing a panel or toast, the scene manager's link buttons.
-export const ICON_BUTTON = `${ICON_BUTTON_BASE} hover:text-white`;
+// An unfilled icon button at the control height that turns white on hover: closing a panel or toast, the scene
+// manager's link buttons, the popup's back button.
+export const ICON_BUTTON =
+  "flex size-7 shrink-0 items-center justify-center rounded-md text-white/55 transition-colors hover:bg-white/10 hover:text-white";
 
 // A small label on a row ("Yours").
 export const TAG = "shrink-0 rounded bg-white/[0.08] px-1 py-px text-3xs text-white/75";

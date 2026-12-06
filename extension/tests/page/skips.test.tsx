@@ -220,16 +220,28 @@ describe("the skip question", () => {
     expect(page.text()).not.toContain(QUESTION);
   });
 
-  it("doesn't ask with Feedback prompts off, nor about a jump during an ad", async () => {
+  it("follows its own switch, not the one for the question after a scene", async () => {
     page = await createPage();
-    page.setPrompts(false);
+    page.setSkipPrompts(false);
     page.seek(300);
     page.play(1);
     jump(10);
     page.play(4);
     expect(page.text()).not.toContain(QUESTION);
-    page.setPrompts(true);
+    page.setSkipPrompts(true);
     // Far from the first skip, so the two can't join.
+    page.seek(600);
+    page.play(1);
+    jump(10);
+    page.play(1);
+    page.setPrompts(false);
+    expect(page.text()).toContain(QUESTION);
+    page.setSkipPrompts(false);
+    expect(page.text()).not.toContain(QUESTION);
+  });
+
+  it("doesn't ask about a jump during an ad", async () => {
+    page = await createPage();
     page.seek(600);
     page.ad(true);
     page.play(1);

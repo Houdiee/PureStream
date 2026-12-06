@@ -1,40 +1,18 @@
-import { useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSaveFailed } from "../../config";
 import { useTabStatus, type TabStatus } from "./useTabStatus";
 import type { OffReason } from "../../session/session";
-import { toggleCommunityReports, toggleEnabled, togglePrompts, useConfig } from "./useConfig";
+import { toggleCommunityReports, toggleEnabled, togglePrompts, toggleSkipPrompts, useConfig } from "./useConfig";
 import { FilterSettings } from "./FilterSettings";
-import { BugIcon, CheckIcon, ClipboardIcon, HeartIcon } from "../shared/icons";
+import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, ClipboardIcon, ExternalIcon, GearIcon, HeartIcon } from "../shared/icons";
 import { DONATE_URL } from "../../url";
 import { getLogsText } from "../../logger";
 import { Switch } from "../shared/Switch";
-import { CARD, COPIED_MS, ICON_BUTTON_BASE, PAGE, PRIMARY_BUTTON, SECONDARY_BUTTON } from "../shared/theme";
+import { CARD, COPIED_MS, ICON_BUTTON, PAGE, PRIMARY_BUTTON, SECONDARY_BUTTON } from "../shared/theme";
 import { Kbd, MANAGER_KEY, REPORT_KEY } from "../shared/Kbd";
 import { OPEN_REPORT_PANEL, OPEN_SCENE_MANAGER, type TabMessage } from "../../messaging";
 import { ResultAsync } from "neverthrow";
 import { sendTabMessage, writeClipboard } from "../../io";
-
-const CopyLogsButton = () => {
-  const [copied, setCopied] = useState(false);
-
-  const handleClick = async () => {
-    const written = await writeClipboard(await getLogsText());
-    if (written.isErr()) return;
-    setCopied(true);
-    setTimeout(() => setCopied(false), COPIED_MS);
-  };
-
-  return (
-    <button
-      onClick={handleClick}
-      title={copied ? "Logs copied" : "Copy logs"}
-      aria-label="Copy logs"
-      className={`${ICON_BUTTON_BASE} hover:text-white`}
-    >
-      {copied ? <CheckIcon className="size-4 shrink-0" /> : <ClipboardIcon className="size-4 shrink-0" />}
-    </button>
-  );
-};
 
 const openTab = ResultAsync.fromThrowable((url: string) => browser.tabs.create({ url }));
 
@@ -48,18 +26,26 @@ const SupportLink = () => (
     Support PureStream
   </button>
 );
+
 // The repo's bug report form (.github/ISSUE_TEMPLATE/bug_report.yml), which asks for the copied logs.
 const BUG_REPORT_URL = "https://github.com/Houdiee/PureStream/issues/new?template=bug_report.yml";
 
-const ReportBugButton = () => (
-  <button
-    onClick={() => void openTab(BUG_REPORT_URL)}
-    title="Report a bug"
-    aria-label="Report a bug"
-    className={`${ICON_BUTTON_BASE} hover:text-red-400/80`}
-  >
-    <BugIcon className="size-4 shrink-0" />
-  </button>
+// A row of a settings group, as in iOS Settings. Compact, so Settings is no taller than the main view, which sets
+// the popup's height.
+const ROW = "flex w-full items-center justify-between gap-6 px-3 py-2 text-left";
+
+const Group = ({ title, children }: { title: string; children: ReactNode }) => (
+  <section className="flex flex-col gap-1.5">
+    <h2 className="px-1 text-3xs font-medium tracking-wider text-white/40 uppercase">{title}</h2>
+    <div className={`flex flex-col divide-y divide-white/[0.06] overflow-hidden ${CARD}`}>{children}</div>
+  </section>
+);
+
+const RowText = ({ label, description }: { label: string; description: string }) => (
+  <span className="flex min-w-0 flex-col">
+    <span className="text-xs font-medium text-white">{label}</span>
+    <span className="text-2xs text-white/55">{description}</span>
+  </span>
 );
 
 const SwitchRow = ({
@@ -69,18 +55,40 @@ const SwitchRow = ({
   onToggle,
 }: {
   label: string;
-  description?: string;
+  description: string;
   checked: boolean;
   onToggle: () => void;
 }) => (
-  <div className="flex items-center justify-between gap-6">
-    <div className="flex min-w-0 flex-col">
-      <span className="text-xs font-medium text-white">{label}</span>
-      {description && <span className="text-2xs text-white/55">{description}</span>}
-    </div>
+  <div className={ROW}>
+    <RowText label={label} description={description} />
     <Switch on={checked} label={label} onChange={onToggle} />
   </div>
 );
+
+const ActionRow = ({ label, description, icon, onClick }: { label: string; description: string; icon: ReactNode; onClick: () => void }) => (
+  <button onClick={onClick} className={`${ROW} transition-colors hover:bg-white/[0.04]`}>
+    <RowText label={label} description={description} />
+    <span className="shrink-0 text-white/40">{icon}</span>
+  </button>
+);
+
+const CopyLogsRow = () => {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    const written = await writeClipboard(await getLogsText());
+    if (written.isErr()) return;
+    setCopied(true);
+    setTimeout(() => setCopied(false), COPIED_MS);
+  };
+  return (
+    <ActionRow
+      label="Copy logs"
+      description={copied ? "Copied" : "To paste into a bug report"}
+      icon={copied ? <CheckIcon className="size-4 text-emerald-400" /> : <ClipboardIcon className="size-4" />}
+      onClick={() => void copy()}
+    />
+  );
+};
 
 // The switch for all of PureStream: it says ON or OFF, so its job is plain and it isn't taken for a setting.
 const PowerSwitch = ({ on, onToggle }: { on: boolean; onToggle: () => void }) => (
@@ -97,6 +105,12 @@ const PowerSwitch = ({ on, onToggle }: { on: boolean; onToggle: () => void }) =>
   </button>
 );
 
+// Both views share one grid cell, so the popup is the size of the larger and never resizes between them. Settings
+// slides in from the right over the main view, which drifts left and dims (iOS's push). Its z-index keeps it on
+// top once it stops moving, when the main view, still moved and dimmed, would otherwise paint over it.
+const SLIDE =
+  "relative [grid-area:1/1] flex flex-col gap-3 p-3 transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none";
+
 const OFF_TEXT: Record<OffReason, string> = {
   ads: "Off: this video has ads",
   clock: "Off: couldn't read the player's clock",
@@ -110,12 +124,24 @@ const STATUS_TEXT: Record<Exclude<TabStatus["kind"], "tab">, string> = {
   unreachable: "Refresh the page to start PureStream",
 };
 
+const SaveFailed = () => <span className="px-1 text-xs text-red-300">Couldn't save that change, so it's back as it was. Try again.</span>;
+
 export const Popup = () => {
   const status = useTabStatus();
   const config = useConfig();
   const [closing, setClosing] = useState(false);
   const [unreachable, setUnreachable] = useState(false);
   const saveFailed = useSaveFailed();
+  const [inSettings, setInSettings] = useState(false);
+  const settingsRow = useRef<HTMLButtonElement>(null);
+  const backButton = useRef<HTMLButtonElement>(null);
+  const shown = useRef(inSettings);
+  // Focus follows the slide for the keyboard, but not as the popup opens.
+  useEffect(() => {
+    if (shown.current === inSettings) return;
+    shown.current = inSettings;
+    (inSettings ? backButton : settingsRow).current?.focus({ preventScroll: true });
+  }, [inSettings]);
 
   const enabled = config?.enabled ?? true;
   // The tab, while its session is filtering.
@@ -139,39 +165,89 @@ export const Popup = () => {
 
   return (
     // As wide as its widest line; what was read from the page is cut to fit instead.
-    <div className={`flex w-max min-w-full flex-col gap-3 p-3 text-white ${PAGE}`}>
-      <div className="flex items-center justify-between gap-1.5">
-        <span className="flex items-center gap-1.5 text-sm font-medium">
-          <img src="/mark.png" alt="" className="size-5" />
-          PureStream
-        </span>
-        <div className="flex items-center gap-2">
-          <CopyLogsButton />
-          <ReportBugButton />
+    <div className={`grid w-max min-w-full overflow-hidden text-white ${PAGE}`}>
+      <div inert={inSettings} className={`${SLIDE} ${inSettings ? "-translate-x-1/4 opacity-40" : ""}`}>
+        <div className="flex h-7 items-center justify-between gap-1.5">
+          <span className="flex items-center gap-1.5 text-sm font-medium">
+            <img src="/mark.png" alt="" className="size-5" />
+            PureStream
+          </span>
           {config && <PowerSwitch on={enabled} onToggle={toggleEnabled} />}
         </div>
-      </div>
 
-      <div className={`flex flex-col gap-1 px-3 py-2.5 ${CARD}`}>
-        <div className="flex items-center gap-2">
-          <span
-            className={`size-2 shrink-0 rounded-full ${!enabled ? "bg-white/30" : status.kind === "loading" ? "animate-pulse bg-white/10" : active ? "bg-emerald-400" : off ? "bg-amber-300" : "bg-white/30"}`}
-          />
-          <span className="text-xs font-medium text-white/75">
-            {!enabled ? "Off" : status.kind === "loading" ? "Checking…" : active ? "Active" : off ? OFF_TEXT[off.reason] : "Inactive"}
+        <div className={`flex flex-col gap-1 px-3 py-2.5 ${CARD}`}>
+          <div className="flex items-center gap-2">
+            <span
+              className={`size-2 shrink-0 rounded-full ${!enabled ? "bg-white/30" : status.kind === "loading" ? "animate-pulse bg-white/10" : active ? "bg-emerald-400" : off ? "bg-amber-300" : "bg-white/30"}`}
+            />
+            <span className="text-xs font-medium text-white/75">
+              {!enabled ? "Off" : status.kind === "loading" ? "Checking…" : active ? "Active" : off ? OFF_TEXT[off.reason] : "Inactive"}
+            </span>
+          </div>
+          {/* Exactly what was read from the page; a misread is reported with "Report a bug" in Settings. */}
+          <span className="truncate text-sm font-medium text-white [contain:inline-size]" title={enabled ? title : undefined}>
+            {!enabled
+              ? "Nothing is filtered on any site"
+              : status.kind === "tab"
+                ? (title ?? "No video playing")
+                : STATUS_TEXT[status.kind]}
           </span>
         </div>
-        {/* Exactly what was read from the page; a misread is reported with the bug button. */}
-        <span className="truncate text-sm font-medium text-white [contain:inline-size]" title={enabled ? title : undefined}>
-          {!enabled ? "Nothing is filtered on any site" : status.kind === "tab" ? (title ?? "No video playing") : STATUS_TEXT[status.kind]}
-        </span>
+
+        {config && (
+          <>
+            <FilterSettings config={config} />
+            {saveFailed && <SaveFailed />}
+          </>
+        )}
+
+        <button
+          ref={settingsRow}
+          onClick={() => setInSettings(true)}
+          className={`flex items-center justify-between gap-2 px-3 py-2.5 transition-colors hover:bg-white/[0.07] ${CARD}`}
+        >
+          <span className="flex items-center gap-2 text-xs font-medium">
+            <GearIcon className="size-4 text-white/55" />
+            Settings
+          </span>
+          <ChevronRightIcon className="size-4 text-white/40" />
+        </button>
+
+        <div className="flex flex-col gap-2">
+          <button
+            onClick={sendAndClose(OPEN_SCENE_MANAGER)}
+            disabled={!active || closing}
+            className={`w-full flex items-center justify-center gap-2 ${SECONDARY_BUTTON}`}
+          >
+            Manage scenes
+            <Kbd>{MANAGER_KEY}</Kbd>
+          </button>
+          <button
+            onClick={sendAndClose(OPEN_REPORT_PANEL)}
+            disabled={!active || closing}
+            className={`w-full flex items-center justify-center gap-2 ${PRIMARY_BUTTON}`}
+          >
+            Report a scene
+            <Kbd>{REPORT_KEY}</Kbd>
+          </button>
+          {unreachable && <span className="px-1 text-xs text-red-300">Couldn't reach the page. Refresh it and try again.</span>}
+        </div>
+
+        <SupportLink />
       </div>
 
-      {config && (
-        <>
-          <FilterSettings config={config} />
-
-          <div className={`flex flex-col gap-2.5 px-3 py-2.5 ${CARD}`}>
+      <div
+        inert={!inSettings}
+        className={`${SLIDE} ${PAGE} ${inSettings ? "" : "translate-x-[calc(100%+2rem)]"} z-10 shadow-[-12px_0_24px_-12px_rgb(0_0_0/0.7)]`}
+      >
+        <div className="flex h-7 items-center gap-1">
+          <button ref={backButton} onClick={() => setInSettings(false)} aria-label="Back" className={`-ml-1.5 ${ICON_BUTTON}`}>
+            <ChevronLeftIcon className="size-4" />
+          </button>
+          <h1 className="text-sm font-medium">Settings</h1>
+        </div>
+        {config && (
+          <Group title="Filtering">
             <SwitchRow
               label="Community reports"
               description="Use the reports of other users"
@@ -179,37 +255,36 @@ export const Popup = () => {
               onToggle={toggleCommunityReports}
             />
             <SwitchRow
-              label="Feedback prompts"
-              description="Ask about scenes you saw or skipped"
+              label="Check scenes for everyone"
+              description="After a scene, ask if it was right"
               checked={config.promptsEnabled}
               onToggle={togglePrompts}
             />
+            <SwitchRow
+              label="Report skips for everyone"
+              description="When you skip ahead, ask what it was"
+              checked={config.skipPromptsEnabled}
+              onToggle={toggleSkipPrompts}
+            />
+          </Group>
+        )}
+        {saveFailed && <SaveFailed />}
+        <Group title="Help">
+          <CopyLogsRow />
+          <ActionRow
+            label="Report a bug"
+            description="Opens the form on GitHub"
+            icon={<ExternalIcon className="size-3.5" />}
+            onClick={() => void openTab(BUG_REPORT_URL)}
+          />
+        </Group>
+        <Group title="About">
+          <div className={ROW}>
+            <span className="text-xs font-medium">Version</span>
+            <span className="text-xs text-white/55 tabular-nums">{browser.runtime.getManifest().version}</span>
           </div>
-          {saveFailed && <span className="px-1 text-xs text-red-300">Couldn't save that change, so it's back as it was. Try again.</span>}
-        </>
-      )}
-
-      <div className="flex flex-col gap-2">
-        <button
-          onClick={sendAndClose(OPEN_SCENE_MANAGER)}
-          disabled={!active || closing}
-          className={`w-full flex items-center justify-center gap-2 ${SECONDARY_BUTTON}`}
-        >
-          Manage scenes
-          <Kbd>{MANAGER_KEY}</Kbd>
-        </button>
-        <button
-          onClick={sendAndClose(OPEN_REPORT_PANEL)}
-          disabled={!active || closing}
-          className={`w-full flex items-center justify-center gap-2 ${PRIMARY_BUTTON}`}
-        >
-          Report a scene
-          <Kbd>{REPORT_KEY}</Kbd>
-        </button>
-        {unreachable && <span className="px-1 text-xs text-red-300">Couldn't reach the page. Refresh it and try again.</span>}
+        </Group>
       </div>
-
-      <SupportLink />
     </div>
   );
 };

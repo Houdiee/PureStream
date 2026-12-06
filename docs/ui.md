@@ -117,12 +117,12 @@ questions).
 **One toast per scene, changed in place as the scene goes on** (`toast.become`). A vote comes only from someone who saw
 or heard the scene, and "Timing off? Adjust" is offered once, after it.
 
-| Action                                          | While it plays                                               | When it ends                                                                                |
-| ----------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| Skip                                            | (after the jump) "Skipped a … scene" [Watch it], Adjust, 8 s | asked about only after "Watch it"                                                           |
-| Blackout / Blur / muted Nothing                 | "Blacking out / Blurring / Muting a … scene" [Stop]          | the question (for a blackout, sound and subtitles give context; "Not sure" covers the rest) |
-| Nothing, not muted                              | no toast                                                     | the question, in a new toast                                                                |
-| Feedback prompts off, or the viewer's own scene | as above                                                     | "Blurred / Blacked out / Muted / Showed a … scene", Adjust, 4 s                             |
+| Action                                                     | While it plays                                               | When it ends                                                                                |
+| ---------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| Skip                                                       | (after the jump) "Skipped a … scene" [Watch it], Adjust, 8 s | asked about only after "Watch it"                                                           |
+| Blackout / Blur / muted Nothing                            | "Blacking out / Blurring / Muting a … scene" [Stop]          | the question (for a blackout, sound and subtitles give context; "Not sure" covers the rest) |
+| Nothing, not muted                                         | no toast                                                     | the question, in a new toast                                                                |
+| "Check scenes for everyone" off, or the viewer's own scene | as above                                                     | "Blurred / Blacked out / Muted / Showed a … scene", Adjust, 4 s                             |
 
 - **"Stop"** lets the scene through ("Showing a … scene") until the viewer goes back; nothing is saved.
 - **"Watch it"** plays the skipped chain from its start; a later rewind skips it again.
@@ -142,7 +142,7 @@ under it, [No] [Not sure] [Yes], with Adjust, 8 s.
 - **Only scenes that were playing** (`wasActive`) or watched after a skip are asked about, never the viewer's own, nor
   one they changed the severity of just for themselves (`overriddenFrom`): they've said how it applies to them, and
   an answer would share their taste.
-  Turning Feedback prompts off closes an open question.
+  Turning "Check scenes for everyone" off closes an open question.
 
 ### The skip question
 
@@ -163,8 +163,8 @@ under it, [No] [Not sure] [Yes], with Adjust, 8 s.
   from `REACTION_S` (0.75 s) before the first jump, for the viewer's reaction time, to the last landing. A jump following
   on after that replaces the report with the longer stretch and counts up in the thanks.
 - **Not asked:** over a scene already known (any row; when extending, only the new ground is checked, since what came
-  before may be their own report by now), during an ad, with a panel or another question open, or with Feedback prompts
-  off. A jump made with a panel open (finding a scene to report or edit) ends any skip, so closing the panel soon after
+  before may be their own report by now), during an ad, with a panel or another question open, or with "Report skips for
+  everyone" off (its own switch, so turning it off closes it, and turning the other off doesn't). A jump made with a panel open (finding a scene to report or edit) ends any skip, so closing the panel soon after
   brings no question.
 - **No, or no answer,** records nothing.
 
@@ -204,9 +204,13 @@ under it, [No] [Not sure] [Yes], with Adjust, 8 s.
 
 `ui/popup/Popup.tsx`.
 
-- **Width:** as wide as its widest line plus a 24 px gap before each row's control (`w-max`, `gap-6`; the window sizes
-  to it). What was read from the page is cut to fit instead (`contain: inline-size`), so a long title doesn't widen it.
-- **The on/off switch** in the top right corner, labelled ON / OFF so it isn't taken for a setting (`config.enabled`):
+- **Two views, as in iOS Settings:** the main view, and Settings behind its row ("Settings ›"). Settings slides in from
+  the right over the main view, which drifts left and dims; the back button (‹) slides it out. The popup always opens
+  on the main view.
+- **Size:** both views share one grid cell, so the popup is the size of the larger and never resizes between them. As
+  wide as its widest line plus a 24 px gap before each row's control (`w-max`, `gap-6`; the window sizes to it). What
+  was read from the page is cut to fit instead (`contain: inline-size`), so a long title doesn't widen it.
+- **The on/off switch** in the main view's top right corner, not in Settings, labelled ON / OFF so it isn't taken for a setting (`config.enabled`):
   off, every tab stops filtering, the status reads "Off" and "Nothing is filtered on any site". Settings stay editable.
 - **Status:** Checking… / Active / Inactive / "Off: this video has ads" / "Off: couldn't read the player's clock" /
   "Off: this site's ads can't be seen yet" / "Off: couldn't follow this video's ads" (an amber dot), with what was read
@@ -215,11 +219,14 @@ under it, [No] [Not sure] [Yes], with Adjust, 8 s.
 - **Per severity:** an action dropdown and, except for Skip, a sound button whose icon is the state.
 - **A change that can't be saved** (the browser's sync quota, say) goes back to what it was, since the tabs keep the
   old settings, and a red line says "Couldn't save that change, so it's back as it was. Try again."
-- **Switches:** "Community reports", and "Feedback prompts" (the question and the skip question).
 - **"Manage scenes" and "Report a scene"** work only while active. The popup closes once the page has the request;
   if the page can't be reached it stays open with "Couldn't reach the page. Refresh it and try again."
-- **Copy logs and the bug button:** "Copy logs" copies every persisted log (`docs/extension.md`, _Debugging_); the bug
-  button opens the repo's bug report form.
+- **Settings**, in three groups:
+  - **Filtering:** "Community reports"; "Check scenes for everyone" (the question); "Report skips for everyone" (the
+    skip question). Each question has its own switch, and both say "for everyone" since an answer is shared.
+  - **Help:** "Copy logs" copies every persisted log (`docs/extension.md`, _Debugging_), reading "Copied" for 1.5 s;
+    "Report a bug" opens the repo's bug report form.
+  - **About:** the version.
 - **Its last line:** "Support PureStream" (_Donations_).
 
 ## Donations

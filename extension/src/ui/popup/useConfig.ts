@@ -9,6 +9,7 @@ export const setAction = (severity: Severity, action: FilterAction) => changeSev
 export const toggleMute = (severity: Severity) => changeSeverity(severity, (prev) => ({ ...prev, mute: !prev.mute }));
 export const toggleEnabled = () => updateConfig((prev) => ({ ...prev, enabled: !prev.enabled }));
 export const togglePrompts = () => updateConfig((prev) => ({ ...prev, promptsEnabled: !prev.promptsEnabled }));
+export const toggleSkipPrompts = () => updateConfig((prev) => ({ ...prev, skipPromptsEnabled: !prev.skipPromptsEnabled }));
 export const toggleCommunityReports = () => updateConfig((prev) => ({ ...prev, communityReportsEnabled: !prev.communityReportsEnabled }));
 
 // The popup's config: the live one, null until loaded (the popup shows its settings once it isn't).

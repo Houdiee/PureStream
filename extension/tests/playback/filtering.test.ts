@@ -23,6 +23,7 @@ vi.mock("../../src/config", () => ({
     severities: { 1: { ...setting, mute: false }, 2: { ...setting, mute: false }, 3: { ...setting, mute: false } },
     enabled: true,
     promptsEnabled: false,
+    skipPromptsEnabled: false,
     communityReportsEnabled: true,
   }),
 }));

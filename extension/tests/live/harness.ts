@@ -59,6 +59,7 @@ const poll = async <T>(check: () => T | Promise<T>, ms: number): Promise<T | nul
 const DEFAULTS = {
   enabled: true,
   promptsEnabled: true,
+  skipPromptsEnabled: true,
   communityReportsEnabled: true,
   severities: { 1: { action: "Skip", mute: false }, 2: { action: "Skip", mute: false }, 3: { action: "Skip", mute: false } },
 };
