@@ -165,7 +165,7 @@ LICENSE              PolyForm Noncommercial 1.0.0: personal and other non-commer
 PRIVACY.md           the privacy policy the store listings link to
 SECURITY.md          how to report a vulnerability privately
 CONTRIBUTING.md      for contributors: issues first, the docs, the checks
-.github/             ISSUE_TEMPLATE/bug_report.yml: the bug report form the popup's "Report a bug" opens
+.github/             ISSUE_TEMPLATE/bug_report.yml: the bug report form "Report a bug" opens (the popup's Settings)
 flake.nix, .lock     Nix dev shell (pnpm, node, go), x86_64-linux
 .prettierrc          Prettier config for the extension and the docs
 store/               what's pasted or uploaded to the store dashboards by hand: listing.md (every field's text) and images/
@@ -183,7 +183,7 @@ website/             the landing, share and donate pages, the checkout (a Cloudf
 ```
 
 No monorepo tooling: the extension, the API and the website build and run independently. The GitHub repo is
-`Houdiee/PureStream`; the popup's "Report a bug" opens its bug report form there.
+`Houdiee/PureStream`; "Report a bug" in the popup's Settings opens its bug report form there.
 
 ## Setup and checks
 

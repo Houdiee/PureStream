@@ -33,7 +33,7 @@ will name the host when it is.
 
 Your settings, the scenes you keep "Just me", scenes you switch off, a count of the titles you've watched
 and the last one counted (for an occasional request to donate) and the extension's logs stay in your browser. They leave it only when you
-choose: a share link carries the scenes filtered for you in a title (below), and "Copy logs" copies the logs for you to paste into a bug
+choose: a share link carries the scenes filtered for you in a title (below), and "Copy logs" (in the popup's Settings) copies the logs for you to paste into a bug
 report (they hold the titles you watched, what PureStream did and its version, never your ID). Your browser's sync
 may copy the settings and the anonymous ID to your other browsers.
 

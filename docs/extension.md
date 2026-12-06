@@ -410,7 +410,7 @@ Every feature works in both builds.
 - **Background:** Chrome `chrome://extensions` → PureStream → service worker → Inspect; Firefox
   `about:debugging#/runtime/this-firefox` → Inspect.
 - **Popup:** Chrome: right-click it → Inspect; Firefox: the same `about:debugging` window ("Disable Popup Auto-Hide").
-- **Everything at once:** the popup's clipboard button copies every persisted log. Ask the reporter for it when you
+- **Everything at once:** "Copy logs" in the popup's Settings copies every persisted log. Ask the reporter for it when you
   can't reproduce something.
 - **Driving the dev Chrome** (`pnpm run live`, localhost:9222): `docs/testing.md`, _Driving the dev Chrome_.
 

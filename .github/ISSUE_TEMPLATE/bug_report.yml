@@ -1,5 +1,5 @@
 name: Bug report
-description: Something PureStream did wrong while you watched (the popup's "Report a bug" opens this).
+description: Something PureStream did wrong while you watched ("Report a bug" in the popup's Settings opens this).
 labels: ["bug"]
 body:
   - type: markdown
@@ -47,5 +47,5 @@ body:
     id: logs
     attributes:
       label: Logs
-      description: In PureStream's popup, press the clipboard button (it copies the logs, starting with PureStream's version), then paste them here. This issue is public, and the logs name the titles you watched while they were recorded; remove any you'd rather not share.
+      description: In PureStream's popup, open Settings and press Copy logs (it copies the logs, starting with PureStream's version), then paste them here. This issue is public, and the logs name the titles you watched while they were recorded; remove any you'd rather not share.
       render: text
