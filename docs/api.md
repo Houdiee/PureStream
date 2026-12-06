@@ -233,5 +233,3 @@ The extension and the API share no code. **Change both sides in the same piece o
 - **Viewers behind one address share the new-reporter limit:** a mobile carrier, a VPN or a campus puts many viewers on
   one IPv4 address, so once 5 new IDs came from it in a day, the next new viewer's first save is refused (429) until
   the next day. Revisit with real traffic.
-- **A reporter who deleted every report counts as new again** on their next save, since a reporter is known only by
-  their rows (there's no reporters table).

@@ -1,8 +1,8 @@
 import "./main";
-import { MAX_CENTS, MIN_CENTS } from "../functions/api/checkout";
+import { MAX_CENTS, MIN_CENTS } from "../worker/checkout";
 
 // The donate page: how often, how much (in Australian dollars, typed in for Other), one button. The button asks
-// the site's function (functions/api/checkout.ts) to open Stripe's checkout for exactly that, and goes there.
+// the site's checkout (worker/checkout.ts) to open Stripe's checkout for exactly that, and goes there.
 type Often = "once" | "monthly";
 
 // The same choices once or monthly, in AUD; null is Other, the donor's own amount.

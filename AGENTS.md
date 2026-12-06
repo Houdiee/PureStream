@@ -177,7 +177,7 @@ extension/           WXT 0.21, React 19, Tailwind 4, TypeScript 7, Vitest -> doc
   src/               the extension; src/dev/ is in dev builds only (the live tests' probe)
   tests/             unit tests mirroring src/, page/ (the simulated page), api/, and live/ (the live
                      tests and the driver, TypeScript that Node 24 runs as it is) -> docs/testing.md
-website/             the landing, share and donate pages and the checkout function: HTML, Tailwind 4, TypeScript, Vite; Cloudflare Pages -> docs/website.md
+website/             the landing, share and donate pages and the checkout: HTML, Tailwind 4, TypeScript, Vite; a Cloudflare Worker -> docs/website.md
 ```
 
 No monorepo tooling: the extension, the API and the website build and run independently. The GitHub repo is

@@ -44,7 +44,7 @@ Coming to the Chrome Web Store, Firefox Add-ons and Microsoft Edge Add-ons, link
 
 - [`extension/`](extension): the extension (WXT, React, TypeScript)
 - [`api/`](api): the API that turns reports into scenes (Go, Postgres)
-- [`website/`](website): purestream.dev (Vite, Cloudflare Pages)
+- [`website/`](website): purestream.dev (Vite, a Cloudflare Worker)
 
 You need Docker, Go 1.26, Node 24 and pnpm 10 (or `nix develop`, which has them).
 

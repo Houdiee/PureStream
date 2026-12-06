@@ -133,7 +133,7 @@ from another site never relabels it; the rest are deleted and the new ones store
        extension look the same, so the quantiles decide.
 3. **Length cap:** every range is then cut to `MaxReportSeconds` (10 minutes) from its start.
    - _Why:_ a lone report counts in a quiet episode, so without a cap one report could blank a
-     whole movie. It caps one report, not one person: _Known limitations_.
+     whole movie. It caps one report, not one person.
    - _Why cut after merging:_ touching pieces would otherwise get around the cap.
    - _Why cut instead of reject:_ the extension applies a change before it's saved. A rejected
      save would make every later save fail in the session. The extension's scene store applies the
@@ -330,7 +330,7 @@ constant alone is changed from the chosen set, ± its paired standard error.
 | `Floor`                        | `ceil(√people / 4)` | _Validity_            | _Choosing the trade-off_. From the chosen set, every other shape scores lower: no floor −0.011 ± 0.003, `ceil(√p/3)` −0.003, `ceil(√p/2)` −0.018, `1 + log₂ p / 2` −0.041     |
 | `MaxOwnReports`                | 50                  | _Saving your reports_ | Bounds a pathological body; a viewer has a handful per listing                                                                                                                |
 | `MaxListingsPerDay`            | 50                  | _Saving your reports_ | Past anyone's viewing in a day, counting an episode once per site; one ID can't fill the database with made-up titles                                                         |
-| `MaxNewReportersPerNetwork`    | 5                   | _Known limitations_   | New IDs a network brings in a day: one machine can't make endless IDs at once. Viewers sharing an address (a mobile carrier, a VPN) share the 5                               |
+| `MaxNewReportersPerNetwork`    | 5                   | `docs/api.md`         | New IDs a network brings in a day: one machine can't make endless IDs at once. Viewers sharing an address (a mobile carrier, a VPN) share the 5                               |
 
 ## Simulation
 
@@ -434,14 +434,6 @@ On 24 held-out seeds, per viewing of a 45-minute episode:
 
 ## Known limitations
 
-- **Fake identities:** reporter IDs are free and every person counts once, so someone with many IDs
-  has many votes. Each network brings in at most `MaxNewReportersPerNetwork` (5) new IDs a day, so many IDs at once
-  need many networks, but IDs never expire, so one network can build them up over weeks. A downvote disputes only
-  one scene, and the floor and the 2:1 downvote bar slow the rest down. In the
-  busiest troll-heavy world, about a third of a viewing can be wrongly filtered.
-- **One ID can still cover long stretches:** the length cap is per report, and separate reports (a hundredth of a
-  second apart) don't merge, so one ID's `MaxOwnReports` reports can cover over 8 hours of a lightly watched title,
-  where the floor is one person. Left until real data shows it used: a per-person limit would need the harness.
 - **One person can upgrade a scene's severity:** ten people report Severity 2 and one reports 3.
   In a quiet episode the Severity 3 report stands alone in its layer, so viewers with a stricter
   setting for Severity 3 get that action. This errs towards filtering.

@@ -7,8 +7,8 @@ Paths are relative to `website/` unless they start at the root.
 
 ## Overview
 
-Static pages: plain HTML, Tailwind 4 and a little TypeScript, built by Vite, plus one server function
-(`functions/api/checkout.ts`, the donate page's checkout). No framework. Its own `package.json`; it shares nothing with
+Static pages: plain HTML, Tailwind 4 and a little TypeScript, built by Vite, served by a Cloudflare Worker that also runs
+the donate page's checkout (`worker/`). No framework. Its own `package.json`; it shares nothing with
 the extension at build time. `pnpm run dev` serves the site and runs the checkout function (settings in `.env.local`);
 the checks are in `AGENTS.md`, _Setup and checks_.
 
@@ -35,22 +35,24 @@ share/index.html  the share page, served at /share/: a shared title, its scenes,
 src/share.ts      reads the link to show it (nothing after the `#`: the homepage); Copy link (a tick for 1.5 s); another link pasted over it reloads the page
 donate/index.html the donate page, served at /donate/ (_Donations_)
 src/donate.ts     the choices and the button: it asks /api/checkout for a checkout and goes there; it also asks it for the mode (the TEST MODE badge) and the customer portal's link, so the page always matches the key in use
-functions/api/checkout.ts  GET /api/checkout { mode, manage } from the Stripe settings; POST /api/checkout { often, cents }: checks them (once or monthly, $1–1,000 AUD, the site's own page only), starts a Stripe Checkout in AUD (one-time with a Donate button, or monthly) for the donation product, with Managed Payments off (it refuses donations), and answers its url; back to /donate/?thanks
+worker/index.ts   the Worker: /api/checkout to the checkout, every other address to the built site (wrangler.jsonc: dist/, its 404 page, the slash added to /share, public/_headers)
+worker/checkout.ts  GET /api/checkout { mode, manage } from the Stripe settings; POST /api/checkout { often, cents }: checks them (once or monthly, $1–1,000 AUD, the site's own page only), starts a Stripe Checkout in AUD (one-time with a Donate button, or monthly) for the donation product, with Managed Payments off (it refuses donations), and answers its url; back to /donate/?thanks
 store/            the store listings (not deployed; the Chrome Web Store, Edge Add-ons and addons.mozilla.org ask for the same): listing.md has the text for every dashboard field; index.html lays out five 1280×800 screenshots, the 440×280 promo tile, the 1400×560 marquee and the 1200×630 link preview, store.ts copies in the landing page's UI (its `data-shot` pieces), `bash store/render.sh` (with `pnpm run dev` running) saves them to store/images/, the link preview to public/og.png
 public/logos/     the services' wordmarks, from Wikimedia Commons (public-domain artwork, still trademarks), in their own colours; black or navy parts (Apple TV, HBO Max, Disney+'s lettering) made white, as those brands do on dark backgrounds
 public/scenes/    the four scene photos (_The UI copies and the photos_)
 public/og.png     the link preview every page names in og:image (rendered from store/, above)
-public/_headers   the headers Cloudflare Pages sends with every page: no framing by other sites, no type sniffing, the referrer cut to the origin elsewhere
+public/_headers   the headers the Worker sends with every page: no framing by other sites, no type sniffing, the referrer cut to the origin elsewhere
 ```
 
 ## Hosting
 
-- **Cloudflare Pages** at `https://purestream.dev` (the domain is on Cloudflare too), connected to the repository in
-  Cloudflare's dashboard: root directory `website`, build command `pnpm run build`, output `dist`. It deploys every push
-  to `main`, and runs `functions/` as Pages Functions.
+- **A Cloudflare Worker** (`purestream`, `wrangler.jsonc`) at `https://purestream.dev` (the domain is on Cloudflare
+  too), connected to the repository in Cloudflare's dashboard: root directory `website`, build command `pnpm run build`,
+  deploy command `npx wrangler deploy`. It deploys every push to `main`. Preview builds are off: they'd run with the
+  production settings, so the live Stripe key.
 - **Addresses:** the site lives at its domain's root (`/`, `/share/`, `/donate/`; `pnpm run dev` serves it the same
   way), and the extension's `SITE_URL` names the same domain. `404.html` sends any unknown address to the homepage. A
-  page's address without its slash (`/share`) goes to the slashed one: Cloudflare Pages does that for folders, and
+  page's address without its slash (`/share`) goes to the slashed one: the Worker does that for folders, and
   `vite.config.ts` does the same in dev. Links are absolute (`/`, `/donate/`), so they work from either.
 - **Rate-limit `/api/checkout`** with a Cloudflare rule (for example 10 requests a minute per address).
 
@@ -73,13 +75,12 @@ STRIPE_PORTAL_URL        the customer portal's login link (Manage or cancel), in
 - **Switching test and live** is swapping those three in one place, with no code change. A set mixing test and live is
   refused ("Stripe settings mix test and live"); in test mode the donate page shows a TEST MODE badge.
 - **Each place holds exactly one set,** so a test key and a live key are never in use side by side. The key goes in
-  Cloudflare as an encrypted variable.
+  the Worker's settings as a secret; `keep_vars` in `wrangler.jsonc` keeps a deploy from removing them.
 
 | Where                                                                         | Mode                                |
 | ----------------------------------------------------------------------------- | ----------------------------------- |
 | `website/.env.local` (gitignored; the dev server reads it, never into a page) | test, normally                      |
-| Cloudflare Pages, Preview deployments (a branch's own address)                | test                                |
-| Cloudflare Pages, Production (`purestream.dev`)                               | live (test while rehearsing launch) |
+| The Worker's Variables and Secrets (`purestream.dev`)                         | live (test while rehearsing launch) |
 
 **One Stripe API version:** every request names `STRIPE_VERSION` (2026-11-18.endive, the account's default when it
 was pinned), so a change to the account's default can't change what the checkout's parameters mean. Moving to a new
@@ -87,7 +88,8 @@ version is a code change, tried in test mode first.
 
 **Charged and paid out in AUD:** the account settles in AUD, so charging in AUD avoids Stripe's conversion fee on every
 payout. Every amount on the page carries "AUD" itself ("$10 AUD"), with no separate currency line. Stripe's Adaptive
-Pricing (local currencies at checkout) is off: donors abroad pay in AUD and their bank converts.
+Pricing is on: a donor abroad sees their own currency at checkout, converted by Stripe (its fee in their price), while
+the account still receives AUD.
 
 ## The logo
 

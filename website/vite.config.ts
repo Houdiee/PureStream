@@ -1,9 +1,9 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
-import { onRequestGet, onRequestPost, type Env } from "./functions/api/checkout.ts";
+import { onRequestGet, onRequestPost, type Env } from "./worker/checkout.ts";
 
-// A page's address without its slash (/share, /donate) is sent to the slashed one, as Cloudflare Pages does
+// A page's address without its slash (/share, /donate) is sent to the slashed one, as the Worker does
 // for folders; the browser keeps a share link's #. Otherwise the dev server would answer with the homepage.
 const PAGES = ["share", "donate", "store"];
 const slashes = (): Plugin => ({
@@ -22,7 +22,7 @@ const slashes = (): Plugin => ({
 // Production has them in Cloudflare's settings instead. No VITE_ prefix, so Vite never puts them in a page.
 const envFor = (mode: string): Env => loadEnv(mode, fileURLToPath(new URL(".", import.meta.url)), "STRIPE_");
 
-// The donate page's function (functions/api/checkout.ts), run by the dev server as Cloudflare runs it in
+// The donate page's checkout (worker/checkout.ts), run by the dev server as the Worker runs it in
 // production, with the settings from .env.local.
 const checkout = (): Plugin => ({
   name: "checkout-function",

@@ -1,4 +1,4 @@
-// /api/checkout, the donate page's Stripe checkout: a Cloudflare Pages Function, run by the dev server too. GET answers
+// /api/checkout, the donate page's Stripe checkout, run by the Worker (index.ts) and the dev server. GET answers
 // { mode, manage }, POST { often, cents } starts a checkout and answers { url }. Its Stripe settings: docs/website.md,
 // Donations.
 
