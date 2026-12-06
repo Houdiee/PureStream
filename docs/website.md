@@ -37,10 +37,10 @@ donate/index.html the donate page, served at /donate/ (_Donations_)
 src/donate.ts     the choices and the button: it asks /api/checkout for a checkout and goes there; it also asks it for the mode (the TEST MODE badge) and the customer portal's link, so the page always matches the key in use
 worker/index.ts   the Worker: /api/checkout to the checkout, every other address to the built site (wrangler.jsonc: dist/, its 404 page, the slash added to /share, public/_headers)
 worker/checkout.ts  GET /api/checkout { mode, manage } from the Stripe settings; POST /api/checkout { often, cents }: checks them (once or monthly, $1–1,000 AUD, the site's own page only), starts a Stripe Checkout in AUD (one-time with a Donate button, or monthly) for the donation product, with Managed Payments off (it refuses donations), and answers its url; back to /donate/?thanks
-store/            the store listings (not deployed; the Chrome Web Store and addons.mozilla.org ask for the same): listing.md has the text for every dashboard field; index.html lays out five 1280×800 screenshots, the 440×280 promo tile, the 1400×560 marquee and the 1200×630 link preview, store.ts copies in the landing page's UI (its `data-shot` pieces), `bash store/render.sh` (with `pnpm run dev` running) saves them to store/images/, the link preview to public/og.png
+shots/            draws the store images and the link preview (not deployed): index.html lays out five 1280×800 screenshots, the 440×280 promo tile, the 1400×560 marquee and the 1200×630 link preview, shots.ts copies in the landing page's UI (its `data-shot` pieces), `bash shots/render.sh` (with `pnpm run dev` running) saves the store's to the repo's store/images/, the link preview to public/og.png
 public/logos/     the services' wordmarks, from Wikimedia Commons (public-domain artwork, still trademarks), in their own colours; black or navy parts (Apple TV, HBO Max, Disney+'s lettering) made white, as those brands do on dark backgrounds
 public/scenes/    the four scene photos (_The UI copies and the photos_)
-public/og.png     the link preview every page names in og:image (rendered from store/, above)
+public/og.png     the link preview every page names in og:image (rendered by shots/, above)
 public/_headers   the headers the Worker sends with every page: no framing by other sites, no type sniffing, the referrer cut to the origin elsewhere
 ```
 
@@ -105,7 +105,7 @@ dark background, black on a light one, and wherever the background follows the v
 - **The README:** `brand/mark-white.png` on GitHub's dark theme, `brand/mark-black.png` on its light one.
 
 `brand/` at the root holds the marks at 1024, the sources of the rest. A new logo replaces each of these files (same
-names, same sizes), then `bash store/render.sh` again, for the store images and `public/og.png`.
+names, same sizes), then `bash shots/render.sh` again, for the store images and `public/og.png`.
 
 ## The UI copies and the photos
 

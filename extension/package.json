@@ -17,10 +17,10 @@
     "compile": "tsc --noEmit",
     "postinstall": "wxt prepare",
     "test": "vitest run",
-    "format": "prettier --write . ../AGENTS.md ../README.md ../PRIVACY.md ../SECURITY.md ../CONTRIBUTING.md ../.github ../api/docker-compose.yml ../docs",
+    "format": "prettier --write . ../AGENTS.md ../README.md ../PRIVACY.md ../SECURITY.md ../CONTRIBUTING.md ../.github ../api/docker-compose.yml ../docs ../store",
     "test:health": "node tests/live/run.ts",
     "test:extensive": "node tests/live/run.ts --extensive",
-    "check": "tsc --noEmit --noUnusedLocals && vitest run && prettier --check . ../AGENTS.md ../README.md ../PRIVACY.md ../SECURITY.md ../CONTRIBUTING.md ../.github ../api/docker-compose.yml ../docs",
+    "check": "tsc --noEmit --noUnusedLocals && vitest run && prettier --check . ../AGENTS.md ../README.md ../PRIVACY.md ../SECURITY.md ../CONTRIBUTING.md ../.github ../api/docker-compose.yml ../docs ../store",
     "live": "node tests/live/drive.ts"
   },
   "dependencies": {

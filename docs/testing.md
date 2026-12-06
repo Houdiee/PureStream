@@ -172,7 +172,7 @@ with `pnpm run live <command>` (`tests/live/drive.ts`), on their own streaming a
 
 ### Setup
 
-What it assumes: `pnpm run chrome` and `website/store/render.sh` run `google-chrome`, as on Linux; elsewhere run your
+What it assumes: `pnpm run chrome` and `website/shots/render.sh` run `google-chrome`, as on Linux; elsewhere run your
 Chrome with the same flags (in `extension/package.json`). The test titles in `tests/live/sites.ts`, with their times
 and breaks, come from one region's catalogue: replace an entry your region lacks, and its times with your own.
 

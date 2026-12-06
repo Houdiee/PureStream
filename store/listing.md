@@ -1,7 +1,8 @@
 # Store listing
 
 The text for the Chrome Web Store (and addons.mozilla.org, which asks for the same). Paste each part into
-the dashboard field it names. It follows the website's conventions (`docs/website.md`, _Conventions_): what the viewer gets,
+the dashboard field it names. The images are in `images/`, drawn by `website/shots/` (`docs/website.md`). The text follows the website's
+conventions (`docs/website.md`, _Conventions_): what the viewer gets,
 never a claim that every title is filtered, no audience claims, and no list of the services' names (the Chrome Web Store
 rejected one as keyword spam): the website lists them.
 

@@ -168,6 +168,8 @@ CONTRIBUTING.md      for contributors: issues first, the docs, the checks
 .github/             ISSUE_TEMPLATE/bug_report.yml: the bug report form the popup's "Report a bug" opens
 flake.nix, .lock     Nix dev shell (pnpm, node, go), x86_64-linux
 .prettierrc          Prettier config for the extension and the docs
+store/               what's pasted or uploaded to the store dashboards by hand: listing.md (every field's text) and images/
+                     (screenshots, promo tiles, drawn by website/shots/: docs/website.md)
 brand/               the logo's sources: the white and black marks (docs/website.md, _The logo_)
 docs/                the docs above; images/works-on.png, the README's strip of the sites' logos
 api/                 Go 1.26 + Postgres                                   -> docs/api.md
@@ -177,7 +179,7 @@ extension/           WXT 0.21, React 19, Tailwind 4, TypeScript 7, Vitest -> doc
   src/               the extension; src/dev/ is in dev builds only (the live tests' probe)
   tests/             unit tests mirroring src/, page/ (the simulated page), api/, and live/ (the live
                      tests and the driver, TypeScript that Node 24 runs as it is) -> docs/testing.md
-website/             the landing, share and donate pages and the checkout: HTML, Tailwind 4, TypeScript, Vite; a Cloudflare Worker -> docs/website.md
+website/             the landing, share and donate pages, the checkout (a Cloudflare Worker) and the store images' drawing: HTML, Tailwind 4, TypeScript, Vite -> docs/website.md
 ```
 
 No monorepo tooling: the extension, the API and the website build and run independently. The GitHub repo is
@@ -236,7 +238,7 @@ extension version still installed (`docs/api.md`, _The contract with the extensi
    the source, built as this file's setup says). They're built where `pnpm run dev` writes, replacing the dev build
    until the dev server builds again.
 4. **Tag and release:** the commit tagged `v<version>`, and a GitHub Release with short notes and the three zips.
-5. **The stores:** each upload is reviewed, with the listing text and images in `website/store/` (`docs/website.md`).
+5. **The stores:** each upload is reviewed, with the listing text and images in `store/`.
    Browsers then update on their own schedule.
 
 ## Roadmap

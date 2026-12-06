@@ -5,7 +5,7 @@ import { onRequestGet, onRequestPost, type Env } from "./worker/checkout.ts";
 
 // A page's address without its slash (/share, /donate) is sent to the slashed one, as the Worker does
 // for folders; the browser keeps a share link's #. Otherwise the dev server would answer with the homepage.
-const PAGES = ["share", "donate", "store"];
+const PAGES = ["share", "donate", "shots"];
 const slashes = (): Plugin => ({
   name: "page-slashes",
   configureServer: (server) =>
