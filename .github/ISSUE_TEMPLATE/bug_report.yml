@@ -1,0 +1,51 @@
+name: Bug report
+description: Something PureStream did wrong while you watched (the popup's bug button opens this).
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. The logs below never contain your anonymous ID; don't paste the ID from anywhere else either (it works like a password).
+  - type: dropdown
+    id: site
+    attributes:
+      label: Site
+      options:
+        - Netflix
+        - Prime Video
+        - HBO Max
+        - Paramount+
+        - Disney+
+        - Crunchyroll
+        - Apple TV
+        - Not about one site
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome
+        - Edge
+        - Firefox
+        - Brave
+        - Opera
+        - Vivaldi
+        - Arc
+        - Another
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, what PureStream did instead, and roughly when in the video.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: In PureStream's popup, press the clipboard button (it copies the logs, starting with PureStream's version), then paste them here. This issue is public, and the logs name the titles you watched while they were recorded; remove any you'd rather not share.
+      render: text

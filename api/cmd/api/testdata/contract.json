@@ -1,0 +1,51 @@
+{
+  "headers": { "X-Reporter-Id": "ffffffff-0000-4000-8000-000000000006", "X-PureStream-Version": "0.1.0" },
+  "examples": {
+    "show": {
+      "context": {
+        "platform": "netflix",
+        "kind": "show",
+        "title": "Steel Ball Run",
+        "season": 1,
+        "episode": 2,
+        "episodeTitle": "Gyro Zeppeli"
+      },
+      "reports": {
+        "upvotes": [{ "start": 100.004, "end": 140.5, "severity": 2 }],
+        "downvotes": [{ "start": 300, "end": 320.25, "severity": 1 }]
+      },
+      "put": {
+        "path": "/listings/show/reports?platform=netflix&title=Steel+Ball+Run&season=1&episode=2&episode_title=Gyro+Zeppeli",
+        "body": {
+          "upvotes": [{ "start": 100, "end": 140.5, "severity": 2 }],
+          "downvotes": [{ "start": 300, "end": 320.25, "severity": 1 }]
+        }
+      },
+      "get": {
+        "path": "/listings/show/segments?platform=netflix&title=Steel+Ball+Run&season=1&episode=2&episode_title=Gyro+Zeppeli",
+        "reply": {
+          "segments": [],
+          "own": {
+            "upvotes": [{ "start": 100, "end": 140.5, "severity": 2 }],
+            "downvotes": [{ "start": 300, "end": 320.25, "severity": 1 }]
+          }
+        }
+      }
+    },
+    "movie": {
+      "context": { "platform": "crunchyroll", "kind": "movie", "title": "Suzume" },
+      "reports": { "upvotes": [{ "start": 3600.126, "end": 3612, "severity": 3 }], "downvotes": [] },
+      "put": {
+        "path": "/listings/movie/reports?platform=crunchyroll&title=Suzume",
+        "body": { "upvotes": [{ "start": 3600.13, "end": 3612, "severity": 3 }], "downvotes": [] }
+      },
+      "get": {
+        "path": "/listings/movie/segments?platform=crunchyroll&title=Suzume",
+        "reply": {
+          "segments": [],
+          "own": { "upvotes": [{ "start": 3600.13, "end": 3612, "severity": 3 }], "downvotes": [] }
+        }
+      }
+    }
+  }
+}

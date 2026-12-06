@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Donate · PureStream</title>
+    <meta name="description" content="Support PureStream, the free extension that censors sexual content in shows and movies." />
+    <link rel="icon" href="/mark-black.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/mark.png" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/mark.png" />
+    <!-- What a link to this page shows in chats and posts (public/og.png, from store/render.sh). -->
+    <meta property="og:title" content="Support PureStream" />
+    <meta property="og:description" content="Support PureStream, the free extension that censors sexual content in shows and movies." />
+    <meta property="og:image" content="https://purestream.dev/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/donate.ts"></script>
+  </head>
+  <body class="flex min-h-screen flex-col overflow-x-hidden bg-black font-sans text-white antialiased">
+    <header class="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-6 py-5 lg:px-16">
+      <a href="/" class="flex items-center gap-2.5 font-display text-[15px] font-semibold tracking-tight">
+        <img src="/mark.png" alt="" class="size-5" />
+        PureStream
+      </a>
+      <nav class="flex items-center gap-5 text-[13px] text-white/55 sm:gap-6">
+        <a class="hidden transition-colors hover:text-white sm:block" href="/#questions">Questions</a>
+        <a class="transition-colors hover:text-white" href="/donate/">Donate</a>
+        <a class="hidden transition-colors hover:text-white sm:block" href="https://github.com/Houdiee/PureStream">GitHub</a>
+        <!-- To the install band, whose buttons suit the visitor's browser (main.ts). -->
+        <a class="rounded-[7px] bg-white px-3 py-[7px] font-medium text-black transition-colors hover:bg-white/90" href="/#install"
+          >Get PureStream</a
+        >
+      </nav>
+    </header>
+
+    <!-- Donating: how often, how much (in AUD), one button that opens Stripe's checkout for exactly that
+         (src/donate.ts, functions/api/checkout.ts). Voluntary, nothing in return. -->
+    <main class="mx-auto flex w-full max-w-xl flex-1 flex-col items-center px-6 pt-16 pb-24 text-center sm:pt-24">
+      <!-- Shown while the site's Stripe settings are in test mode: checkouts take only test cards. -->
+      <span
+        id="test-mode"
+        hidden
+        class="mb-5 rounded-full bg-amber-300/15 px-3 py-1 text-xs font-semibold tracking-wide text-amber-200 uppercase"
+        >Test mode</span
+      >
+      <h1 class="font-display text-4xl leading-tight font-medium tracking-[-0.035em] text-balance sm:text-5xl">Keep PureStream going</h1>
+      <p class="mt-4 max-w-md text-white/60 sm:text-lg">Free, no account, no ads. Donations keep it running and growing.</p>
+
+      <!-- After Stripe's checkout (?thanks). -->
+      <div id="thanks" hidden class="surface mt-10 flex w-full flex-col items-center gap-2 rounded-2xl p-8">
+        <svg
+          class="size-8 fill-red-500 text-red-500"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+          />
+        </svg>
+        <p class="mt-2 text-lg font-medium">Thank you</p>
+        <p class="text-sm text-white/60">
+          PureStream stays free for everyone thanks to people like you. Your receipt is on its way by email.
+        </p>
+      </div>
+
+      <div id="give" class="surface mt-10 flex w-full flex-col gap-6 rounded-2xl p-6 sm:p-7">
+        <!-- How often. -->
+        <div role="radiogroup" aria-label="How often" class="grid grid-cols-2 gap-1 rounded-xl bg-white/[0.05] p-1">
+          <button data-often="once" role="radio" class="h-10 rounded-lg text-sm font-medium transition-colors">Once</button>
+          <button data-often="monthly" role="radio" class="h-10 rounded-lg text-sm font-medium transition-colors">Monthly</button>
+        </div>
+
+        <!-- How much, in AUD (each amount says so): the same choices once or monthly. -->
+        <div class="flex flex-col gap-2">
+          <div id="amounts" role="radiogroup" aria-label="Amount in Australian dollars" class="grid grid-cols-2 gap-2 sm:grid-cols-4"></div>
+          <label
+            id="other"
+            hidden
+            class="flex h-11 items-center gap-2 rounded-xl bg-white/[0.05] px-4 ring-1 ring-white/30 focus-within:ring-white/60"
+          >
+            <span class="text-sm text-white/55">$</span>
+            <input
+              id="other-amount"
+              type="number"
+              inputmode="decimal"
+              step="0.01"
+              placeholder="Amount"
+              aria-label="Your amount in Australian dollars"
+              class="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/55 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+            />
+            <span class="text-sm text-white/55">AUD</span>
+          </label>
+          <!-- Its text and the input's limits come from the checkout function's bounds (src/donate.ts). -->
+          <p id="other-bounds" hidden class="text-xs text-red-300" role="alert"></p>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <button
+            id="donate"
+            class="flex h-12 items-center justify-center rounded-xl bg-white text-sm font-medium text-neutral-900 transition-colors hover:bg-white/90 disabled:pointer-events-none disabled:bg-white/60"
+          ></button>
+          <p id="donate-error" hidden class="text-sm text-red-300" role="alert"></p>
+        </div>
+
+        <p class="flex items-center justify-center gap-1.5 text-xs text-white/45">
+          <svg
+            class="size-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+          Secure checkout with Stripe
+        </p>
+      </div>
+
+      <p class="mt-6 text-sm text-white/55">
+        Already giving monthly?
+        <a id="manage" class="text-white/80 underline underline-offset-2 transition-colors hover:text-white">Manage or cancel</a>
+      </p>
+      <p class="mt-10 max-w-sm text-xs text-white/55">
+        Voluntary support for an individual developer, not a purchase. Donations aren't tax-deductible.
+      </p>
+    </main>
+
+    <footer class="border-t border-white/[0.09]">
+      <div
+        class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 pt-8 text-[13px] text-white/55 sm:flex-row lg:px-16"
+      >
+        <span class="flex items-center gap-2 font-display font-semibold text-white"
+          ><img src="/mark.png" alt="" class="size-4" />PureStream</span
+        >
+        <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <a class="transition-colors hover:text-white" href="/donate/">Donate</a>
+          <a class="transition-colors hover:text-white" href="https://github.com/Houdiee/PureStream/blob/main/PRIVACY.md">Privacy</a>
+          <a class="transition-colors hover:text-white" href="https://github.com/Houdiee/PureStream/blob/main/LICENSE">Licence</a>
+          <a class="transition-colors hover:text-white" href="https://github.com/Houdiee/PureStream/issues/new?template=bug_report.yml"
+            >Report a bug</a
+          >
+        </nav>
+      </div>
+      <p class="mx-auto max-w-7xl px-6 pt-5 pb-8 text-center text-xs text-white/55 sm:text-left lg:px-16">
+        Not affiliated with any of the streaming services named on this page.
+      </p>
+    </footer>
+  </body>
+</html>

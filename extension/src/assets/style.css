@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* One size unit for the whole shadow root, following the viewport: 4px up to 1440px wide, growing to
+   6px on large screens. It never shrinks below 4px, so the smallest text stays 10px. Never rem: inside
+   a shadow root it follows the host page's root font size (Netflix's is smaller), which the page can
+   change but can't touch vw. */
+@theme {
+  /* "PureStream Inter" is registered by ui/shared/font.ts; the system font serves for other scripts. */
+  --font-sans: "PureStream Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --spacing: clamp(4px, calc(1.55px + 0.17vw), 6px);
+  --text-3xs: calc(var(--spacing) * 2.5);
+  --text-2xs: calc(var(--spacing) * 2.75);
+  --text-xs: calc(var(--spacing) * 3);
+  --text-sm: calc(var(--spacing) * 3.5);
+  --text-base: calc(var(--spacing) * 4);
+  --text-lg: calc(var(--spacing) * 4.5);
+  --radius-sm: calc(var(--spacing) * 1);
+  --radius-md: calc(var(--spacing) * 1.5);
+  --radius-lg: calc(var(--spacing) * 2);
+  --radius-xl: calc(var(--spacing) * 3);
+  --radius-2xl: calc(var(--spacing) * 4);
+}
+
+/* Keyboard focus, the same everywhere; a selected option is a fill, never a ring. */
+@layer base {
+  button:focus-visible,
+  [role="switch"]:focus-visible {
+    outline: 1px solid rgb(255 255 255 / 0.4);
+    outline-offset: 1px;
+  }
+}
+
+/* A toast's bar emptying from its share `--from` (Toast.tsx DrainBar). */
+@keyframes purestream-drain {
+  from {
+    transform: scaleX(var(--from));
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* A toast's bold part changing in place (Toast.tsx Emphasis). */
+@keyframes purestream-flash {
+  from {
+    color: white;
+    text-shadow: 0 0 8px rgb(255 255 255 / 0.7);
+  }
+}
+
+/* Panels appearing (theme.ts PANEL). */
+@keyframes purestream-fade {
+  from {
+    opacity: 0;
+  }
+}

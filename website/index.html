@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PureStream: censor sexual content in any show or movie</title>
+    <meta
+      name="description"
+      content="A browser extension for Chrome, Edge and Firefox that censors sexual content in any show or movie, on Netflix, Prime Video, HBO Max, Paramount+, Disney+, Crunchyroll and Apple TV."
+    />
+    <link rel="icon" href="/mark-black.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/mark.png" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/mark.png" />
+    <!-- What a link to this page shows in chats and posts (public/og.png, from store/render.sh). -->
+    <meta property="og:title" content="PureStream" />
+    <meta
+      property="og:description"
+      content="Censor sexual content in any show or movie: a free browser extension for Netflix, Prime Video, HBO Max, Paramount+, Disney+, Crunchyroll and Apple TV."
+    />
+    <meta property="og:image" content="https://purestream.dev/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body class="min-h-screen overflow-x-hidden bg-black font-sans text-white antialiased">
+    <header class="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-6 py-5 lg:px-16">
+      <a href="/" class="flex items-center gap-2.5 font-display text-[15px] font-semibold tracking-tight">
+        <img src="/mark.png" alt="" class="size-5" />
+        PureStream
+      </a>
+      <nav class="flex items-center gap-5 text-[13px] text-white/55 sm:gap-6">
+        <a class="hidden transition-colors hover:text-white sm:block" href="/#questions">Questions</a>
+        <a class="transition-colors hover:text-white" href="/donate/">Donate</a>
+        <a class="hidden transition-colors hover:text-white sm:block" href="https://github.com/Houdiee/PureStream">GitHub</a>
+        <!-- To the install band, whose buttons suit the visitor's browser (main.ts). -->
+        <a class="rounded-[7px] bg-white px-3 py-[7px] font-medium text-black transition-colors hover:bg-white/90" href="/#install"
+          >Get PureStream</a
+        >
+      </nav>
+    </header>
+
+    <main>
+      <!-- What it's for and where to get it, beside a browser playing on after a skip, PureStream's popup open from its button. -->
+      <section
+        class="mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 sm:py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16 lg:px-16 lg:py-20 lg:pt-14"
+      >
+        <div class="text-center lg:text-left">
+          <h1 class="font-display text-[2.5rem] leading-[1.04] font-medium tracking-[-0.035em] text-balance sm:text-5xl lg:text-[3.25rem]">
+            Censor sexual content in any show or movie.
+          </h1>
+          <p class="mx-auto mt-5 max-w-[40ch] text-base leading-relaxed text-white/55 lg:mx-0">
+            PureStream skips, blurs or blacks out sexual content on the streaming sites you already use. You choose what happens at each
+            severity. Free, with no account.
+          </p>
+          <!-- The visitor's browser gets the white button (main.ts); without JavaScript, Chrome's. -->
+          <div class="mt-8">
+            <div data-downloads class="flex flex-col gap-2.5 sm:flex-row items-center sm:items-start lg:justify-start">
+              <a
+                data-store="chrome"
+                href="#"
+                class="flex h-11 w-48 items-center justify-center gap-2 rounded-lg bg-white text-sm font-medium text-black transition-colors hover:bg-white/90"
+              >
+                <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728Z"
+                  />
+                </svg>
+                Add to Chrome
+              </a>
+              <a
+                data-store="firefox"
+                href="#"
+                class="flex h-11 w-48 items-center justify-center gap-2 rounded-lg text-sm text-white ring-1 ring-white/15 transition-colors ring-inset hover:bg-white/5"
+              >
+                <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M8.824 7.287c.008 0 .004 0 0 0zm-2.8-1.4c.006 0 .003 0 0 0zm16.754 2.161c-.505-1.215-1.53-2.528-2.333-2.943.654 1.283 1.033 2.57 1.177 3.53l.002.02c-1.314-3.278-3.544-4.6-5.366-7.477-.091-.147-.184-.292-.273-.446a3.545 3.545 0 01-.13-.24 2.118 2.118 0 01-.172-.46.03.03 0 00-.027-.03.038.038 0 00-.021 0l-.006.001a.037.037 0 00-.01.005L15.624 0c-2.585 1.515-3.657 4.168-3.932 5.856a6.197 6.197 0 00-2.305.587.297.297 0 00-.147.37c.057.162.24.24.396.17a5.622 5.622 0 012.008-.523l.067-.005a5.847 5.847 0 011.957.222l.095.03a5.816 5.816 0 01.616.228c.08.036.16.073.238.112l.107.055a5.835 5.835 0 01.368.211 5.953 5.953 0 012.034 2.104c-.62-.437-1.733-.868-2.803-.681 4.183 2.09 3.06 9.292-2.737 9.02a5.164 5.164 0 01-1.513-.292 4.42 4.42 0 01-.538-.232c-1.42-.735-2.593-2.121-2.74-3.806 0 0 .537-2 3.845-2 .357 0 1.38-.998 1.398-1.287-.005-.095-2.029-.9-2.817-1.677-.422-.416-.622-.616-.8-.767a3.47 3.47 0 00-.301-.227 5.388 5.388 0 01-.032-2.842c-1.195.544-2.124 1.403-2.8 2.163h-.006c-.46-.584-.428-2.51-.402-2.913-.006-.025-.343.176-.389.206-.406.29-.787.616-1.136.974-.397.403-.76.839-1.085 1.303a9.816 9.816 0 00-1.562 3.52c-.003.013-.11.487-.19 1.073-.013.09-.026.181-.037.272a7.8 7.8 0 00-.069.667l-.002.034-.023.387-.001.06C.386 18.795 5.593 24 12.016 24c5.752 0 10.527-4.176 11.463-9.661.02-.149.035-.298.052-.448.232-1.994-.025-4.09-.753-5.844z"
+                  />
+                </svg>
+                Add to Firefox
+              </a>
+              <a
+                data-store="edge"
+                href="#"
+                class="hidden h-11 w-48 items-center justify-center gap-2 rounded-lg text-sm text-white ring-1 ring-white/15 transition-colors ring-inset hover:bg-white/5"
+              >
+                <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M21.86 17.86q.14 0 .25.12.1.13.1.25t-.11.33l-.32.46-.43.53-.44.5q-.21.25-.38.42l-.22.23q-.58.53-1.34 1.04-.76.51-1.6.91-.86.4-1.74.64t-1.67.24q-.9 0-1.69-.28-.8-.28-1.48-.78-.68-.5-1.22-1.17-.53-.66-.92-1.44-.38-.77-.58-1.6-.2-.83-.2-1.67 0-1 .32-1.96.33-.97.87-1.8.14.95.55 1.77.41.82 1.02 1.5.6.68 1.38 1.21.78.54 1.64.9.86.36 1.77.56.92.2 1.8.2 1.12 0 2.18-.24 1.06-.23 2.06-.72l.2-.1.2-.05zm-15.5-1.27q0 1.1.27 2.15.27 1.06.78 2.03.51.96 1.24 1.77.74.82 1.66 1.4-1.47-.2-2.8-.74-1.33-.55-2.48-1.37-1.15-.83-2.08-1.9-.92-1.07-1.58-2.33T.36 14.94Q0 13.54 0 12.06q0-.81.32-1.49.31-.68.83-1.23.53-.55 1.2-.96.66-.4 1.35-.66.74-.27 1.5-.39.78-.12 1.55-.12.7 0 1.42.1.72.12 1.4.35.68.23 1.32.57.63.35 1.16.83-.35 0-.7.07-.33.07-.65.23v-.02q-.63.28-1.2.74-.57.46-1.05 1.04-.48.58-.87 1.26-.38.67-.65 1.39-.27.71-.42 1.44-.15.72-.15 1.38zM11.96.06q1.7 0 3.33.39 1.63.38 3.07 1.15 1.43.77 2.62 1.93 1.18 1.16 1.98 2.7.49.94.76 1.96.28 1 .28 2.08 0 .89-.23 1.7-.24.8-.69 1.48-.45.68-1.1 1.22-.64.53-1.45.88-.54.24-1.11.36-.58.13-1.16.13-.42 0-.97-.03-.54-.03-1.1-.12-.55-.1-1.05-.28-.5-.19-.84-.5-.12-.09-.23-.24-.1-.16-.1-.33 0-.15.16-.35.16-.2.35-.5.2-.28.36-.68.16-.4.16-.95 0-1.06-.4-1.96-.4-.91-1.06-1.64-.66-.74-1.52-1.28-.86-.55-1.79-.89-.84-.3-1.72-.44-.87-.14-1.76-.14-1.55 0-3.06.45T.94 7.55q.71-1.74 1.81-3.13 1.1-1.38 2.52-2.35Q6.68 1.1 8.37.58q1.7-.52 3.58-.52Z"
+                  />
+                </svg>
+                Add to Edge
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- A browser window: the video playing on after a skip, its toast, and PureStream's popup open from its button. -->
+        <div data-shot="hero" class="relative" aria-hidden="true">
+          <div class="overflow-hidden rounded-[10px] bg-[#111] shadow-[0_0_0_1px_rgb(255_255_255/0.08),0_40px_90px_-30px_rgb(0_0_0/0.95)]">
+            <div class="flex h-[34px] items-center gap-2.5 border-b border-black bg-[#1a1a1a] px-2.5">
+              <span class="flex gap-1.5"
+                ><span class="size-[9px] rounded-full bg-[#3a3a3a]"></span><span class="size-[9px] rounded-full bg-[#3a3a3a]"></span
+                ><span class="size-[9px] rounded-full bg-[#3a3a3a]"></span
+              ></span>
+              <span class="h-5 flex-1 rounded-md bg-[#262626]"></span>
+              <span class="flex size-6 items-center justify-center rounded-md bg-white/10"
+                ><img src="/mark.png" alt="" class="size-3.5"
+              /></span>
+            </div>
+            <div class="scene-hero relative aspect-video">
+              <div class="frame-foot absolute inset-0"></div>
+              <div
+                class="surface absolute top-3.5 left-1/2 flex sm:left-[36%] -translate-x-1/2 items-center gap-2 rounded-xl py-1.5 pr-1.5 pl-2.5 text-xs whitespace-nowrap"
+              >
+                <svg class="size-3.5 shrink-0 text-white/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4" stroke-linecap="round" />
+                  <circle cx="12" cy="8" r="1.25" fill="currentColor" stroke="none" />
+                </svg>
+                <span>Skipped an explicit scene</span>
+                <span class="ui-control h-6 px-2 text-2xs">Watch it</span>
+              </div>
+              <div class="absolute inset-x-[4.5%] bottom-[6%] flex flex-col gap-1.5">
+                <div class="relative h-[3px] rounded-full bg-white/25">
+                  <div class="absolute inset-y-0 left-0 rounded-full bg-white" style="width: 53%"></div>
+                  <div class="absolute inset-y-0 rounded-full bg-red-500" style="left: 44%; width: 8%"></div>
+                  <div
+                    class="absolute top-1/2 size-[11px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow"
+                    style="left: 53%"
+                  ></div>
+                </div>
+                <div class="flex justify-between font-mono text-[10.5px] text-white/75"><span>12:41</span><span>48:16</span></div>
+              </div>
+            </div>
+          </div>
+          <!-- The popup (extension/src/ui/popup/Popup.tsx), under its toolbar button; its top level with the toast's. -->
+          <div class="absolute top-12 right-3 hidden origin-top-right scale-[0.72] sm:block">
+            <div class="popup-page flex w-[20rem] flex-col gap-3 rounded-xl border border-white/10 p-3 shadow-2xl shadow-black/70">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium">PureStream</span>
+                <span class="flex items-center gap-2 text-white/55">
+                  <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="6" y="4" width="12" height="17" rx="2" />
+                    <rect x="9" y="2" width="6" height="3" rx="1" />
+                    <path d="M9 10h6M9 14h6M9 18h3" stroke-linecap="round" />
+                  </svg>
+                  <svg class="mx-1.5 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 4a3 3 0 1 1 6 0" stroke-linecap="round" />
+                    <rect x="7" y="9" width="10" height="11" rx="5" />
+                    <path d="M3 12h4M17 12h4M5 6l2.5 2.5M19 6l-2.5 2.5M5 18l2.5-2.5M19 18l-2.5-2.5M12 9v11" stroke-linecap="round" />
+                  </svg>
+                  <span class="relative h-6 w-14 rounded-full bg-white/85 text-3xs font-semibold tracking-wide text-neutral-900">
+                    <span class="absolute top-1/2 left-2.5 -translate-y-1/2">ON</span>
+                    <span class="absolute top-1 left-9 size-4 rounded-full bg-neutral-900"></span>
+                  </span>
+                </span>
+              </div>
+              <div class="ui-card flex flex-col gap-1 px-3 py-2.5">
+                <span class="flex items-center gap-2 text-xs font-medium text-white/75"
+                  ><span class="size-2 rounded-full bg-emerald-400"></span>Active</span
+                >
+                <span class="truncate text-sm font-medium">Night Harbor · S2 E5</span>
+              </div>
+              <div class="ui-card flex flex-col gap-2.5 px-3 py-2.5">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="flex min-w-0 flex-col">
+                    <span class="flex items-center gap-1.5 text-xs font-medium"
+                      ><span class="size-2 rounded-full bg-yellow-300"></span>Suggestive</span
+                    >
+                    <span class="truncate pl-3.5 text-2xs text-white/55">Kissing or innuendo</span>
+                  </span>
+                  <span class="flex shrink-0 items-center gap-1.5">
+                    <svg class="size-4 text-white/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M11 5 6 9H3v6h3l5 4V5Z" stroke-linejoin="round" />
+                      <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" stroke-linecap="round" />
+                    </svg>
+                    <span class="flex h-7 w-[5.6rem] items-center justify-between rounded-md bg-white/[0.06] px-2 text-xs"
+                      >Blur<svg class="size-3.5 text-white/55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m6 9 6 6 6-6" stroke-linecap="round" /></svg
+                    ></span>
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="flex min-w-0 flex-col">
+                    <span class="flex items-center gap-1.5 text-xs font-medium"
+                      ><span class="size-2 rounded-full bg-orange-500"></span>Revealing</span
+                    >
+                    <span class="truncate pl-3.5 text-2xs text-white/55">Underwear or implied sex</span>
+                  </span>
+                  <span class="flex shrink-0 items-center gap-1.5">
+                    <svg class="size-4 text-white/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M11 5 6 9H3v6h3l5 4V5Z" stroke-linejoin="round" />
+                      <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" stroke-linecap="round" />
+                    </svg>
+                    <span class="flex h-7 w-[5.6rem] items-center justify-between rounded-md bg-white/[0.06] px-2 text-xs"
+                      >Blackout<svg class="size-3.5 text-white/55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m6 9 6 6 6-6" stroke-linecap="round" /></svg
+                    ></span>
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="flex min-w-0 flex-col">
+                    <span class="flex items-center gap-1.5 text-xs font-medium"
+                      ><span class="size-2 rounded-full bg-red-500"></span>Explicit</span
+                    >
+                    <span class="truncate pl-3.5 text-2xs text-white/55">Nudity or sex shown</span>
+                  </span>
+                  <span class="flex h-7 w-[5.6rem] items-center justify-between rounded-md bg-white/[0.06] px-2 text-xs"
+                    >Skip<svg class="size-3.5 text-white/55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="m6 9 6 6 6-6" stroke-linecap="round" /></svg
+                  ></span>
+                </div>
+              </div>
+              <div class="ui-card flex flex-col gap-2.5 px-3 py-2.5">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="flex flex-col"
+                    ><span class="text-xs font-medium">Community reports</span
+                    ><span class="text-2xs text-white/55">Use the reports of other users</span></span
+                  >
+                  <span class="relative h-5 w-9 shrink-0 rounded-full bg-white/85"
+                    ><span class="absolute top-0.5 left-4.5 size-4 rounded-full bg-neutral-900"></span
+                  ></span>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="flex flex-col"
+                    ><span class="text-xs font-medium">Feedback prompts</span
+                    ><span class="text-2xs text-white/55">Ask about scenes you saw or skipped</span></span
+                  >
+                  <span class="relative h-5 w-9 shrink-0 rounded-full bg-white/85"
+                    ><span class="absolute top-0.5 left-4.5 size-4 rounded-full bg-neutral-900"></span
+                  ></span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <span class="rounded-lg bg-white/[0.06] py-2 text-center text-sm text-white/75">Manage scenes</span>
+                <span class="rounded-lg bg-white py-2 text-center text-sm font-medium text-neutral-900">Report a scene</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The supported sites. -->
+      <section class="border-t border-white/[0.09] py-7" aria-labelledby="sites-title">
+        <h2 id="sites-title" class="mb-5 text-center text-[11px] font-medium tracking-[0.14em] text-white/55 uppercase">Works on</h2>
+        <div class="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
+          <div class="marquee flex w-max">
+            <ul class="flex shrink-0 items-center gap-16 pr-16">
+              <li><img src="/logos/netflix.svg" alt="Netflix" class="h-5" /></li>
+              <li><img src="/logos/primevideo.svg" alt="Prime Video" class="h-6" /></li>
+              <li><img src="/logos/hbomax.svg" alt="HBO Max" class="h-6" /></li>
+              <li><img src="/logos/paramountplus.svg" alt="Paramount+" class="h-5" /></li>
+              <li><img src="/logos/disneyplus.svg" alt="Disney+" class="h-8" /></li>
+              <li><img src="/logos/crunchyroll.svg" alt="Crunchyroll" class="h-5" /></li>
+              <li><img src="/logos/appletv.svg" alt="Apple TV" class="h-6" /></li>
+              <li aria-hidden="true"><img src="/logos/netflix.svg" alt="" class="h-5" /></li>
+              <li aria-hidden="true"><img src="/logos/primevideo.svg" alt="" class="h-6" /></li>
+              <li aria-hidden="true"><img src="/logos/hbomax.svg" alt="" class="h-6" /></li>
+              <li aria-hidden="true"><img src="/logos/paramountplus.svg" alt="" class="h-5" /></li>
+              <li aria-hidden="true"><img src="/logos/disneyplus.svg" alt="" class="h-8" /></li>
+              <li aria-hidden="true"><img src="/logos/crunchyroll.svg" alt="" class="h-5" /></li>
+              <li aria-hidden="true"><img src="/logos/appletv.svg" alt="" class="h-6" /></li>
+              <li aria-hidden="true"><img src="/logos/netflix.svg" alt="" class="h-5" /></li>
+              <li aria-hidden="true"><img src="/logos/primevideo.svg" alt="" class="h-6" /></li>
+              <li aria-hidden="true"><img src="/logos/hbomax.svg" alt="" class="h-6" /></li>
+              <li aria-hidden="true"><img src="/logos/paramountplus.svg" alt="" class="h-5" /></li>
+              <li aria-hidden="true"><img src="/logos/disneyplus.svg" alt="" class="h-8" /></li>
+              <li aria-hidden="true"><img src="/logos/crunchyroll.svg" alt="" class="h-5" /></li>
+              <li aria-hidden="true"><img src="/logos/appletv.svg" alt="" class="h-6" /></li>
+            </ul>
+            <ul class="flex shrink-0 items-center gap-16 pr-16" aria-hidden="true">
+              <li aria-hidden="true"><img src="/logos/netflix.svg" alt="" class="h-5" /></li>
+              <li aria-hidden="true"><img src="/logos/primevideo.svg" alt="" class="h-6" /></li>
+              <li aria-hidden="true"><img src="/logos/hbomax.svg" alt="" class="h-6" /></li>
+              <li aria-hidden="true"><img src="/logos/paramountplus.svg" alt="" class="h-5" /></li>
+              <li aria-hidden="true"><img src="/logos/disneyplus.svg" alt="" class="h-8" /></li>
+              <li aria-hidden="true"><img src="/logos/crunchyroll.svg" alt="" class="h-5" /></li>
+              <li aria-hidden="true"><img src="/logos/appletv.svg" alt="" class="h-6" /></li>
+              <li aria-hidden="true"><img src="/logos/netflix.svg" alt="" class="h-5" /></li>
+              <li aria-hidden="true"><img src="/logos/primevideo.svg" alt="" class="h-6" /></li>
+              <li aria-hidden="true"><img src="/logos/hbomax.svg" alt="" class="h-6" /></li>
+              <li aria-hidden="true"><img src="/logos/paramountplus.svg" alt="" class="h-5" /></li>
+              <li aria-hidden="true"><img src="/logos/disneyplus.svg" alt="" class="h-8" /></li>
+              <li aria-hidden="true"><img src="/logos/crunchyroll.svg" alt="" class="h-5" /></li>
+              <li aria-hidden="true"><img src="/logos/appletv.svg" alt="" class="h-6" /></li>
+              <li aria-hidden="true"><img src="/logos/netflix.svg" alt="" class="h-5" /></li>
+              <li aria-hidden="true"><img src="/logos/primevideo.svg" alt="" class="h-6" /></li>
+              <li aria-hidden="true"><img src="/logos/hbomax.svg" alt="" class="h-6" /></li>
+              <li aria-hidden="true"><img src="/logos/paramountplus.svg" alt="" class="h-5" /></li>
+              <li aria-hidden="true"><img src="/logos/disneyplus.svg" alt="" class="h-8" /></li>
+              <li aria-hidden="true"><img src="/logos/crunchyroll.svg" alt="" class="h-5" /></li>
+              <li aria-hidden="true"><img src="/logos/appletv.svg" alt="" class="h-6" /></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- The main thing: sexual scenes are handled on their own, the way the viewer chose. -->
+      <section id="how" class="scroll-mt-4 border-t border-white/[0.09]" aria-labelledby="auto-title">
+        <div class="mx-auto max-w-7xl px-6 py-14 sm:py-16 lg:px-16 lg:py-20">
+          <div class="max-w-[46ch]">
+            <h2
+              id="auto-title"
+              class="font-display text-[1.75rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.125rem]"
+            >
+              Filtered as it plays
+            </h2>
+            <p class="mt-3.5 max-w-[42ch] text-base leading-relaxed text-white/55">
+              Choose what each severity does once. From then on, sexual scenes are handled as they play, with a short note so you know.
+            </p>
+          </div>
+          <div data-shot="actions" class="mt-10 grid gap-8 md:grid-cols-3 md:gap-5">
+            <figure>
+              <div class="scene-skip relative aspect-video overflow-hidden rounded-[10px] ring-1 ring-white/[0.07]" aria-hidden="true">
+                <div
+                  class="surface absolute top-2.5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-xl py-1.5 pr-1.5 pl-2.5 text-2xs whitespace-nowrap"
+                >
+                  <svg class="size-3.5 shrink-0 text-white/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 16v-4" stroke-linecap="round" />
+                    <circle cx="12" cy="8" r="1.25" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span>Skipped an explicit scene</span>
+                  <span class="ui-control h-6 px-2 text-2xs">Watch it</span>
+                </div>
+              </div>
+              <figcaption class="mt-3.5">
+                <h3 class="font-display text-[17px] font-medium">Skip</h3>
+                <p class="mt-1 text-sm leading-relaxed text-white/55">
+                  Jumps straight past the scene. "Watch it" goes back if you want it.
+                </p>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="relative aspect-video overflow-hidden rounded-[10px] bg-black ring-1 ring-white/[0.07]" aria-hidden="true">
+                <div class="scene-blur absolute -inset-8 blur-[14px]"></div>
+                <div
+                  class="surface absolute top-2.5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-xl py-1.5 pr-1.5 pl-2.5 text-2xs whitespace-nowrap"
+                >
+                  <svg class="size-3.5 shrink-0 text-white/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 16v-4" stroke-linecap="round" />
+                    <circle cx="12" cy="8" r="1.25" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span>Blurring an explicit scene</span>
+                  <span class="ui-control h-6 px-2 text-2xs">Stop</span>
+                </div>
+              </div>
+              <figcaption class="mt-3.5">
+                <h3 class="font-display text-[17px] font-medium">Blur</h3>
+                <p class="mt-1 text-sm leading-relaxed text-white/55">Hides the detail while the story plays on.</p>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="relative aspect-video overflow-hidden rounded-[10px] bg-black ring-1 ring-white/[0.07]" aria-hidden="true">
+                <div
+                  class="surface absolute top-2.5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-xl py-1.5 pr-1.5 pl-2.5 text-2xs whitespace-nowrap"
+                >
+                  <svg class="size-3.5 shrink-0 text-white/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 16v-4" stroke-linecap="round" />
+                    <circle cx="12" cy="8" r="1.25" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span>Blacking out an explicit scene</span>
+                  <span class="ui-control h-6 px-2 text-2xs">Stop</span>
+                </div>
+              </div>
+              <figcaption class="mt-3.5">
+                <h3 class="font-display text-[17px] font-medium">Blackout</h3>
+                <p class="mt-1 text-sm leading-relaxed text-white/55">
+                  A black screen, while the sound and subtitles keep the story going.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Each severity offers every action; the buttons work here (main.ts), as an example of the popup's choice. -->
+      <section class="border-t border-white/[0.09]" aria-labelledby="levels-title">
+        <div
+          class="mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 sm:py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16 lg:px-16 lg:py-20"
+        >
+          <div>
+            <h2
+              id="levels-title"
+              class="font-display text-[1.75rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.125rem]"
+            >
+              You decide what each severity does
+            </h2>
+            <p class="mt-3.5 max-w-[42ch] text-base leading-relaxed text-white/55">
+              Pick an action for each one, with the sound on or muted. Try it here; in PureStream it's one click in the popup.
+            </p>
+          </div>
+          <ul class="border-t border-white/[0.09]">
+            <li class="grid items-center gap-3 border-b border-white/[0.09] py-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+              <div>
+                <p class="flex items-center gap-2.5 font-display text-base font-medium">
+                  <span class="size-[7px] rounded-full bg-yellow-300"></span>Suggestive
+                </p>
+                <p class="mt-0.5 pl-4 text-[13px] text-white/55">Kissing or innuendo</p>
+              </div>
+              <div
+                data-choice
+                role="group"
+                aria-label="What a suggestive scene does"
+                class="flex gap-0.5 justify-self-start rounded-lg bg-white/5 p-[3px] sm:justify-self-end"
+              >
+                <button
+                  type="button"
+                  aria-pressed="false"
+                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
+                >
+                  Nothing</button
+                ><button
+                  type="button"
+                  aria-pressed="true"
+                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
+                >
+                  Blur</button
+                ><button
+                  type="button"
+                  aria-pressed="false"
+                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
+                >
+                  Blackout</button
+                ><button
+                  type="button"
+                  aria-pressed="false"
+                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
+                >
+                  Skip
+                </button>
+              </div>
+            </li>
+            <li class="grid items-center gap-3 border-b border-white/[0.09] py-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+              <div>
+                <p class="flex items-center gap-2.5 font-display text-base font-medium">
+                  <span class="size-[7px] rounded-full bg-orange-500"></span>Revealing
+                </p>
+                <p class="mt-0.5 pl-4 text-[13px] text-white/55">Underwear or implied sex</p>
+              </div>
+              <div
+                data-choice
+                role="group"
+                aria-label="What a revealing scene does"
+                class="flex gap-0.5 justify-self-start rounded-lg bg-white/5 p-[3px] sm:justify-self-end"
+              >
+                <button
+                  type="button"
+                  aria-pressed="false"
+                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
+                >
+                  Nothing</button
+                ><button
+                  type="button"
+                  aria-pressed="false"
+                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
+                >
+                  Blur</button
+                ><button
+                  type="button"
+                  aria-pressed="true"
+                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
+                >
+                  Blackout</button
+                ><button
+                  type="button"
+                  aria-pressed="false"
+                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
+                >
+                  Skip
+                </button>
+              </div>
+            </li>
+            <li class="grid items-center gap-3 border-b border-white/[0.09] py-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+              <div>
+                <p class="flex items-center gap-2.5 font-display text-base font-medium">
+                  <span class="size-[7px] rounded-full bg-red-500"></span>Explicit
+                </p>
+                <p class="mt-0.5 pl-4 text-[13px] text-white/55">Nudity or sex shown</p>
+              </div>
+              <div
+                data-choice
+                role="group"
+                aria-label="What a explicit scene does"
+                class="flex gap-0.5 justify-self-start rounded-lg bg-white/5 p-[3px] sm:justify-self-end"
+              >
+                <button
+                  type="button"
+                  aria-pressed="false"
+                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
+                >
+                  Nothing</button
+                ><button
+                  type="button"
+                  aria-pressed="false"
+                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
+                >
+                  Blur</button
+                ><button
+                  type="button"
+                  aria-pressed="false"
+                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
+                >
+                  Blackout</button
+                ><button
+                  type="button"
+                  aria-pressed="true"
+                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
+                >
+                  Skip
+                </button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Censoring a scene yourself: the steps beside the panel they happen in. -->
+      <section class="border-t border-white/[0.09]" aria-labelledby="report-title">
+        <div
+          class="mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 sm:py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16 lg:px-16 lg:py-20"
+        >
+          <div>
+            <h2
+              id="report-title"
+              class="font-display text-[1.75rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.125rem]"
+            >
+              Add your own censors
+            </h2>
+            <p class="mt-3.5 max-w-[42ch] text-base leading-relaxed text-white/55">Mark a scene once, for everyone or just for you.</p>
+            <ol class="mt-7 flex flex-col gap-3.5 text-[15px]">
+              <li class="flex items-center gap-3">
+                <span class="flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] font-medium ring-1 ring-white/25"
+                  >1</span
+                >Mark the start
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] font-medium ring-1 ring-white/25"
+                  >2</span
+                >Mark the end
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] font-medium ring-1 ring-white/25"
+                  >3</span
+                >Choose the severity
+              </li>
+            </ol>
+          </div>
+          <div class="stand flex justify-center py-6 sm:py-9">
+            <!-- The report panel (extension/src/ui/overlay/ReportPanel.tsx, SceneEditor.tsx, SeverityPicker.tsx), as it shows once a scene's start and end are marked. -->
+            <div data-shot="report" class="w-full max-w-[26rem]" aria-hidden="true">
+              <div class="surface flex flex-col gap-3 rounded-2xl p-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-medium">Report a scene</span>
+                  <span class="flex items-center gap-1.5 text-white/55">
+                    <span class="flex size-7 items-center justify-center"
+                      ><svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" /></svg
+                    ></span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-2.5">
+                  <span class="text-xs text-white/75 tabular-nums">36 s long</span>
+                  <div class="grid grid-cols-2 gap-3">
+                    <span class="flex min-w-0 items-center gap-1.5">
+                      <span class="w-7 shrink-0 text-2xs text-white/55">Start</span>
+                      <span class="flex h-7 min-w-0 flex-1 items-center overflow-hidden rounded-md bg-white/[0.06] text-xs tabular-nums"
+                        ><span class="w-6 shrink-0 text-center text-sm text-white/55">−</span><span class="flex-1 text-center">12:05</span
+                        ><span class="w-6 shrink-0 text-center text-sm text-white/55">+</span></span
+                      >
+                      <span class="ui-control shrink-0">Now</span>
+                    </span>
+                    <span class="flex min-w-0 items-center gap-1.5">
+                      <span class="w-7 shrink-0 text-2xs text-white/55">End</span>
+                      <span class="flex h-7 min-w-0 flex-1 items-center overflow-hidden rounded-md bg-white/[0.06] text-xs tabular-nums"
+                        ><span class="w-6 shrink-0 text-center text-sm text-white/55">−</span><span class="flex-1 text-center">12:41</span
+                        ><span class="w-6 shrink-0 text-center text-sm text-white/55">+</span></span
+                      >
+                      <span class="ui-control shrink-0">Now</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <span class="text-xs text-white/75">How severe was it?</span>
+                    <div class="grid grid-cols-3 gap-1">
+                      <span class="flex flex-col items-center gap-0.5 rounded-md bg-white/[0.04] px-1.5 py-1.5 text-center text-white/75">
+                        <span class="flex items-center gap-1.5 text-xs"
+                          ><span class="size-1.5 shrink-0 rounded-full bg-yellow-300"></span>Suggestive</span
+                        >
+                        <span class="text-2xs leading-tight opacity-70">Kissing or innuendo</span>
+                      </span>
+                      <span class="flex flex-col items-center gap-0.5 rounded-md bg-white/20 px-1.5 py-1.5 text-center">
+                        <span class="flex items-center gap-1.5 text-xs"
+                          ><span class="size-1.5 shrink-0 rounded-full bg-orange-500"></span>Revealing</span
+                        >
+                        <span class="text-2xs leading-tight opacity-70">Underwear or implied sex</span>
+                      </span>
+                      <span class="flex flex-col items-center gap-0.5 rounded-md bg-white/[0.04] px-1.5 py-1.5 text-center text-white/75">
+                        <span class="flex items-center gap-1.5 text-xs"
+                          ><span class="size-1.5 shrink-0 rounded-full bg-red-500"></span>Explicit</span
+                        >
+                        <span class="text-2xs leading-tight opacity-70">Nudity or sex shown</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between gap-3 border-t border-white/10 pt-2.5">
+                    <span class="flex items-center gap-1.5">
+                      <span class="text-2xs text-white/55">For</span>
+                      <span class="flex gap-0.5">
+                        <span class="flex h-7 items-center rounded-md bg-white/20 px-2 text-xs">Everyone</span>
+                        <span class="flex h-7 items-center rounded-md bg-white/[0.04] px-2 text-xs text-white/75">Just me</span>
+                      </span>
+                    </span>
+                    <span class="flex h-7 items-center rounded-md bg-white px-3 text-xs font-medium text-neutral-900">Submit</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Viewers keep the scenes right: the question after a scene. -->
+      <section class="border-t border-white/[0.09]" aria-labelledby="community-title">
+        <div
+          class="mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 sm:py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16 lg:px-16 lg:py-20"
+        >
+          <div>
+            <h2
+              id="community-title"
+              class="font-display text-[1.75rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.125rem]"
+            >
+              Kept accurate by viewers
+            </h2>
+            <p class="mt-3.5 max-w-[42ch] text-base leading-relaxed text-white/55">
+              After a scene, one tap says whether it was right, or what it was instead. Skip past something nobody marked, and PureStream
+              asks what it was. Every answer makes what's filtered better for everyone.
+            </p>
+          </div>
+          <!-- The question (extension/src/playback/scene-toasts.ts), over the story going on; the store's fifth image too. -->
+          <div data-shot="community" class="w-full" aria-hidden="true">
+            <div class="scene-question relative aspect-video overflow-hidden rounded-[10px] ring-1 ring-white/[0.07]">
+              <div class="frame-foot absolute inset-0"></div>
+              <div
+                class="surface absolute top-3.5 left-1/2 flex w-[calc(100%-1.5rem)] max-w-sm -translate-x-1/2 flex-col gap-2.5 overflow-hidden rounded-xl p-3 sm:top-4"
+              >
+                <div class="flex items-center gap-2">
+                  <svg class="size-4 shrink-0 text-white/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M9.5 9a2.5 2.5 0 0 1 4.9.75c0 1.5-2.15 1.9-2.4 3.25" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="12" cy="17" r="1.25" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span class="flex min-w-0 flex-1 flex-col">
+                    <span class="text-sm">Was that scene explicit?</span>
+                    <span class="text-xs text-white/55"
+                      >Nudity or sex shown · Timing off? <span class="font-medium text-white/85">Adjust</span></span
+                    >
+                  </span>
+                  <svg class="size-3.5 shrink-0 text-white/55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="flex gap-1.5">
+                  <span class="ui-control flex-1">No</span><span class="ui-control flex-1">Not sure</span
+                  ><span class="ui-control flex-1">Yes</span>
+                </div>
+                <span class="absolute bottom-0 left-0 h-0.5 w-[62%] bg-white/35"></span>
+              </div>
+              <div class="absolute inset-x-[4.5%] bottom-[6%] flex flex-col gap-1.5">
+                <div class="relative h-[3px] rounded-full bg-white/25">
+                  <div class="absolute inset-y-0 left-0 rounded-full bg-white" style="width: 58%"></div>
+                  <div class="absolute inset-y-0 rounded-full bg-red-500" style="left: 50%; width: 8%"></div>
+                  <div
+                    class="absolute top-1/2 size-[11px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow"
+                    style="left: 58%"
+                  ></div>
+                </div>
+                <div class="flex justify-between font-mono text-[10.5px] text-white/75"><span>5:41</span><span>48:16</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reports belong to the title, not the site (root AGENTS.md, Identity: which reports apply): one report, filtered on every other site. -->
+      <section class="border-t border-white/[0.09]" aria-labelledby="sites-shared-title">
+        <div
+          class="mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 sm:py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16 lg:px-16 lg:py-20"
+        >
+          <div>
+            <h2
+              id="sites-shared-title"
+              class="font-display text-[1.75rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.125rem]"
+            >
+              One report, every site
+            </h2>
+            <p class="mt-3.5 max-w-[42ch] text-base leading-relaxed text-white/55">
+              A scene reported on one site counts on the others too, for everyone who watches that title.
+            </p>
+          </div>
+          <div class="flex flex-col items-center" role="img" aria-label="One report on Netflix counts on every other supported site">
+            <div class="surface flex flex-wrap items-center justify-center gap-2.5 rounded-xl py-2 pr-3.5 pl-2.5 text-[13px]">
+              <span class="flex h-[22px] items-center rounded-md bg-white/[0.06] px-2"
+                ><img src="/logos/netflix.svg" alt="" class="h-[11px]"
+              /></span>
+              <span class="size-[7px] rounded-full bg-red-500"></span>An explicit scene, 5:00–5:40
+              <span class="text-xs text-white/55">reported once</span>
+            </div>
+            <svg
+              class="hidden h-24 w-full sm:block"
+              viewBox="0 0 600 96"
+              preserveAspectRatio="none"
+              fill="none"
+              stroke-width="1.2"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="fade" x1="0" y1="0" x2="0" y2="96" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".45" />
+                  <stop offset="1" stop-color="#fff" stop-opacity=".1" />
+                </linearGradient>
+              </defs>
+              <path d="M300 0 C300 52 50 44 50 96" stroke="url(#fade)" vector-effect="non-scaling-stroke" />
+              <path d="M300 0 C300 52 150 44 150 96" stroke="url(#fade)" vector-effect="non-scaling-stroke" />
+              <path d="M300 0 C300 52 250 44 250 96" stroke="url(#fade)" vector-effect="non-scaling-stroke" />
+              <path d="M300 0 C300 52 350 44 350 96" stroke="url(#fade)" vector-effect="non-scaling-stroke" />
+              <path d="M300 0 C300 52 450 44 450 96" stroke="url(#fade)" vector-effect="non-scaling-stroke" />
+              <path d="M300 0 C300 52 550 44 550 96" stroke="url(#fade)" vector-effect="non-scaling-stroke" />
+            </svg>
+            <ul class="mt-4 grid w-full grid-cols-3 gap-y-3 sm:mt-0 sm:grid-cols-6">
+              <li class="flex flex-col items-center gap-2.5 pt-3">
+                <img src="/logos/primevideo.svg" alt="Prime Video" class="h-[18px] w-auto max-w-[86%]" /><span
+                  class="flex items-center gap-1.5 text-[11.5px] text-white/55"
+                  ><svg
+                    class="size-[11px] text-emerald-400"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="M2.5 6.3l2.2 2.2 4.8-5" stroke-linecap="round" stroke-linejoin="round" /></svg
+                  >Filtered</span
+                >
+              </li>
+              <li class="flex flex-col items-center gap-2.5 pt-3">
+                <img src="/logos/hbomax.svg" alt="HBO Max" class="h-[18px] w-auto max-w-[86%]" /><span
+                  class="flex items-center gap-1.5 text-[11.5px] text-white/55"
+                  ><svg
+                    class="size-[11px] text-emerald-400"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="M2.5 6.3l2.2 2.2 4.8-5" stroke-linecap="round" stroke-linejoin="round" /></svg
+                  >Filtered</span
+                >
+              </li>
+              <li class="flex flex-col items-center gap-2.5 pt-3">
+                <img src="/logos/paramountplus.svg" alt="Paramount+" class="h-[15px] w-auto max-w-[86%]" /><span
+                  class="flex items-center gap-1.5 text-[11.5px] text-white/55"
+                  ><svg
+                    class="size-[11px] text-emerald-400"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="M2.5 6.3l2.2 2.2 4.8-5" stroke-linecap="round" stroke-linejoin="round" /></svg
+                  >Filtered</span
+                >
+              </li>
+              <li class="flex flex-col items-center gap-2.5 pt-3">
+                <img src="/logos/disneyplus.svg" alt="Disney+" class="h-[26px] w-auto max-w-[86%]" /><span
+                  class="flex items-center gap-1.5 text-[11.5px] text-white/55"
+                  ><svg
+                    class="size-[11px] text-emerald-400"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="M2.5 6.3l2.2 2.2 4.8-5" stroke-linecap="round" stroke-linejoin="round" /></svg
+                  >Filtered</span
+                >
+              </li>
+              <li class="flex flex-col items-center gap-2.5 pt-3">
+                <img src="/logos/crunchyroll.svg" alt="Crunchyroll" class="h-[15px] w-auto max-w-[86%]" /><span
+                  class="flex items-center gap-1.5 text-[11.5px] text-white/55"
+                  ><svg
+                    class="size-[11px] text-emerald-400"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="M2.5 6.3l2.2 2.2 4.8-5" stroke-linecap="round" stroke-linejoin="round" /></svg
+                  >Filtered</span
+                >
+              </li>
+              <li class="flex flex-col items-center gap-2.5 pt-3">
+                <img src="/logos/appletv.svg" alt="Apple TV" class="h-[18px] w-auto max-w-[86%]" /><span
+                  class="flex items-center gap-1.5 text-[11.5px] text-white/55"
+                  ><svg
+                    class="size-[11px] text-emerald-400"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="M2.5 6.3l2.2 2.2 4.8-5" stroke-linecap="round" stroke-linejoin="round" /></svg
+                  >Filtered</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two smaller features side by side: the scene manager, and what a friend sees from a share link. -->
+      <section class="border-t border-white/[0.09]">
+        <div class="mx-auto grid max-w-7xl gap-14 px-6 py-14 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:px-16 lg:py-20">
+          <div aria-labelledby="manage-title">
+            <h2
+              id="manage-title"
+              class="font-display text-[1.75rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.125rem]"
+            >
+              Every scene in one place
+            </h2>
+            <p class="mt-3.5 max-w-[42ch] text-base leading-relaxed text-white/55">
+              See every scene before it plays, switch one off, or fix its timing.
+            </p>
+            <div
+              class="mt-7 flex aspect-[16/11] items-center justify-center rounded-[14px] border border-white/[0.09] bg-white/[0.02] p-5 sm:p-9"
+            >
+              <!-- The scene manager (extension/src/ui/overlay/SceneManager.tsx). -->
+              <div data-shot="manager" class="w-[88%] max-w-md" aria-hidden="true">
+                <div class="surface flex flex-col gap-3 rounded-2xl p-4">
+                  <div class="flex items-start justify-between">
+                    <span class="flex flex-col"
+                      ><span class="text-sm font-medium">Scenes</span><span class="text-2xs text-white/55">3 scenes · 2 left</span></span
+                    >
+                    <!-- Close. -->
+                    <span class="flex items-center gap-1 text-white/55">
+                      <span class="flex size-6 items-center justify-center rounded-md"
+                        ><svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" /></svg
+                      ></span>
+                    </span>
+                  </div>
+                  <div class="relative h-1 rounded-full bg-white/15">
+                    <span class="absolute inset-y-0 left-[11%] w-[2%] rounded-full bg-red-500"></span>
+                    <span class="absolute inset-y-0 left-[27%] w-[2%] rounded-full bg-orange-500"></span>
+                    <span class="absolute inset-y-0 left-[71%] w-[1%] rounded-full bg-yellow-300"></span>
+                    <span class="absolute inset-y-0 left-0 w-[20%] rounded-full bg-white/60"></span>
+                    <span class="absolute top-1/2 left-[20%] size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white"></span>
+                  </div>
+                  <div class="flex flex-col">
+                    <div class="flex items-center gap-2 border-b border-white/[0.06] py-2">
+                      <span class="flex min-w-0 flex-1 flex-col">
+                        <span class="flex items-center gap-1.5 text-sm"><span class="size-2 rounded-full bg-red-500"></span>Explicit</span>
+                        <span class="pl-3.5 text-2xs text-white/55 tabular-nums">5:00–5:40</span>
+                      </span>
+                      <svg class="size-3.5 text-white/55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                          d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span class="relative ml-2 h-5 w-9 rounded-full bg-white/85"
+                        ><span class="absolute top-0.5 left-4.5 size-4 rounded-full bg-neutral-900"></span
+                      ></span>
+                    </div>
+                    <div class="flex items-center gap-2 border-b border-white/[0.06] py-2">
+                      <span class="flex min-w-0 flex-1 flex-col">
+                        <span class="flex items-center gap-1.5 text-sm"
+                          ><span class="size-2 rounded-full bg-orange-500"></span>Revealing<span
+                            class="ml-1 rounded bg-white/[0.08] px-1 py-px text-3xs text-white/75"
+                            >Yours</span
+                          ></span
+                        >
+                        <span class="pl-3.5 text-2xs text-white/55 tabular-nums">12:05–12:41</span>
+                      </span>
+                      <svg class="size-3.5 text-white/55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                          d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span class="relative ml-2 h-5 w-9 rounded-full bg-white/85"
+                        ><span class="absolute top-0.5 left-4.5 size-4 rounded-full bg-neutral-900"></span
+                      ></span>
+                    </div>
+                    <div class="flex items-center gap-2 py-2">
+                      <span class="flex min-w-0 flex-1 flex-col">
+                        <span class="flex items-center gap-1.5 text-sm text-white/55"
+                          ><span class="size-2 rounded-full bg-yellow-300"></span>Suggestive</span
+                        >
+                        <span class="pl-3.5 text-2xs text-white/40 tabular-nums">31:10–31:18</span>
+                      </span>
+                      <svg class="size-3.5 text-white/55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                          d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span class="relative ml-2 h-5 w-9 rounded-full bg-white/15"
+                        ><span class="absolute top-0.5 left-0.5 size-4 rounded-full bg-white/60"></span
+                      ></span>
+                    </div>
+                  </div>
+                  <!-- The sharing line at the panel's foot. -->
+                  <span class="flex items-center justify-center gap-2 text-2xs text-white/35">
+                    <span class="flex items-center gap-1.5 text-white/75"
+                      ><svg
+                        class="size-3"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+                        /></svg
+                      >Copy share link</span
+                    >
+                    <span>·</span>
+                    <span class="text-white/75">Add from link</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div aria-labelledby="share-title">
+            <h2
+              id="share-title"
+              class="font-display text-[1.75rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.125rem]"
+            >
+              Share what you've screened
+            </h2>
+            <p class="mt-3.5 max-w-[42ch] text-base leading-relaxed text-white/55">
+              Send a friend a link to a title you've checked: they get exactly the scenes you filtered.
+            </p>
+            <div
+              class="mt-7 flex aspect-[16/11] items-center justify-center rounded-[14px] border border-white/[0.09] bg-white/[0.02] p-5 sm:p-9"
+            >
+              <!-- What the friend's scene manager shows for a pasted link (extension/src/ui/overlay/AddFromLink.tsx). -->
+              <div class="surface flex w-[88%] max-w-md flex-col gap-2.5 rounded-2xl p-4 text-xs" aria-hidden="true">
+                <span class="text-[11px] tracking-[0.1em] text-white/55 uppercase">From a link</span>
+                <span class="text-sm font-medium">Night Harbor · S2 E5</span>
+                <span class="flex items-center gap-3">
+                  <span class="font-medium">3 scenes</span>
+                  <span class="flex flex-1 gap-2.5 text-white/75 tabular-nums">
+                    <span class="flex items-center gap-1"><span class="size-2 rounded-full bg-red-500"></span>1</span>
+                    <span class="flex items-center gap-1"><span class="size-2 rounded-full bg-orange-500"></span>1</span>
+                    <span class="flex items-center gap-1"><span class="size-2 rounded-full bg-yellow-300"></span>1</span>
+                  </span>
+                  <span class="ui-control">Cancel</span>
+                  <span class="flex h-7 items-center rounded-md bg-white px-2.5 text-xs font-medium text-black">Use these scenes</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="questions" class="scroll-mt-4 border-t border-white/[0.09]" aria-labelledby="faq-title">
+        <div class="mx-auto max-w-[720px] px-6 py-14 sm:py-16 lg:py-20">
+          <h2
+            id="faq-title"
+            class="font-display text-[1.75rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.125rem]"
+          >
+            Questions
+          </h2>
+          <div class="mt-7 flex flex-col divide-y divide-white/[0.09] border-y border-white/[0.09]">
+            <details open class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-medium">
+                Is it free?<span aria-hidden="true" class="text-white/40 transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 text-white/60">Yes. There's no account and nothing to pay for.</p>
+            </details>
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-medium">
+                Does it filter every title?<span aria-hidden="true" class="text-white/40 transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 text-white/60">
+                It filters the scenes viewers have reported. A title nobody has reported yet plays as it is, until someone marks its scenes:
+                you can too.
+              </p>
+            </details>
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-medium">
+                Where does it work?<span aria-hidden="true" class="text-white/40 transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 text-white/60">
+                In Chrome, Edge and Firefox on a computer (and other browsers built on Chrome, such as Brave and Opera), on Netflix, Prime
+                Video, HBO Max, Paramount+, Disney+, Crunchyroll and Apple TV.
+              </p>
+            </details>
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-medium">
+                Can I send my censors to someone?<span aria-hidden="true" class="text-white/40 transition-transform group-open:rotate-45"
+                  >+</span
+                >
+              </summary>
+              <p class="mt-3 text-white/60">
+                Yes. Open Manage scenes while a title plays and copy its link: it holds every scene filtered for you there. Whoever you send
+                it to opens the title and pastes the link into their Manage scenes, and gets exactly those scenes, on any of the sites.
+              </p>
+            </details>
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-medium">
+                What does it store about me?<span aria-hidden="true" class="text-white/40 transition-transform group-open:rotate-45"
+                  >+</span
+                >
+              </summary>
+              <p class="mt-3 text-white/60">
+                The scenes you share, under an anonymous ID. Your settings and anything you keep "Just me" stay in your browser. The details
+                are in the
+                <a class="text-white underline underline-offset-2" href="https://github.com/Houdiee/PureStream/blob/main/PRIVACY.md"
+                  >privacy policy</a
+                >.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- The ending: one last place to get it. -->
+      <section
+        id="install"
+        class="scroll-mt-4 border-t border-white/[0.09] bg-[radial-gradient(60%_80%_at_50%_100%,rgb(255_255_255/0.07),transparent_70%)]"
+      >
+        <div class="mx-auto flex max-w-[720px] flex-col items-center px-6 py-20 text-center sm:py-28">
+          <img src="/mark.png" alt="" class="mb-6 size-10" />
+          <h2 class="font-display text-[2.25rem] leading-[1.06] font-medium tracking-[-0.035em] text-balance sm:text-[3rem]">
+            Add PureStream to your browser
+          </h2>
+          <div class="mt-8">
+            <div data-downloads class="flex flex-col gap-2.5 sm:flex-row items-center justify-center">
+              <a
+                data-store="chrome"
+                href="#"
+                class="flex h-11 w-48 items-center justify-center gap-2 rounded-lg bg-white text-sm font-medium text-black transition-colors hover:bg-white/90"
+              >
+                <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728Z"
+                  />
+                </svg>
+                Add to Chrome
+              </a>
+              <a
+                data-store="firefox"
+                href="#"
+                class="flex h-11 w-48 items-center justify-center gap-2 rounded-lg text-sm text-white ring-1 ring-white/15 transition-colors ring-inset hover:bg-white/5"
+              >
+                <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M8.824 7.287c.008 0 .004 0 0 0zm-2.8-1.4c.006 0 .003 0 0 0zm16.754 2.161c-.505-1.215-1.53-2.528-2.333-2.943.654 1.283 1.033 2.57 1.177 3.53l.002.02c-1.314-3.278-3.544-4.6-5.366-7.477-.091-.147-.184-.292-.273-.446a3.545 3.545 0 01-.13-.24 2.118 2.118 0 01-.172-.46.03.03 0 00-.027-.03.038.038 0 00-.021 0l-.006.001a.037.037 0 00-.01.005L15.624 0c-2.585 1.515-3.657 4.168-3.932 5.856a6.197 6.197 0 00-2.305.587.297.297 0 00-.147.37c.057.162.24.24.396.17a5.622 5.622 0 012.008-.523l.067-.005a5.847 5.847 0 011.957.222l.095.03a5.816 5.816 0 01.616.228c.08.036.16.073.238.112l.107.055a5.835 5.835 0 01.368.211 5.953 5.953 0 012.034 2.104c-.62-.437-1.733-.868-2.803-.681 4.183 2.09 3.06 9.292-2.737 9.02a5.164 5.164 0 01-1.513-.292 4.42 4.42 0 01-.538-.232c-1.42-.735-2.593-2.121-2.74-3.806 0 0 .537-2 3.845-2 .357 0 1.38-.998 1.398-1.287-.005-.095-2.029-.9-2.817-1.677-.422-.416-.622-.616-.8-.767a3.47 3.47 0 00-.301-.227 5.388 5.388 0 01-.032-2.842c-1.195.544-2.124 1.403-2.8 2.163h-.006c-.46-.584-.428-2.51-.402-2.913-.006-.025-.343.176-.389.206-.406.29-.787.616-1.136.974-.397.403-.76.839-1.085 1.303a9.816 9.816 0 00-1.562 3.52c-.003.013-.11.487-.19 1.073-.013.09-.026.181-.037.272a7.8 7.8 0 00-.069.667l-.002.034-.023.387-.001.06C.386 18.795 5.593 24 12.016 24c5.752 0 10.527-4.176 11.463-9.661.02-.149.035-.298.052-.448.232-1.994-.025-4.09-.753-5.844z"
+                  />
+                </svg>
+                Add to Firefox
+              </a>
+              <a
+                data-store="edge"
+                href="#"
+                class="hidden h-11 w-48 items-center justify-center gap-2 rounded-lg text-sm text-white ring-1 ring-white/15 transition-colors ring-inset hover:bg-white/5"
+              >
+                <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M21.86 17.86q.14 0 .25.12.1.13.1.25t-.11.33l-.32.46-.43.53-.44.5q-.21.25-.38.42l-.22.23q-.58.53-1.34 1.04-.76.51-1.6.91-.86.4-1.74.64t-1.67.24q-.9 0-1.69-.28-.8-.28-1.48-.78-.68-.5-1.22-1.17-.53-.66-.92-1.44-.38-.77-.58-1.6-.2-.83-.2-1.67 0-1 .32-1.96.33-.97.87-1.8.14.95.55 1.77.41.82 1.02 1.5.6.68 1.38 1.21.78.54 1.64.9.86.36 1.77.56.92.2 1.8.2 1.12 0 2.18-.24 1.06-.23 2.06-.72l.2-.1.2-.05zm-15.5-1.27q0 1.1.27 2.15.27 1.06.78 2.03.51.96 1.24 1.77.74.82 1.66 1.4-1.47-.2-2.8-.74-1.33-.55-2.48-1.37-1.15-.83-2.08-1.9-.92-1.07-1.58-2.33T.36 14.94Q0 13.54 0 12.06q0-.81.32-1.49.31-.68.83-1.23.53-.55 1.2-.96.66-.4 1.35-.66.74-.27 1.5-.39.78-.12 1.55-.12.7 0 1.42.1.72.12 1.4.35.68.23 1.32.57.63.35 1.16.83-.35 0-.7.07-.33.07-.65.23v-.02q-.63.28-1.2.74-.57.46-1.05 1.04-.48.58-.87 1.26-.38.67-.65 1.39-.27.71-.42 1.44-.15.72-.15 1.38zM11.96.06q1.7 0 3.33.39 1.63.38 3.07 1.15 1.43.77 2.62 1.93 1.18 1.16 1.98 2.7.49.94.76 1.96.28 1 .28 2.08 0 .89-.23 1.7-.24.8-.69 1.48-.45.68-1.1 1.22-.64.53-1.45.88-.54.24-1.11.36-.58.13-1.16.13-.42 0-.97-.03-.54-.03-1.1-.12-.55-.1-1.05-.28-.5-.19-.84-.5-.12-.09-.23-.24-.1-.16-.1-.33 0-.15.16-.35.16-.2.35-.5.2-.28.36-.68.16-.4.16-.95 0-1.06-.4-1.96-.4-.91-1.06-1.64-.66-.74-1.52-1.28-.86-.55-1.79-.89-.84-.3-1.72-.44-.87-.14-1.76-.14-1.55 0-3.06.45T.94 7.55q.71-1.74 1.81-3.13 1.1-1.38 2.52-2.35Q6.68 1.1 8.37.58q1.7-.52 3.58-.52Z"
+                  />
+                </svg>
+                Add to Edge
+              </a>
+            </div>
+          </div>
+          <p class="mt-6 text-[13px] text-white/55">Free, no account</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/[0.09]">
+      <div
+        class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 pt-8 text-[13px] text-white/55 sm:flex-row lg:px-16"
+      >
+        <span class="flex items-center gap-2 font-display font-semibold text-white"
+          ><img src="/mark.png" alt="" class="size-4" />PureStream</span
+        >
+        <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <a class="transition-colors hover:text-white" href="/donate/">Donate</a>
+          <a class="transition-colors hover:text-white" href="https://github.com/Houdiee/PureStream/blob/main/PRIVACY.md">Privacy</a>
+          <a class="transition-colors hover:text-white" href="https://github.com/Houdiee/PureStream/blob/main/LICENSE">Licence</a>
+          <a class="transition-colors hover:text-white" href="https://github.com/Houdiee/PureStream/issues/new?template=bug_report.yml"
+            >Report a bug</a
+          >
+        </nav>
+      </div>
+      <p class="mx-auto max-w-7xl px-6 pt-5 pb-8 text-center text-xs text-white/55 sm:text-left lg:px-16">
+        Not affiliated with any of the streaming services named on this page.
+      </p>
+    </footer>
+  </body>
+</html>

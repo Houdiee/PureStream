@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Store images · PureStream</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="/store/store.css" />
+    <style>
+      body {
+        margin: 0;
+        background: #050505;
+      }
+      /* Exactly the store's sizes; render.sh shows one at a time (?frame=…) and captures it. */
+      .frame {
+        position: relative;
+        width: 1280px;
+        height: 800px;
+        overflow: hidden;
+        background: #000;
+        margin-bottom: 24px;
+      }
+      .marquee-tile {
+        width: 1400px;
+        height: 560px;
+      }
+      .tile {
+        width: 440px;
+        height: 280px;
+      }
+      .og {
+        width: 1200px;
+        height: 630px;
+      }
+      body.one .frame {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body class="font-sans text-white antialiased">
+    <!-- The Chrome Web Store's screenshots (1280×800) and small promo tile (440×280). The UI in them is the landing
+         page's own (its data-shot pieces, copied in by store.ts), so the two stay alike. -->
+
+    <section class="frame" data-frame="1">
+      <div class="relative grid h-full grid-cols-[0.75fr_1.25fr] items-center gap-12 px-16">
+        <div>
+          <span class="flex items-center gap-2.5 font-display text-lg font-semibold"
+            ><img src="/mark.png" alt="" class="size-7" />PureStream</span
+          >
+          <h1 class="mt-8 text-6xl leading-[1.04] font-display font-medium tracking-[-0.035em]">
+            Censor sexual content in any show or movie.
+          </h1>
+          <p class="mt-6 text-xl leading-relaxed text-white/60">
+            Skips, blurs or blacks out sexual content on Netflix, Prime Video, HBO Max, Disney+ and more.
+          </p>
+          <p class="mt-4 text-base text-white/45">Free · No account</p>
+        </div>
+        <div data-place="hero"></div>
+      </div>
+    </section>
+
+    <section class="frame" data-frame="2">
+      <div class="relative flex h-full flex-col items-center justify-center px-16">
+        <h1 class="text-center text-6xl font-display font-medium tracking-[-0.035em]">Skip, blur or black it out</h1>
+        <p class="mt-5 text-center text-xl text-white/60">You choose what happens at each severity. The rest is automatic.</p>
+        <div data-place="actions" class="mt-12 w-full"></div>
+      </div>
+    </section>
+
+    <section class="frame" data-frame="3">
+      <div class="relative grid h-full grid-cols-2 items-center gap-14 px-16">
+        <div>
+          <h1 class="text-6xl leading-[1.04] font-display font-medium tracking-[-0.035em]">Add your own censors</h1>
+          <p class="mt-6 text-xl leading-relaxed text-white/60">
+            Mark where a scene starts and ends, and how severe it was. For everyone who watches it, or just for you.
+          </p>
+        </div>
+        <div data-place="report" style="zoom: 1.35"></div>
+      </div>
+    </section>
+
+    <section class="frame" data-frame="4">
+      <div class="relative grid h-full grid-cols-2 items-center gap-14 px-16">
+        <div data-place="manager" style="zoom: 1.35"></div>
+        <div>
+          <h1 class="text-6xl leading-[1.04] font-display font-medium tracking-[-0.035em]">Every scene in one place</h1>
+          <p class="mt-6 text-xl leading-relaxed text-white/60">
+            See each scene before it plays, switch one off just for you, or send them all to someone with a link.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame" data-frame="5">
+      <div class="relative grid h-full grid-cols-[0.8fr_1.2fr] items-center gap-12 px-16">
+        <div>
+          <h1 class="text-6xl leading-[1.04] font-display font-medium tracking-[-0.035em]">Kept accurate by viewers</h1>
+          <p class="mt-6 text-xl leading-relaxed text-white/60">
+            After a scene, a tap says whether it was right, or what it was instead. Skip past something nobody marked, and PureStream asks
+            what it was. Every answer makes what's filtered better for everyone.
+          </p>
+        </div>
+        <div data-place="community" style="zoom: 1.25"></div>
+      </div>
+    </section>
+
+    <!-- The marquee tile (1400×560): shown only if the store features PureStream. -->
+    <section class="frame marquee-tile" data-frame="marquee">
+      <div class="relative grid h-full grid-cols-[0.8fr_1.2fr] items-center gap-12 px-16">
+        <div>
+          <span class="flex items-center gap-2.5 font-display text-lg font-semibold"
+            ><img src="/mark.png" alt="" class="size-7" />PureStream</span
+          >
+          <p class="mt-6 text-5xl leading-[1.05] font-display font-medium tracking-[-0.035em]">
+            Censor sexual content in any show or movie.
+          </p>
+          <p class="mt-5 text-lg text-white/55">Free · No account · Chrome and Firefox</p>
+        </div>
+        <div data-place="hero" style="width: 700px; justify-self: end"></div>
+      </div>
+    </section>
+
+    <!-- The link preview (1200×630, Open Graph): what a link to the site shows in chats and posts. Rendered to
+         public/og.png, which the pages name in og:image. -->
+    <section class="frame og" data-frame="og">
+      <div class="relative grid h-full grid-cols-[0.85fr_1.15fr] items-center gap-10 px-14">
+        <div>
+          <span class="flex items-center gap-2.5 font-display text-lg font-semibold"
+            ><img src="/mark.png" alt="" class="size-7" />PureStream</span
+          >
+          <p class="mt-6 text-[2.75rem] leading-[1.05] font-display font-medium tracking-[-0.035em]">
+            Censor sexual content in any show or movie.
+          </p>
+          <p class="mt-5 text-lg text-white/55">Free · No account · Chrome and Firefox</p>
+        </div>
+        <div data-place="hero" style="width: 620px; justify-self: end"></div>
+      </div>
+    </section>
+
+    <section class="frame tile" data-frame="tile">
+      <div class="scene-blur absolute inset-[-10%] opacity-60 blur-[14px]"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
+      <div class="relative flex h-full flex-col justify-center px-8">
+        <span class="flex items-center gap-2 font-display text-base font-semibold"
+          ><img src="/mark.png" alt="" class="size-6" />PureStream</span
+        >
+        <p class="mt-4 max-w-[17rem] text-[1.7rem] leading-[1.1] font-display font-medium tracking-[-0.03em]">
+          Censor sexual content in any show or movie.
+        </p>
+      </div>
+    </section>
+
+    <script type="module" src="/store/store.ts"></script>
+  </body>
+</html>
