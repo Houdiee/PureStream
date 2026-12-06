@@ -8,7 +8,7 @@ import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, ClipboardIcon, ExternalIc
 import { DONATE_URL } from "../../url";
 import { getLogsText } from "../../logger";
 import { Switch } from "../shared/Switch";
-import { CARD, COPIED_MS, ICON_BUTTON, PAGE, PRIMARY_BUTTON, SECONDARY_BUTTON } from "../shared/theme";
+import { CARD, COPIED_MS, ICON_BUTTON, PAGE, PRIMARY_BUTTON, SCROLL, SECONDARY_BUTTON } from "../shared/theme";
 import { Kbd, MANAGER_KEY, REPORT_KEY } from "../shared/Kbd";
 import { OPEN_REPORT_PANEL, OPEN_SCENE_MANAGER, type TabMessage } from "../../messaging";
 import { ResultAsync } from "neverthrow";
@@ -30,9 +30,8 @@ const SupportLink = () => (
 // The repo's bug report form (.github/ISSUE_TEMPLATE/bug_report.yml), which asks for the copied logs.
 const BUG_REPORT_URL = "https://github.com/Houdiee/PureStream/issues/new?template=bug_report.yml";
 
-// A row of a settings group, as in iOS Settings. Compact, so Settings is no taller than the main view, which sets
-// the popup's height.
-const ROW = "flex w-full items-center justify-between gap-6 px-3 py-2 text-left";
+// A row of a settings group, as in iOS Settings.
+const ROW = "flex w-full items-center justify-between gap-6 px-3 py-2.5 text-left";
 
 const Group = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="flex flex-col gap-1.5">
@@ -105,11 +104,8 @@ const PowerSwitch = ({ on, onToggle }: { on: boolean; onToggle: () => void }) =>
   </button>
 );
 
-// Both views share one grid cell, so the popup is the size of the larger and never resizes between them. Settings
-// slides in from the right over the main view, which drifts left and dims (iOS's push). Its z-index keeps it on
-// top once it stops moving, when the main view, still moved and dimmed, would otherwise paint over it.
-const SLIDE =
-  "relative [grid-area:1/1] flex flex-col gap-3 p-3 transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none";
+// Settings slides in from the right over the main view, which drifts left and dims (iOS's push).
+const SLIDE = "transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none";
 
 const OFF_TEXT: Record<OffReason, string> = {
   ads: "Off: this video has ads",
@@ -165,8 +161,8 @@ export const Popup = () => {
 
   return (
     // As wide as its widest line; what was read from the page is cut to fit instead.
-    <div className={`grid w-max min-w-full overflow-hidden text-white ${PAGE}`}>
-      <div inert={inSettings} className={`${SLIDE} ${inSettings ? "-translate-x-1/4 opacity-40" : ""}`}>
+    <div className={`relative w-max min-w-full overflow-hidden text-white ${PAGE}`}>
+      <div inert={inSettings} className={`relative flex flex-col gap-3 p-3 ${SLIDE} ${inSettings ? "-translate-x-1/4 opacity-40" : ""}`}>
         <div className="flex h-7 items-center justify-between gap-1.5">
           <span className="flex items-center gap-1.5 text-sm font-medium">
             <img src="/mark.png" alt="" className="size-5" />
@@ -236,54 +232,58 @@ export const Popup = () => {
         <SupportLink />
       </div>
 
+      {/* The main view's size, which is the popup's: fixed, so Settings scrolls under its header instead. On top
+          (z-10) once it stops moving, when the main view, still moved and dimmed, would otherwise paint over it. */}
       <div
         inert={!inSettings}
-        className={`${SLIDE} ${PAGE} ${inSettings ? "" : "translate-x-[calc(100%+2rem)]"} z-10 shadow-[-12px_0_24px_-12px_rgb(0_0_0/0.7)]`}
+        className={`absolute inset-0 z-10 flex flex-col ${SLIDE} ${PAGE} ${inSettings ? "" : "translate-x-[calc(100%+2rem)]"} shadow-[-12px_0_24px_-12px_rgb(0_0_0/0.7)]`}
       >
-        <div className="flex h-7 items-center gap-1">
+        <div className="flex h-7 shrink-0 items-center gap-1 m-3 mb-0">
           <button ref={backButton} onClick={() => setInSettings(false)} aria-label="Back" className={`-ml-1.5 ${ICON_BUTTON}`}>
             <ChevronLeftIcon className="size-4" />
           </button>
           <h1 className="text-sm font-medium">Settings</h1>
         </div>
-        {config && (
-          <Group title="Filtering">
-            <SwitchRow
-              label="Community reports"
-              description="Use the reports of other users"
-              checked={config.communityReportsEnabled}
-              onToggle={toggleCommunityReports}
-            />
-            <SwitchRow
-              label="Check scenes for everyone"
-              description="After a scene, ask if it was right"
-              checked={config.promptsEnabled}
-              onToggle={togglePrompts}
-            />
-            <SwitchRow
-              label="Report skips for everyone"
-              description="When you skip ahead, ask what it was"
-              checked={config.skipPromptsEnabled}
-              onToggle={toggleSkipPrompts}
+        <div className={`flex min-h-0 flex-1 flex-col gap-3 p-3 ${SCROLL}`}>
+          {config && (
+            <Group title="Filtering">
+              <SwitchRow
+                label="Community reports"
+                description="Use the reports of other users"
+                checked={config.communityReportsEnabled}
+                onToggle={toggleCommunityReports}
+              />
+              <SwitchRow
+                label="Check scenes for everyone"
+                description="After a scene, ask if it was right"
+                checked={config.promptsEnabled}
+                onToggle={togglePrompts}
+              />
+              <SwitchRow
+                label="Report skips for everyone"
+                description="When you skip ahead, ask what it was"
+                checked={config.skipPromptsEnabled}
+                onToggle={toggleSkipPrompts}
+              />
+            </Group>
+          )}
+          {saveFailed && <SaveFailed />}
+          <Group title="Help">
+            <CopyLogsRow />
+            <ActionRow
+              label="Report a bug"
+              description="Opens the form on GitHub"
+              icon={<ExternalIcon className="size-3.5" />}
+              onClick={() => void openTab(BUG_REPORT_URL)}
             />
           </Group>
-        )}
-        {saveFailed && <SaveFailed />}
-        <Group title="Help">
-          <CopyLogsRow />
-          <ActionRow
-            label="Report a bug"
-            description="Opens the form on GitHub"
-            icon={<ExternalIcon className="size-3.5" />}
-            onClick={() => void openTab(BUG_REPORT_URL)}
-          />
-        </Group>
-        <Group title="About">
-          <div className={ROW}>
-            <span className="text-xs font-medium">Version</span>
-            <span className="text-xs text-white/55 tabular-nums">{browser.runtime.getManifest().version}</span>
-          </div>
-        </Group>
+          <Group title="About">
+            <div className={ROW}>
+              <span className="text-xs font-medium">Version</span>
+              <span className="text-xs text-white/55 tabular-nums">{browser.runtime.getManifest().version}</span>
+            </div>
+          </Group>
+        </div>
       </div>
     </div>
   );

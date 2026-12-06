@@ -207,9 +207,10 @@ under it, [No] [Not sure] [Yes], with Adjust, 8 s.
 - **Two views, as in iOS Settings:** the main view, and Settings behind its row ("Settings ›"). Settings slides in from
   the right over the main view, which drifts left and dims; the back button (‹) slides it out. The popup always opens
   on the main view.
-- **Size:** both views share one grid cell, so the popup is the size of the larger and never resizes between them. As
-  wide as its widest line plus a 24 px gap before each row's control (`w-max`, `gap-6`; the window sizes to it). What
-  was read from the page is cut to fit instead (`contain: inline-size`), so a long title doesn't widen it.
+- **Size:** the main view's, fixed: Settings covers exactly that and scrolls under its header, so the popup never
+  resizes between them. As wide as its widest line plus a 24 px gap before each row's control (`w-max`, `gap-6`; the
+  window sizes to it). What was read from the page is cut to fit instead (`contain: inline-size`), so a long title
+  doesn't widen it.
 - **The on/off switch** in the main view's top right corner, not in Settings, labelled ON / OFF so it isn't taken for a setting (`config.enabled`):
   off, every tab stops filtering, the status reads "Off" and "Nothing is filtered on any site". Settings stay editable.
 - **Status:** Checking… / Active / Inactive / "Off: this video has ads" / "Off: couldn't read the player's clock" /
