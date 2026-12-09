@@ -1,0 +1,180 @@
+# Releases the extension when a push to main changes its version (AGENTS.md, Releasing).
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: [extension/package.json]
+  # Releases the version on main if it has no tag yet, e.g. after a push that couldn't be compared.
+  workflow_dispatch:
+
+concurrency: release
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      release: ${{ steps.check.outputs.release }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: check
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          version=$(jq -r .version extension/package.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
+            echo "v$version is already released."
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          elif ! before=$(git show "$BEFORE:extension/package.json" 2> /dev/null); then
+            echo "::warning::The previous push isn't in the history; run this workflow by hand to release v$version."
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          elif [ "$(jq -r .version <<< "$before")" = "$version" ]; then
+            echo "The version is still $version."
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  # The three checks, then the zips.
+  build:
+    needs: version
+    if: needs.version.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: purestream
+          POSTGRES_PASSWORD: purestream
+          POSTGRES_DB: purestream
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U purestream -d purestream" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: extension/package.json
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: api/go.mod
+          cache-dependency-path: api/go.sum
+
+      - name: Extension check
+        working-directory: extension
+        run: pnpm install --frozen-lockfile && pnpm run check
+      - name: API check
+        working-directory: api
+        env:
+          PURESTREAM_TEST_DATABASE_URL: postgres://purestream:purestream@localhost:5432/purestream?sslmode=disable
+        run: |
+          unformatted=$(gofmt -l .) && [ -z "$unformatted" ] || { echo "Not gofmt'd: $unformatted"; exit 1; }
+          go build ./...
+          go vet ./...
+          go test ./...
+      - name: Website check
+        working-directory: website
+        run: pnpm install --frozen-lockfile && pnpm run check
+
+      - name: Zips
+        working-directory: extension
+        run: pnpm run zip && pnpm run zip:firefox
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zips
+          path: extension/.output/*.zip
+          if-no-files-found: error
+
+  # One job per store, so "Re-run failed jobs" retries only the store that failed.
+  chrome:
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    environment: stores
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: extension/package.json
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: zips
+          path: zips
+      - name: Submit to the Chrome Web Store
+        working-directory: extension
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          KEY: ${{ secrets.CHROME_SERVICE_ACCOUNT_KEY }}
+          CHROME_API_VERSION: v2
+          CHROME_EXTENSION_ID: ${{ vars.CHROME_EXTENSION_ID }}
+          CHROME_PUBLISHER_ID: ${{ vars.CHROME_PUBLISHER_ID }}
+        run: |
+          pnpm install --frozen-lockfile
+          # The service account's JSON key, as Google Cloud downloads it.
+          CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL=$(jq -r .client_email <<< "$KEY")
+          CHROME_SERVICE_ACCOUNT_PRIVATE_KEY=$(jq -r .private_key <<< "$KEY")
+          export CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL CHROME_SERVICE_ACCOUNT_PRIVATE_KEY
+          export CHROME_ZIP=../zips/purestream-extension-$VERSION-chrome.zip
+          pnpm exec wxt submit
+
+  firefox:
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    environment: stores
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: extension/package.json
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: zips
+          path: zips
+      - name: Submit to addons.mozilla.org
+        working-directory: extension
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          FIREFOX_EXTENSION_ID: purestream@purestream.ext
+          FIREFOX_CHANNEL: listed
+          FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
+          FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
+        run: |
+          pnpm install --frozen-lockfile
+          export FIREFOX_ZIP=../zips/purestream-extension-$VERSION-firefox.zip
+          export FIREFOX_SOURCES_ZIP=../zips/purestream-extension-$VERSION-sources.zip
+          pnpm exec wxt submit
+
+  # After both stores took it, so a failed upload can be re-run before the version is tagged.
+  release:
+    needs: [version, chrome, firefox]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: zips
+          path: zips
+      - name: Tag and GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          gh release create "v$VERSION" zips/*.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "v$VERSION" --generate-notes

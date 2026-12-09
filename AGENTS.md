@@ -165,7 +165,8 @@ LICENSE              PolyForm Noncommercial 1.0.0: personal and other non-commer
 PRIVACY.md           the privacy policy the store listings link to
 SECURITY.md          how to report a vulnerability privately
 CONTRIBUTING.md      for contributors: issues first, the docs, the checks
-.github/             ISSUE_TEMPLATE/bug_report.yml: the bug report form "Report a bug" opens (the popup's Settings)
+.github/             ISSUE_TEMPLATE/bug_report.yml: the bug report form "Report a bug" opens (the popup's Settings);
+                     workflows/release.yml: the release (_Releasing_)
 flake.nix, .lock     Nix dev shell (pnpm, node, go), x86_64-linux
 .prettierrc          Prettier config for the extension and the docs
 store/               what's pasted or uploaded to the store dashboards by hand: listing.md (every field's text) and images/
@@ -211,7 +212,7 @@ pnpm run dev                         # the site and its checkout function on loc
 The extension shows error toasts when the API isn't running. The dev Chrome loads PureStream unpacked from
 `extension/.output/chrome-mv3` once (chrome://extensions, Developer mode, Load unpacked).
 
-**Checks before handing off** (there's no CI):
+**Checks before handing off** (CI runs them only for a release, _Releasing_):
 
 | What      | Command                                                                                                                                                                                                                                                     |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -231,15 +232,30 @@ extension version still installed (`docs/api.md`, _The contract with the extensi
 
 1. **The version** is in `extension/package.json` (WXT puts it in the manifest): 1 to 4 numbers, no suffix, higher than
    the last upload, which every store requires. The middle number for features, the last for fixes. The example
-   requests in `api/cmd/api/testdata/contract.json` carry it too.
-2. **The checks** (_Setup and checks_), all three.
-3. **The zips:** `cd extension && pnpm run zip && pnpm run zip:firefox` writes `.output/purestream-extension-<version>-`
-   `chrome.zip` (the Chrome Web Store), `-firefox.zip` and `-sources.zip` (addons.mozilla.org asks for
-   the source, built as this file's setup says). They're built where `pnpm run dev` writes, replacing the dev build
-   until the dev server builds again.
-4. **Tag and release:** the commit tagged `v<version>`, and a GitHub Release with short notes and the three zips.
-5. **The stores:** each upload is reviewed, with the listing text and images in `store/`.
-   Browsers then update on their own schedule.
+   requests in `api/cmd/api/testdata/contract.json` carry it too. Pushing a new one to `main` releases it.
+2. **The release workflow** (`.github/workflows/release.yml`) runs when a push to `main` changes the version and
+   `v<version>` isn't tagged yet:
+   - **the checks** (_Setup and checks_), all three;
+   - **the zips** (`pnpm run zip && pnpm run zip:firefox`): `purestream-extension-<version>-chrome.zip` for the Chrome
+     Web Store, `-firefox.zip` and `-sources.zip` (addons.mozilla.org asks for the source, built as this file's setup
+     says);
+   - **each store's upload** (`wxt submit`), one job per store, so "Re-run failed jobs" retries only the one that
+     failed;
+   - **the tag and release:** `v<version>`, and a GitHub Release with the three zips and generated notes, to shorten by
+     hand.
+
+   A push it can't compare with the one before (history rewritten) releases nothing: run the workflow from the Actions
+   tab then.
+
+3. **Its settings** are in the GitHub environment `stores` (add a required reviewer there to approve each upload): the
+   secrets `CHROME_SERVICE_ACCOUNT_KEY` (a Google Cloud service account's JSON key, with the Chrome Web Store API turned
+   on and the account added to the publisher in the developer dashboard), `FIREFOX_JWT_ISSUER` and `FIREFOX_JWT_SECRET`
+   (addons.mozilla.org's API keys), and the variables `CHROME_EXTENSION_ID` and `CHROME_PUBLISHER_ID`.
+4. **The stores** review each upload: the Chrome Web Store publishes it once approved, addons.mozilla.org signs it
+   after its automated review. The listing text and images in `store/` are pasted by hand. Browsers then update on
+   their own schedule.
+
+Zips built by hand land where `pnpm run dev` writes, replacing the dev build until the dev server builds again.
 
 ## Roadmap
 
