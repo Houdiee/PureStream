@@ -1,5 +1,5 @@
 {
-  "headers": { "X-Reporter-Id": "ffffffff-0000-4000-8000-000000000006", "X-PureStream-Version": "1.0.0" },
+  "headers": { "X-Reporter-Id": "ffffffff-0000-4000-8000-000000000006", "X-PureStream-Version": "1.1.0" },
   "examples": {
     "show": {
       "context": {
