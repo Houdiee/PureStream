@@ -270,15 +270,16 @@
       <!-- The main thing: sexual scenes are handled on their own, the way the viewer chose. -->
       <section id="how" class="scroll-mt-4 border-t border-white/[0.09]" aria-labelledby="auto-title">
         <div class="mx-auto max-w-7xl px-6 py-14 sm:py-16 lg:px-16 lg:py-20">
-          <div class="max-w-[46ch]">
+          <!-- Centered over the three, as in the store's second image. -->
+          <div class="mx-auto max-w-2xl text-center">
             <h2
               id="auto-title"
               class="font-display text-[1.75rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.125rem]"
             >
-              Filtered as it plays
+              Skip, blur or black it out
             </h2>
-            <p class="mt-3.5 max-w-[42ch] text-base leading-relaxed text-white/55">
-              Choose what each severity does once. From then on, sexual scenes are handled as they play, with a short note so you know.
+            <p class="mt-3.5 text-base leading-relaxed text-balance text-white/55">
+              You choose what happens at each severity. The rest is automatic.
             </p>
           </div>
           <div data-shot="actions" class="mt-10 grid gap-8 md:grid-cols-3 md:gap-5">
@@ -348,144 +349,65 @@
         </div>
       </section>
 
-      <!-- Each severity offers every action; the buttons work here (main.ts), as an example of the popup's choice. -->
-      <section class="border-t border-white/[0.09]" aria-labelledby="levels-title">
+      <!-- Viewers keep the scenes right: the question after a scene. -->
+      <section class="border-t border-white/[0.09]" aria-labelledby="community-title">
         <div
           class="mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 sm:py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16 lg:px-16 lg:py-20"
         >
           <div>
             <h2
-              id="levels-title"
+              id="community-title"
               class="font-display text-[1.75rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.125rem]"
             >
-              You decide what each severity does
+              Kept accurate by viewers
             </h2>
             <p class="mt-3.5 max-w-[42ch] text-base leading-relaxed text-white/55">
-              Pick an action for each one, with the sound on or muted. Try it here; in PureStream it's one click in the popup.
+              After a scene, one tap says whether it was right, or what it was instead. Skip past something nobody marked, and PureStream
+              asks what it was. Every answer makes what's filtered better for everyone.
             </p>
           </div>
-          <ul class="border-t border-white/[0.09]">
-            <li class="grid items-center gap-3 border-b border-white/[0.09] py-4 sm:grid-cols-[minmax(0,1fr)_auto]">
-              <div>
-                <p class="flex items-center gap-2.5 font-display text-base font-medium">
-                  <span class="size-[7px] rounded-full bg-yellow-300"></span>Suggestive
-                </p>
-                <p class="mt-0.5 pl-4 text-[13px] text-white/55">Kissing or innuendo</p>
-              </div>
+          <!-- The question (extension/src/playback/scene-toasts.ts), over the story going on; the store's third image too. -->
+          <div data-shot="community" class="w-full" aria-hidden="true">
+            <div class="scene-question relative aspect-video overflow-hidden rounded-[10px] ring-1 ring-white/[0.07]">
+              <div class="frame-foot absolute inset-0"></div>
               <div
-                data-choice
-                role="group"
-                aria-label="What a suggestive scene does"
-                class="flex gap-0.5 justify-self-start rounded-lg bg-white/5 p-[3px] sm:justify-self-end"
+                class="surface absolute top-3.5 left-1/2 flex w-[calc(100%-1.5rem)] max-w-sm -translate-x-1/2 flex-col gap-2.5 overflow-hidden rounded-xl p-3 sm:top-4"
               >
-                <button
-                  type="button"
-                  aria-pressed="false"
-                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
-                >
-                  Nothing</button
-                ><button
-                  type="button"
-                  aria-pressed="true"
-                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
-                >
-                  Blur</button
-                ><button
-                  type="button"
-                  aria-pressed="false"
-                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
-                >
-                  Blackout</button
-                ><button
-                  type="button"
-                  aria-pressed="false"
-                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
-                >
-                  Skip
-                </button>
+                <div class="flex items-center gap-2">
+                  <svg class="size-4 shrink-0 text-white/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M9.5 9a2.5 2.5 0 0 1 4.9.75c0 1.5-2.15 1.9-2.4 3.25" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="12" cy="17" r="1.25" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span class="flex min-w-0 flex-1 flex-col">
+                    <span class="text-sm">Was that scene explicit?</span>
+                    <span class="text-xs text-white/55"
+                      >Nudity or sex shown · Timing off? <span class="font-medium text-white/85">Adjust</span></span
+                    >
+                  </span>
+                  <svg class="size-3.5 shrink-0 text-white/55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="flex gap-1.5">
+                  <span class="ui-control flex-1">No</span><span class="ui-control flex-1">Not sure</span
+                  ><span class="ui-control flex-1">Yes</span>
+                </div>
+                <span class="absolute bottom-0 left-0 h-0.5 w-[62%] bg-white/35"></span>
               </div>
-            </li>
-            <li class="grid items-center gap-3 border-b border-white/[0.09] py-4 sm:grid-cols-[minmax(0,1fr)_auto]">
-              <div>
-                <p class="flex items-center gap-2.5 font-display text-base font-medium">
-                  <span class="size-[7px] rounded-full bg-orange-500"></span>Revealing
-                </p>
-                <p class="mt-0.5 pl-4 text-[13px] text-white/55">Underwear or implied sex</p>
+              <div class="absolute inset-x-[4.5%] bottom-[6%] flex flex-col gap-1.5">
+                <div class="relative h-[3px] rounded-full bg-white/25">
+                  <div class="absolute inset-y-0 left-0 rounded-full bg-white" style="width: 58%"></div>
+                  <div class="absolute inset-y-0 rounded-full bg-red-500" style="left: 50%; width: 8%"></div>
+                  <div
+                    class="absolute top-1/2 size-[11px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow"
+                    style="left: 58%"
+                  ></div>
+                </div>
+                <div class="flex justify-between font-mono text-[10.5px] text-white/75"><span>5:41</span><span>48:16</span></div>
               </div>
-              <div
-                data-choice
-                role="group"
-                aria-label="What a revealing scene does"
-                class="flex gap-0.5 justify-self-start rounded-lg bg-white/5 p-[3px] sm:justify-self-end"
-              >
-                <button
-                  type="button"
-                  aria-pressed="false"
-                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
-                >
-                  Nothing</button
-                ><button
-                  type="button"
-                  aria-pressed="false"
-                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
-                >
-                  Blur</button
-                ><button
-                  type="button"
-                  aria-pressed="true"
-                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
-                >
-                  Blackout</button
-                ><button
-                  type="button"
-                  aria-pressed="false"
-                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
-                >
-                  Skip
-                </button>
-              </div>
-            </li>
-            <li class="grid items-center gap-3 border-b border-white/[0.09] py-4 sm:grid-cols-[minmax(0,1fr)_auto]">
-              <div>
-                <p class="flex items-center gap-2.5 font-display text-base font-medium">
-                  <span class="size-[7px] rounded-full bg-red-500"></span>Explicit
-                </p>
-                <p class="mt-0.5 pl-4 text-[13px] text-white/55">Nudity or sex shown</p>
-              </div>
-              <div
-                data-choice
-                role="group"
-                aria-label="What a explicit scene does"
-                class="flex gap-0.5 justify-self-start rounded-lg bg-white/5 p-[3px] sm:justify-self-end"
-              >
-                <button
-                  type="button"
-                  aria-pressed="false"
-                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
-                >
-                  Nothing</button
-                ><button
-                  type="button"
-                  aria-pressed="false"
-                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
-                >
-                  Blur</button
-                ><button
-                  type="button"
-                  aria-pressed="false"
-                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
-                >
-                  Blackout</button
-                ><button
-                  type="button"
-                  aria-pressed="true"
-                  class="rounded-md px-2.5 py-1.5 text-[12.5px] text-white/55 transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white"
-                >
-                  Skip
-                </button>
-              </div>
-            </li>
-          </ul>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -502,7 +424,7 @@
               Add your own censors
             </h2>
             <p class="mt-3.5 max-w-[42ch] text-base leading-relaxed text-white/55">Mark a scene once, for everyone or just for you.</p>
-            <ol class="mt-7 flex flex-col gap-3.5 text-[15px]">
+            <ol data-shot="steps" class="mt-7 flex flex-col gap-3.5 text-[15px]">
               <li class="flex items-center gap-3">
                 <span class="flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] font-medium ring-1 ring-white/25"
                   >1</span
@@ -587,68 +509,6 @@
                     <span class="flex h-7 items-center rounded-md bg-white px-3 text-xs font-medium text-neutral-900">Submit</span>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Viewers keep the scenes right: the question after a scene. -->
-      <section class="border-t border-white/[0.09]" aria-labelledby="community-title">
-        <div
-          class="mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 sm:py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16 lg:px-16 lg:py-20"
-        >
-          <div>
-            <h2
-              id="community-title"
-              class="font-display text-[1.75rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.125rem]"
-            >
-              Kept accurate by viewers
-            </h2>
-            <p class="mt-3.5 max-w-[42ch] text-base leading-relaxed text-white/55">
-              After a scene, one tap says whether it was right, or what it was instead. Skip past something nobody marked, and PureStream
-              asks what it was. Every answer makes what's filtered better for everyone.
-            </p>
-          </div>
-          <!-- The question (extension/src/playback/scene-toasts.ts), over the story going on; the store's fifth image too. -->
-          <div data-shot="community" class="w-full" aria-hidden="true">
-            <div class="scene-question relative aspect-video overflow-hidden rounded-[10px] ring-1 ring-white/[0.07]">
-              <div class="frame-foot absolute inset-0"></div>
-              <div
-                class="surface absolute top-3.5 left-1/2 flex w-[calc(100%-1.5rem)] max-w-sm -translate-x-1/2 flex-col gap-2.5 overflow-hidden rounded-xl p-3 sm:top-4"
-              >
-                <div class="flex items-center gap-2">
-                  <svg class="size-4 shrink-0 text-white/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M9.5 9a2.5 2.5 0 0 1 4.9.75c0 1.5-2.15 1.9-2.4 3.25" stroke-linecap="round" stroke-linejoin="round" />
-                    <circle cx="12" cy="17" r="1.25" fill="currentColor" stroke="none" />
-                  </svg>
-                  <span class="flex min-w-0 flex-1 flex-col">
-                    <span class="text-sm">Was that scene explicit?</span>
-                    <span class="text-xs text-white/55"
-                      >Nudity or sex shown · Timing off? <span class="font-medium text-white/85">Adjust</span></span
-                    >
-                  </span>
-                  <svg class="size-3.5 shrink-0 text-white/55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" />
-                  </svg>
-                </div>
-                <div class="flex gap-1.5">
-                  <span class="ui-control flex-1">No</span><span class="ui-control flex-1">Not sure</span
-                  ><span class="ui-control flex-1">Yes</span>
-                </div>
-                <span class="absolute bottom-0 left-0 h-0.5 w-[62%] bg-white/35"></span>
-              </div>
-              <div class="absolute inset-x-[4.5%] bottom-[6%] flex flex-col gap-1.5">
-                <div class="relative h-[3px] rounded-full bg-white/25">
-                  <div class="absolute inset-y-0 left-0 rounded-full bg-white" style="width: 58%"></div>
-                  <div class="absolute inset-y-0 rounded-full bg-red-500" style="left: 50%; width: 8%"></div>
-                  <div
-                    class="absolute top-1/2 size-[11px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow"
-                    style="left: 58%"
-                  ></div>
-                </div>
-                <div class="flex justify-between font-mono text-[10.5px] text-white/75"><span>5:41</span><span>48:16</span></div>
               </div>
             </div>
           </div>

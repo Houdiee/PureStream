@@ -17,20 +17,19 @@ The landing page, in order:
 1. What it's for and the store buttons, beside a browser playing on after a skip, PureStream's popup open from its
    toolbar button.
 2. The sites it works on (their logos, sliding).
-3. Filtering as it plays: one explicit scene skipped, blurred, blacked out.
-4. What each severity does (buttons a visitor can try).
+3. Skip, blur or black it out: one explicit scene skipped, blurred, blacked out, by the viewer's choice per severity.
+4. Viewers keeping scenes right: the question after a scene.
 5. Adding your own censors: three numbered steps beside the report panel.
-6. Viewers keeping scenes right: the question after a scene.
-7. One report working on every site: one report branching to the other sites.
-8. The scene manager and sharing, side by side.
-9. A short FAQ, a closing band with the store buttons, the footer.
+6. One report working on every site: one report branching to the other sites.
+7. The scene manager and sharing, side by side.
+8. A short FAQ, a closing band with the store buttons, the footer.
 
 ## Layout
 
 ```
 index.html        every section, including the extension's UI copied in HTML: the popup, the toasts, the report panel, the scene manager
 src/style.css     Tailwind and the fonts (Inter, Inter Tight for headings, IBM Plex Mono for timecodes), the extension's glass (`surface`), its popup page, cards and controls (`popup-page`, `ui-card`, `ui-control`), the scene photos (`scene-hero`, `scene-skip`, `scene-blur`, `scene-question`), a frame's darkened foot (`frame-foot`), a soft light behind a panel (`stand`), the logos' strip (`marquee`)
-src/main.ts       the visitor's browser gets the white store button (Firefox's on Firefox, Chrome's everywhere else), in each `data-downloads` group; the severity example's buttons (`data-choice`), one pressed per severity
+src/main.ts       the visitor's browser gets the white store button (Firefox's on Firefox, Chrome's everywhere else), in each `data-downloads` group
 share/index.html  the share page, served at /share/: a shared title, its scenes, how to add them (in PureStream's scene manager), Copy link, and the store buttons
 src/share.ts      reads the link to show it (nothing after the `#`: the homepage); Copy link (a tick for 1.5 s); another link pasted over it reloads the page
 donate/index.html the donate page, served at /donate/ (_Donations_)
@@ -113,8 +112,7 @@ names, same sizes), then `bash shots/render.sh` again, for the store images and 
   markup, classes and wording (the source file is named beside each): crisp at any size, with a made-up show ("Night
   Harbor") and no key badges. They keep the core ideas, not every detail: update one when the extension gains a key
   feature it should show (the scene manager's sharing line), not for every change.
-- **The "Filtered as it plays" examples all show an explicit scene,** so they differ only by action. The hero's popup and
-  the severity section show the same example (Blur, Blackout, Skip).
+- **The "Skip, blur or black it out" examples all show an explicit scene,** so they differ only by action.
 - **The scenes are licensed photos of snowy forests** (`public/scenes/`), cold to suit the black page:
   - `hero.webp`: boris misevic's misty mountainside, https://unsplash.com/photos/eJUFB9jye3M, in black and white (its
     colours are split-toned, yellow in the fog and blue in the trees, so no single correction makes it neutral);
@@ -135,7 +133,7 @@ names, same sizes), then `bash shots/render.sh` again, for the store images and 
   Paid features or perks would need a merchant of record (Polar, Paddle) instead of plain Stripe.
 - **The message, in this order:** PureStream censors sexual content, automatically, by the viewer's own settings
   (described as that everywhere, never as working only from other viewers' reports, since the viewer reports too);
-  adding your own censors (reporting) comes second, as the only steps on the page, saying what to do (mark the start,
+  then viewers keeping it right; then adding your own censors (reporting), the only steps on the page, saying what to do (mark the start,
   mark the end, choose the severity), never the keys, which are only shortcuts. Never claim it filters every title
   (only reported scenes are), and never make it sound as if viewers must report before anything is filtered.
   Preparing a title before watching with others is "Just me" reporting, a line within reporting, not a section.
@@ -143,7 +141,8 @@ names, same sizes), then `bash shots/render.sh` again, for the store images and 
   (`extension/src/ui/shared/theme.ts`); the page black and white, with colour only where the product shows it (the
   severity dots, a scene on a timeline, the sites' logos). Inter as the extension uses it, Inter Tight at a medium
   weight for headings, IBM Plex Mono for timecodes, all bundled (`@fontsource`), so every system shows the same. Text on
-  the left and the product on the right, on one grid; section headings have no full stop.
+  the left and the product on the right, on one grid, except "Skip, blur or black it out", centered over its three
+  examples as in the store's second image; section headings have no full stop.
 - **Nothing runs per frame,** so the page stays smooth: the logos' strip moves by `transform` only, and there's no
   backdrop blur.
 - **Store images** use service names, never their logos (a trademark complaint risk in a store listing), a headline per
