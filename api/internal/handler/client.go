@@ -36,7 +36,7 @@ func FromOrigin(secret string, key []byte, next http.Handler) http.Handler {
 	})
 }
 
-// An IPv4 address is its own network; an IPv6 one counts by its /64, since one home connection gets a whole /64.
+// An IPv4 address is its own network; an IPv6 one counts by its /48, the most one site is usually given.
 // Anything unreadable shares one network.
 func networkOf(address string) string {
 	ip, err := netip.ParseAddr(address)
@@ -47,7 +47,7 @@ func networkOf(address string) string {
 	if ip.Is4() {
 		return ip.String()
 	}
-	prefix, err := ip.Prefix(64)
+	prefix, err := ip.Prefix(48)
 	if err != nil {
 		return ""
 	}

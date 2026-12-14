@@ -15,7 +15,7 @@ dropdown), `neverthrow`, `@wxt-dev/storage`, Vitest with jsdom. API calls use pl
 | Context                                                          | Entry                                                                           | Does                                                                                                                       |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | **Content script**, one per supported tab                        | `entrypoints/content/index.ts`, `start.ts`                                      | the watch session (find the video, read the listing, filter) and the overlay UI                                            |
-| **Background** (service worker on Chrome, event page on Firefox) | `entrypoints/background/index.ts`                                               | every API call, MAIN-world scripts in the sender's tab, persisting logs                                                    |
+| **Background** (service worker on Chrome, event page on Firefox) | `entrypoints/background/index.ts`                                               | every API call, MAIN-world scripts in the sender's tab, persisting logs, deleting the viewer's data                        |
 | **Popup**                                                        | `entrypoints/popup/main.tsx` → `ui/popup/Popup.tsx`                             | status, severity actions, the Settings view (switches, copy logs, bug link, version), "Manage scenes" and "Report a scene" |
 | **Theme page** (Chromium, an offscreen document)                 | `entrypoints/theme/main.ts`                                                     | reports the browser's light or dark theme, for the toolbar icon                                                            |
 | **MAIN world** (injected into the page)                          | scripts exported from `platforms/*.ts`, registered in `platforms/main-world.ts` | the page's own player APIs, and events that pass the page's realm checks                                                   |
@@ -51,7 +51,7 @@ src/
   url.ts               API_URL, SITE_URL and DONATE_URL, picked by build: this machine in dev builds, the deployed ones in release
 
   api/                 client.ts (fetch to the API with the reporter ID and the extension's version, FetchError), listings.ts (apiHandlers: GET_SEGMENTS, PUT_REPORTS), reporter-id.ts
-  background/          the background's own: theme-icon.ts (the toolbar icon by the browser's theme on Chromium: watchTheme, showThemeIcon: _The toolbar icon_)
+  background/          the background's own: theme-icon.ts (the toolbar icon by the browser's theme on Chromium: watchTheme, showThemeIcon: _The toolbar icon_), delete-data.ts (_Deleting the viewer's data_)
   platforms/           platform.ts (the Platform interface, readListing and helpers, PlatformErr), one adapter per site, index.ts (PLATFORMS, getPlatform), main-world.ts
   session/             session.ts (state + teardown), video-monitor.ts (polling), controller.ts (what a read means, activating), listing-rules.ts (pure rules), tab-messages.ts (the popup's requests), donation.ts (the occasional donation ask: counts titles watched, asks every TITLES_PER_ASK)
   scenes/              scene-store.ts (the episode's scenes: holds them, saves what changed), scene-rules.ts (its pure rules: what applies, the rows, every edit), segment.ts (Segment, origin), personal-reports.ts (browser storage)
@@ -286,15 +286,16 @@ saves what changed.
 
 `messaging.ts`. Every message is typed.
 
-- **`TabMessage`** is popup → tab: `OPEN_REPORT_PANEL`, `OPEN_SCENE_MANAGER`, `GET_STATUS` → `SessionStatus`.
+- **`TabMessage`** is popup → tab: `OPEN_REPORT_PANEL`, `OPEN_SCENE_MANAGER`, `GET_STATUS` → `SessionStatus`; and
+  background → tab, `FORGET_SCENES` (_Deleting the viewer's data_).
 - **`RuntimeMessage`** is everything sent with `runtime.sendMessage`, which the background **and an open popup** both
   hear: API calls and MAIN-world scripts (one message type per registry entry, so a type always carries its own
-  argument), `LOG_ENTRIES`, `STATUS_CHANGED` (tab → popup, `{ status }`) and `THEME_CHANGED` (the theme page →
-  background).
+  argument), `LOG_ENTRIES`, `STATUS_CHANGED` (tab → popup, `{ status }`), `THEME_CHANGED` (the theme page →
+  background) and `DELETE_MY_DATA` (popup → background).
 - **The content side** calls `toBackground("GET_SEGMENTS", context)` or `toMainWorld(TYPE, ...args)`, both typed from
   their registries (`apiHandlers` in `api/listings.ts`, `mainWorldScripts`); the reply comes back as a `Result`.
-- **The background router** checks MAIN-world scripts (run in the sender's tab), then `LOG_ENTRIES` and
-  `THEME_CHANGED`, then API handlers, and answers `{ ok, value } | { ok: false, error }` (`toReply`), never a rejection.
+- **The background router** checks MAIN-world scripts (run in the sender's tab), then `LOG_ENTRIES`,
+  `THEME_CHANGED` and `DELETE_MY_DATA`, then API handlers, and answers `{ ok, value } | { ok: false, error }` (`toReply`), never a rejection.
   A listener that isn't meant to answer returns `undefined`.
 - **Replies go through `sendResponse`** (`replying`): only Firefox and recent Chromium take a promise returned from the
   listener.
@@ -331,6 +332,23 @@ An update must still read what older versions stored. Reading merges over defaul
   install so far is on the first format (1.0.0 recorded `local:storageVersion` as 1; none recorded means the same).
 
 Share links are never migrated: `v: 1` stays readable forever, and a new format is `v: 2` beside it.
+
+### Deleting the viewer's data
+
+"Delete my data" (the popup's Settings, `docs/ui.md`) sends `DELETE_MY_DATA` to the background
+(`background/delete-data.ts`, with the request in `api/listings.ts`, `deleteMyData`). The deleted reports must never come
+back under the new ID, so, in order:
+
+1. **The requests already on their way answer;** any asked from now on wait.
+2. **`DELETE /reports`** removes every report the ID made (`docs/api.md`). If it fails nothing else happens, and the
+   held requests go on as before.
+3. **Every streaming tab drops its scenes unsaved** (`FORGET_SCENES`): the scene store's `discard` saves nothing
+   more, shared or personal, and the session starts afresh, fetching its scenes again once the held requests go.
+4. **The browser's storage is cleared,** local and sync (settings, "Just me" scenes, logs, the donation count, the
+   reporter ID), and the ID is forgotten (`forgetReporterId`), so the next request makes a new one.
+5. **The held requests go on,** except saves asked before the deletion finished: those are dropped.
+
+Tested in `tests/api/listings.test.ts`, `tests/api/reporter-id.test.ts` and `tests/page/delete-data.test.tsx`.
 
 ## The toolbar icon
 

@@ -1,9 +1,10 @@
 import type { Platform } from "../platforms/platform";
 import { openReportPanel, openSceneManager } from "../ui/overlay/panels";
-import { GET_STATUS, OPEN_REPORT_PANEL, OPEN_SCENE_MANAGER, replying, type TabMessage } from "../messaging";
+import { FORGET_SCENES, GET_STATUS, OPEN_REPORT_PANEL, OPEN_SCENE_MANAGER, replying, type TabMessage } from "../messaging";
 import type { Session } from "./session";
 
-// What the popup asks of this tab (TabMessage): open a panel, or the session's status.
+// What the popup asks of this tab (TabMessage): open a panel, or the session's status; and the background, to drop
+// the scenes as the viewer's data is deleted.
 export const listenForTabMessages = (session: Session, platform: Platform) => {
   browser.runtime.onMessage.addListener(
     replying((msg: TabMessage) => {
@@ -20,6 +21,12 @@ export const listenForTabMessages = (session: Session, platform: Platform) => {
         }
         case GET_STATUS:
           return session.getStatus();
+        case FORGET_SCENES: {
+          // Unsaved, then started afresh: the next check reads the title and fetches its scenes again.
+          session.activeScenes()?.discard();
+          if (session.state.phase !== "off") session.teardown();
+          return true;
+        }
       }
     }),
   );

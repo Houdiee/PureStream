@@ -1,5 +1,5 @@
-import { err, ok, ResultAsync } from "neverthrow";
-import { FetchErr, getJson, putJson } from "./client";
+import { err, ok, okAsync, ResultAsync } from "neverthrow";
+import { deleteAt, FetchErr, getJson, putJson } from "./client";
 import { normalizeTitle, type OwnReports, type Range, roundRange, type ViewingContext } from "../model";
 
 // The body of GET …/segments: community segments from everyone else's reports, plus the requester's
@@ -34,6 +34,12 @@ const inTurn = <T, E>(context: ViewingContext, request: () => ResultAsync<T, E>)
   return new ResultAsync(answered);
 };
 
+// "Delete my data" (deleteMyData): requests asked meanwhile wait for it, and a save asked before it finished is dropped,
+// so the deleted reports never come back under the viewer's new ID.
+let deleting: Promise<unknown> = Promise.resolve();
+let deletions = 0;
+const afterDeleting = <T, E>(request: () => ResultAsync<T, E>) => ResultAsync.fromSafePromise(deleting).andThen(request);
+
 // A reply of another shape (a proxy's page, an API that changed) is an error, never scenes that throw later.
 const isRange = (r: unknown) =>
   typeof r === "object" && r !== null && ["start", "end", "severity"].every((k) => typeof (r as Record<string, unknown>)[k] === "number");
@@ -52,19 +58,42 @@ const isSegmentsResponse = (body: unknown): body is SegmentsResponse => {
 
 const getSegments = (context: ViewingContext) =>
   inTurn(context, () =>
-    getJson<unknown>(`listings/${context.kind}/segments`, listingParams(context)).andThen((body) =>
-      isSegmentsResponse(body) ? ok(body) : err(FetchErr.JsonParse("not the segments reply")),
+    afterDeleting(() =>
+      getJson<unknown>(`listings/${context.kind}/segments`, listingParams(context)).andThen((body) =>
+        isSegmentsResponse(body) ? ok(body) : err(FetchErr.JsonParse("not the segments reply")),
+      ),
     ),
   );
 
 // Replaces the viewer's reports for what they're watching.
-const putReports = ({ context, reports }: { context: ViewingContext; reports: OwnReports }) =>
-  inTurn(context, () =>
-    putJson(`listings/${context.kind}/reports`, listingParams(context), {
-      upvotes: reports.upvotes.map(roundRange),
-      downvotes: reports.downvotes.map(roundRange),
-    }),
+const putReports = ({ context, reports }: { context: ViewingContext; reports: OwnReports }) => {
+  const asked = deletions;
+  return inTurn(context, () =>
+    afterDeleting(() =>
+      asked === deletions
+        ? putJson(`listings/${context.kind}/reports`, listingParams(context), {
+            upvotes: reports.upvotes.map(roundRange),
+            downvotes: reports.downvotes.map(roundRange),
+          })
+        : okAsync(undefined),
+    ),
   );
+};
+
+// Every report the viewer made, on every listing, once the requests already on their way have answered; then
+// `forget` (the browser's data, the tabs' scenes) before the requests held meanwhile go on. A failure deletes nothing
+// more and drops nothing.
+export const deleteMyData = <E>(forget: () => ResultAsync<void, E>) => {
+  const inFlight = Promise.allSettled([...queues.values()]);
+  const done = ResultAsync.fromSafePromise(inFlight)
+    .andThen(() => deleteAt("reports"))
+    .andThen(forget)
+    .map(() => {
+      deletions++;
+    });
+  deleting = Promise.resolve(done);
+  return done;
+};
 
 // Every API call the background makes for other contexts, by message type.
 export const apiHandlers = {

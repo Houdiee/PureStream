@@ -4,13 +4,25 @@ import { useTabStatus, type TabStatus } from "./useTabStatus";
 import type { OffReason } from "../../session/session";
 import { toggleCommunityReports, toggleEnabled, togglePrompts, toggleSkipPrompts, useConfig } from "./useConfig";
 import { FilterSettings } from "./FilterSettings";
-import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, ClipboardIcon, ExternalIcon, GearIcon, HeartIcon } from "../shared/icons";
+import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, ClipboardIcon, ExternalIcon, GearIcon, HeartIcon, TrashIcon } from "../shared/icons";
 import { DONATE_URL } from "../../url";
 import { getLogsText } from "../../logger";
 import { Switch } from "../shared/Switch";
-import { CARD, COPIED_MS, ICON_BUTTON, PAGE, PRIMARY_BUTTON, SCROLL, SECONDARY_BUTTON } from "../shared/theme";
+import {
+  CARD,
+  CONTROL_DANGER,
+  CONTROL_SECONDARY,
+  COPIED_MS,
+  ICON_BUTTON,
+  PAGE,
+  PRIMARY_BUTTON,
+  SCROLL,
+  SECONDARY_BUTTON,
+} from "../shared/theme";
 import { Kbd, MANAGER_KEY, REPORT_KEY } from "../shared/Kbd";
-import { OPEN_REPORT_PANEL, OPEN_SCENE_MANAGER, type TabMessage } from "../../messaging";
+import { deleteMyDataInBackground, OPEN_REPORT_PANEL, OPEN_SCENE_MANAGER, type TabMessage } from "../../messaging";
+import { toMessage } from "../../error";
+import type { FetchError } from "../../api/client";
 import { ResultAsync } from "neverthrow";
 import { sendTabMessage, writeClipboard } from "../../io";
 
@@ -86,6 +98,54 @@ const CopyLogsRow = () => {
       icon={copied ? <CheckIcon className="size-4 text-emerald-400" /> : <ClipboardIcon className="size-4" />}
       onClick={() => void copy()}
     />
+  );
+};
+
+const isFetchError = (error: unknown): error is FetchError =>
+  typeof error === "object" && error !== null && String((error as { tag?: unknown }).tag).startsWith("FetchError::");
+
+// Deletes the viewer's shared scenes on the server and everything PureStream keeps in this browser
+// (background/delete-data.ts). It can't be undone, so the row asks first, in its own place.
+const DeleteDataRow = () => {
+  const [step, setStep] = useState<"ask" | "confirm" | "deleting" | "deleted">("ask");
+  const [failure, setFailure] = useState<string | null>(null);
+  const cancel = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (step === "confirm") cancel.current?.focus();
+  }, [step]);
+  const remove = async () => {
+    setStep("deleting");
+    setFailure(null);
+    const deleted = await deleteMyDataInBackground();
+    if (deleted.isErr()) {
+      setFailure(isFetchError(deleted.error) ? toMessage(deleted.error) : "Couldn't clear PureStream's data in this browser");
+      return setStep("confirm");
+    }
+    setStep("deleted");
+    setTimeout(() => setStep("ask"), COPIED_MS);
+  };
+  if (step === "ask" || step === "deleted")
+    return (
+      <ActionRow
+        label="Delete my data"
+        description={step === "deleted" ? "Deleted" : "Your shared scenes and everything PureStream keeps in this browser"}
+        icon={step === "deleted" ? <CheckIcon className="size-4 text-emerald-400" /> : <TrashIcon className="size-4" />}
+        onClick={() => setStep("confirm")}
+      />
+    );
+  return (
+    <div className="flex flex-col gap-2 px-3 py-2.5">
+      <span className="text-xs font-medium text-white">Delete everything? This can't be undone.</span>
+      {failure && <span className="text-2xs text-red-300">{failure}</span>}
+      <span className="flex justify-end gap-1.5">
+        <button ref={cancel} className={CONTROL_SECONDARY} disabled={step === "deleting"} onClick={() => setStep("ask")}>
+          Cancel
+        </button>
+        <button className={CONTROL_DANGER} disabled={step === "deleting"} onClick={() => void remove()}>
+          {step === "deleting" ? "Deleting…" : "Delete"}
+        </button>
+      </span>
+    </div>
   );
 };
 
@@ -268,6 +328,9 @@ export const Popup = () => {
             </Group>
           )}
           {saveFailed && <SaveFailed />}
+          <Group title="Privacy">
+            <DeleteDataRow />
+          </Group>
           <Group title="Help">
             <CopyLogsRow />
             <ActionRow

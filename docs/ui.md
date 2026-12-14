@@ -222,9 +222,13 @@ under it, [No] [Not sure] [Yes], with Adjust, 8 s.
   old settings, and a red line says "Couldn't save that change, so it's back as it was. Try again."
 - **"Manage scenes" and "Report a scene"** work only while active. The popup closes once the page has the request;
   if the page can't be reached it stays open with "Couldn't reach the page. Refresh it and try again."
-- **Settings**, in three groups:
+- **Settings**, in four groups:
   - **Filtering:** "Community reports"; "Check scenes for everyone" (the question); "Report skips for everyone" (the
     skip question). Each question has its own switch, and both say "for everyone" since an answer is shared.
+  - **Privacy:** "Delete my data" ("Your shared scenes and everything PureStream keeps in this browser"). It can't be
+    undone, so it asks first in its own place: "Delete everything? This can't be undone." [Cancel] [Delete], with Cancel
+    focused and Delete red (`CONTROL_DANGER`, its only use). Then it deletes (`docs/extension.md`, _Deleting the
+    viewer's data_) and reads "Deleted" for 1.5 s; a failure says why under the question.
   - **Help:** "Copy logs" copies every persisted log (`docs/extension.md`, _Debugging_), reading "Copied" for 1.5 s;
     "Report a bug" opens the repo's bug report form.
   - **About:** the version.
@@ -290,8 +294,8 @@ what they filter, and nothing reported later changes it.
 - **Greys:** `white/75` secondary, `white/55` muted, `white/35` faint.
 - **Surfaces:** `GLASS` (translucent and blurred on Chrome; opaque on Firefox, where a backdrop blur lags its UI),
   `SURFACE`, `PANEL` (top-right corner panel), `PAGE` (the popup), `CARD`.
-- **Controls:** `CONTROL` (28 px), `CONTROL_PRIMARY` (white), `CONTROL_SECONDARY`, `ICON_BUTTON` (`ICON_BUTTON_BASE` for
-  one with its own hover colour), the popup's large `PRIMARY_BUTTON` / `SECONDARY_BUTTON`. **Selection is a fill
+- **Controls:** `CONTROL` (28 px), `CONTROL_PRIMARY` (white), `CONTROL_SECONDARY`, `CONTROL_DANGER` (red, only for
+  what can't be undone), `ICON_BUTTON`, the popup's large `PRIMARY_BUTTON` / `SECONDARY_BUTTON`. **Selection is a fill
   (`OPTION_ON`), focus is a ring** (one `:focus-visible` outline in the stylesheets).
 - **Colour:** white is the accent; success `emerald-400`, warning `amber-300`, danger `red-400`. **Red means delete or
   danger only** (one exception: the REC indicator). Severity dots yellow-300, orange-500, red-500.

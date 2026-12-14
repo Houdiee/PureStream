@@ -132,6 +132,23 @@ func (repo *ReportRepository) ReplaceOwnReports(ctx context.Context, reporterHas
 	return tx.Commit()
 }
 
+// Deletes every report the reporter made, on every listing: "Delete my data" in the extension. Under the same lock as
+// a save, so one in flight can't put rows back after it.
+func (repo *ReportRepository) DeleteReporter(ctx context.Context, reporterHash string) error {
+	tx, err := repo.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if _, err := tx.ExecContext(ctx, `SELECT pg_advisory_xact_lock(hashtextextended($1, 0))`, reporterHash); err != nil {
+		return err
+	}
+	if _, err := tx.ExecContext(ctx, `DELETE FROM reports WHERE reporter_hash = $1`, reporterHash); err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+
 // Whether a save adds any report (rather than only keeping or removing).
 func adding(wanted map[vote]int) bool {
 	for _, n := range wanted {

@@ -16,3 +16,8 @@ const load = () =>
 let pending: ResultAsync<string, unknown> | null = null;
 
 export const getReporterId = (): ResultAsync<string, unknown> => (pending ??= load().orTee(() => (pending = null)));
+
+// After "Delete my data" removed it from storage.
+export const forgetReporterId = () => {
+  pending = null;
+};

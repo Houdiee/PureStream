@@ -12,6 +12,8 @@ Go 1.26, `net/http` (method + path-pattern `ServeMux`), `database/sql` with `pgx
 (JSON to stdout, with source), goose for migrations. Setup and the checks are in `AGENTS.md`, _Setup and checks_; the
 end-to-end test and the tuning harness in `docs/testing.md`, _Commands_.
 
+- **It's public:** anyone may call it within its rate limits, and the scenes it serves are open data (CC BY 4.0, the
+  README's _License_).
 - **It holds only reports and the hashed reporter IDs on them,** plus each network's count of new reporters for the
   day. A viewer's own reports are just their rows for what they're watching. It calls no outside services.
 - **Its environment:** `.env.local` is optional (`godotenv` loads it for local dev; production uses the environment):
@@ -40,7 +42,7 @@ unit-tested.
 
 ## Requests
 
-Every `/listings/…` route requires two headers:
+Every route but `/health` requires two headers:
 
 - **`X-Reporter-Id`:** an anonymous lowercase UUID the extension makes once. It works like a password, so only its
   sha256 (`report.HashReporterID`) is stored, in `reporter_hash`, and it's never returned. Missing or malformed: 400.
@@ -82,6 +84,12 @@ Body `{ "upvotes": [{ "start": 15, "end": 30, "severity": 1 }], "downvotes": [..
   deleted and new ones inserted with this listing. So saving from another site never relabels a report.
 - **Saves for one reporter run one at a time** (an advisory lock on the hash), so two tabs can't both insert.
 
+### `DELETE /reports`
+
+Deletes every report the requester made, on every listing ("Delete my data" in the extension), under the same
+per-reporter lock as a save, and answers 204. Whose reports go comes only from the `X-Reporter-Id` header, hashed:
+there's no way to name another reporter, so only the holder of an ID can delete its reports.
+
 ### `GET /health`
 
 200 while the database answers a ping within 2 s, and 503 otherwise: the host's health check.
@@ -96,8 +104,8 @@ Body `{ "upvotes": [{ "start": 15, "end": 30, "severity": 1 }], "downvotes": [..
   - A reporter's first save that adds reports counts against its network for the day, and past 5 it's refused with a
     429 ("Too many new reporters from your network today. Try again tomorrow"). A reporter already known is never
     refused.
-  - The network is the visitor's IPv4 address, or its IPv6 /64 (one home's), kept only as an HMAC under the origin
-    secret, in `new_reporters` with that day's count; older days' rows go as new ones are written.
+  - The network is the visitor's IPv4 address, or its IPv6 /48 (the most one site is usually given), kept only as an
+    HMAC under the origin secret, in `new_reporters` with that day's count; older days' rows go as new ones are written.
   - In production Cloudflare passes the visitor's address in `CF-Connecting-IP`, and a Cloudflare rule adds
     `X-Origin-Secret` to every request: the API refuses (403) any request without it but `/health`, which the host
     calls directly, since anyone reaching the server another way could set the visitor header to anything. In
@@ -196,8 +204,8 @@ The reports are the project's lasting value. Railway keeps them (Pro plan, the P
 
 The extension and the API share no code. **Change both sides in the same piece of work.**
 
-- **Checked on both sides:** example requests and replies (`cmd/api/testdata/contract.json`), and the headers every
-  request carries. The extension sends exactly those requests (`extension/tests/api/listings.test.ts`) and the API
+- **Checked on both sides:** example requests and replies (`cmd/api/testdata/contract.json`), "Delete my data"'s
+  request, and the headers every request carries. The extension sends exactly those requests (`extension/tests/api/listings.test.ts`) and the API
   answers them with those replies (`cmd/api/api_test.go`). The rule for generic episode titles, written in both, is
   checked on both sides on the examples in `episode-titles.json` beside it.
 - **The contract only grows.** Installed extensions update on their browsers' schedule, so the API keeps

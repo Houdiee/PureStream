@@ -43,6 +43,7 @@ func routes(reportHandler *handler.ReportHandler, db *sql.DB) *http.ServeMux {
 	mux := http.NewServeMux()
 	mux.HandleFunc("PUT /listings/{kind}/reports", reportHandler.PutReports)
 	mux.HandleFunc("GET /listings/{kind}/segments", reportHandler.GetSegments)
+	mux.HandleFunc("DELETE /reports", reportHandler.DeleteReports)
 	// Healthy only while the database answers: a deploy that can't reach it fails its health check, and the server
 	// it was to replace keeps serving.
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {

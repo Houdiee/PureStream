@@ -67,6 +67,9 @@ advertising.
 
 - **Your shared scenes,** for any title: open the scene manager while it plays (Alt+M) and delete
   them, or take back a flag. The server removes them.
+- **Everything at once:** "Delete my data" in the popup's Settings deletes every scene you shared from the server,
+  then everything PureStream keeps in your browser: your settings, "Just me" scenes, logs, the donation count and your
+  anonymous ID (a new one is made next time).
 - **Everything in your browser:** uninstall the extension.
 
 ## Filtering is best effort

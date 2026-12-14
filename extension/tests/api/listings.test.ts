@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { apiHandlers } from "../../src/api/listings";
+import { okAsync } from "neverthrow";
+import { apiHandlers, deleteMyData } from "../../src/api/listings";
 import type { OwnReports, ViewingContext } from "../../src/model";
 
 // The requests the API's end-to-end test sends and the replies it checks (api/cmd/api/api_test.go), so the
@@ -12,7 +13,8 @@ type Example = {
   get: { path: string; reply: { segments: unknown[]; own: OwnReports } };
 };
 // `headers`: what every request carries, with example values.
-const contract: { headers: Record<string, string>; examples: Record<string, Example> } = JSON.parse(
+// `deleteAll`: "Delete my data".
+const contract: { headers: Record<string, string>; deleteAll: { path: string }; examples: Record<string, Example> } = JSON.parse(
   readFileSync(new URL("../../../api/cmd/api/testdata/contract.json", import.meta.url), "utf8"),
 );
 // The forms the API accepts (api/internal/report/report.go): a lowercase UUID, and a manifest version.
@@ -86,6 +88,51 @@ it.each([
   answerSave();
   expect((await saved).isOk() && (await fetched).isOk()).toBe(true);
   expect(order).toEqual(["PUT", "GET"]);
+});
+
+describe("deleting the viewer's data", () => {
+  const { context, reports } = Object.values(contract.examples)[0]!;
+  // Every request in order; the DELETE answers when `answer` is called, with `status`.
+  const held = (status: number) => {
+    const order: string[] = [];
+    let answer = () => {};
+    vi.stubGlobal("fetch", async (url: URL, init: RequestInit) => {
+      const method = init.method ?? "GET";
+      order.push(method === "DELETE" ? `DELETE ${url.pathname}` : method);
+      expectHeaders(init);
+      if (method === "DELETE") await new Promise<void>((resolve) => (answer = resolve));
+      if (method === "GET") return Response.json({ segments: [], own: { upvotes: [], downvotes: [] } });
+      return new Response(null, { status: method === "DELETE" ? status : 204 });
+    });
+    return { order, answer: () => answer() };
+  };
+  const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+  it("deletes everything with the contract's request, then forgets, then lets a held fetch go; a save asked meanwhile is dropped", async () => {
+    const { order, answer } = held(204);
+    const deleted = deleteMyData(() => okAsync(void order.push("forget")));
+    await tick();
+    const saved = apiHandlers.PUT_REPORTS({ context, reports });
+    const fetched = apiHandlers.GET_SEGMENTS(context);
+    await tick();
+    answer();
+    expect((await deleted).isOk() && (await saved).isOk() && (await fetched).isOk()).toBe(true);
+    expect(order).toEqual([`DELETE ${contract.deleteAll.path}`, "forget", "GET"]);
+  });
+
+  it("drops nothing when the server refuses: the save asked meanwhile still goes", async () => {
+    const { order, answer } = held(500);
+    const forget = vi.fn(() => okAsync(undefined));
+    const deleted = deleteMyData(forget);
+    await tick();
+    const saved = apiHandlers.PUT_REPORTS({ context, reports });
+    await tick();
+    answer();
+    expect((await deleted).isErr()).toBe(true);
+    expect((await saved).isOk()).toBe(true);
+    expect(forget).not.toHaveBeenCalled();
+    expect(order).toEqual([`DELETE ${contract.deleteAll.path}`, "PUT"]);
+  });
 });
 
 it("takes a reply of another shape as an error, never as scenes", async () => {

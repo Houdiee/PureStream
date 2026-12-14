@@ -3,13 +3,15 @@ import type { ApiHandlers } from "./api/listings";
 import type { MainWorldScripts } from "./platforms/main-world";
 import type { LogEntry } from "./logger";
 import type { SessionStatus } from "./session/session";
-import { FetchErr } from "./api/client";
+import { FetchErr, type FetchError } from "./api/client";
 import { sendMessage } from "./io";
 
 // Popup → tab.
 export const OPEN_REPORT_PANEL = "OPEN_REPORT_PANEL";
 export const OPEN_SCENE_MANAGER = "OPEN_SCENE_MANAGER";
 export const GET_STATUS = "GET_STATUS";
+// Background → tab: "Delete my data" is under way; drop the scenes unsaved.
+export const FORGET_SCENES = "FORGET_SCENES";
 // Tab → popup, on every status change; carries `status` at the top level.
 export const STATUS_CHANGED = "STATUS_CHANGED";
 
@@ -24,6 +26,8 @@ export const FORCE_HOVER = "FORCE_HOVER";
 
 // Any context → background: log entries to persist.
 export const LOG_ENTRIES = "LOG_ENTRIES";
+// Popup → background: "Delete my data".
+export const DELETE_MY_DATA = "DELETE_MY_DATA";
 // The theme page (Chromium) → background: whether the browser's theme is dark, at its start and on every change.
 export const THEME_CHANGED = "THEME_CHANGED";
 
@@ -37,14 +41,15 @@ export type MainWorldMessage<K extends keyof MainWorldScripts = keyof MainWorldS
 }[K];
 
 // Popup → tab.
-export type TabMessage = { type: typeof OPEN_REPORT_PANEL | typeof OPEN_SCENE_MANAGER | typeof GET_STATUS };
+export type TabMessage = { type: typeof OPEN_REPORT_PANEL | typeof OPEN_SCENE_MANAGER | typeof GET_STATUS | typeof FORGET_SCENES };
 // Everything sent with runtime.sendMessage: the background and an open popup both hear it.
 export type RuntimeMessage =
   | ApiMessage
   | MainWorldMessage
   | { type: typeof LOG_ENTRIES; arg: LogEntry[] }
   | { type: typeof STATUS_CHANGED; status: SessionStatus }
-  | { type: typeof THEME_CHANGED; dark: boolean };
+  | { type: typeof THEME_CHANGED; dark: boolean }
+  | { type: typeof DELETE_MY_DATA };
 
 // The background's answer to an API call or a MAIN-world script: its Result, made serializable.
 type Reply<T, E> = { ok: true; value: T } | { ok: false; error: E };
@@ -79,6 +84,12 @@ export const toBackground = <K extends keyof ApiArgs>(type: K, arg: ApiArgs[K]) 
   sendMessage({ type, arg } satisfies ApiMessage<K> as ApiMessage)
     .mapErr(FetchErr.Network)
     .andThen((reply) => fromReply(reply as Reply<ApiValue<K>, ApiFailure<K>> | undefined, FetchErr.Network("no reply")));
+
+// Asks the background to delete the viewer's data (background/delete-data.ts).
+export const deleteMyDataInBackground = () =>
+  sendMessage({ type: DELETE_MY_DATA })
+    .mapErr(FetchErr.Network)
+    .andThen((reply) => fromReply(reply as Reply<void, FetchError | unknown> | undefined, FetchErr.Network("no reply")));
 
 // Runs a MAIN-world script in this tab, through the background; argument and result types follow
 // from the script.

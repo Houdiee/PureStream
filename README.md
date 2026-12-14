@@ -70,5 +70,10 @@ Before a pull request, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE): free for personal and other non-commercial use, changes and sharing; no
-commercial use.
+The code: [PolyForm Noncommercial 1.0.0](LICENSE): free for personal and other non-commercial use, changes and sharing;
+no commercial use.
+
+The data: the scenes PureStream's API serves (`https://api.purestream.dev/`, its requests in
+[`docs/api.md`](docs/api.md)) are open data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): use them for
+anything, commercial use included, crediting PureStream. Anyone may call the API within its rate limits. Report only
+scenes you watched: reports from scripts or made up may be removed.

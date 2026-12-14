@@ -285,6 +285,24 @@ func TestAPI(t *testing.T) {
 		check(t, "both sites' sets", "netflix title 3, primevideo elsewhere", stored(renamer, "renamed"))
 	})
 
+	// Whose reports go is the ID's, from its header: the server holds only hashes, so only that ID's holder can.
+	t.Run("deleting a reporter's data removes only their reports, on every listing", func(t *testing.T) {
+		const leaving = "dddddddd-0000-4000-8000-000000000021"
+		staying := show("netflix", "Leaving", 1, 1, "")
+		check(t, "a show", 204, a.put(leaving, "show", staying, up(r100)))
+		check(t, "a movie", 204, a.put(leaving, "movie", movie("primevideo", "Leaving"), up(r100)))
+		check(t, "someone else, on the same show", 204, a.put(reporterB, "show", staying, up(r100)))
+		status, _ := a.do(http.MethodDelete, "eeeeeeee-0000-4000-8000-000000000022", "/reports", "")
+		check(t, "a stranger deletes their own, none", 204, status)
+		check(t, "which leaves theirs alone", "netflix, primevideo", stored(leaving, "leaving"))
+		status, _ = a.do(http.MethodDelete, leaving, "/reports", "")
+		check(t, "deleted", 204, status)
+		check(t, "none of theirs is left", "", stored(leaving, "leaving"))
+		check(t, "the other reporter's stays", "netflix", stored(reporterB, "leaving"))
+		status, _ = a.do(http.MethodDelete, "", "/reports", "")
+		check(t, "without an ID", 400, status)
+	})
+
 	t.Run("a day's titles count an episode once per site", func(t *testing.T) {
 		const spree = "99999999-0000-4000-8000-000000000011"
 		check(t, "an episode on Netflix", 204, a.put(spree, "show", show("netflix", "Twice", 1, 1, ""), up(r100)))
@@ -380,8 +398,10 @@ func TestAPI(t *testing.T) {
 		}
 		var contract struct {
 			// What the extension sends on every request, with example values.
-			Headers  map[string]string
-			Examples map[string]struct {
+			Headers map[string]string
+			// "Delete my data".
+			DeleteAll struct{ Path string }
+			Examples  map[string]struct {
 				Put struct {
 					Path string
 					Body json.RawMessage
@@ -401,6 +421,12 @@ func TestAPI(t *testing.T) {
 			status, reply := a.send(http.MethodGet, e.Get.Path, "", contract.Headers)
 			check(t, name+": read", 200, status)
 			check(t, name+": the reply", canonical(t, e.Get.Reply), canonical(t, []byte(reply)))
+		}
+		status, _ := a.send(http.MethodDelete, contract.DeleteAll.Path, "", contract.Headers)
+		check(t, "every report deleted", 204, status)
+		for name, e := range contract.Examples {
+			_, reply := a.send(http.MethodGet, e.Get.Path, "", contract.Headers)
+			check(t, name+": none left", response(nil), reply)
 		}
 	})
 

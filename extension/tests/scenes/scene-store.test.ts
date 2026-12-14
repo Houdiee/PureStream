@@ -191,6 +191,19 @@ describe("saving", () => {
     expect(toBackground.mock.lastCall?.[0]).toBe("PUT_REPORTS");
   });
 
+  it("saves nothing once discarded (Delete my data), not even a change waiting to go", async () => {
+    vi.useFakeTimers();
+    const scenes = make([r(100, 140, 2), r(300, 320, 1)]);
+    scenes.downvote(r(100, 140, 2));
+    scenes.discard();
+    expect(scenes.downvote(r(300, 320, 1))).toBe(false);
+    expect(scenes.setFiltered(firstOf(scenes.rows()).key, false)).toBe(false);
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(await scenes.flush()).toBe(true);
+    expect(toBackground).not.toHaveBeenCalled();
+    expect(savePersonalReports).not.toHaveBeenCalled();
+  });
+
   it("keeps a failed save pending, so the next flush sends it again", async () => {
     toBackground.mockReturnValueOnce(errAsync({ tag: "FetchError::Network", cause: "offline" }));
     const scenes = make([r(100, 140, 2)]);

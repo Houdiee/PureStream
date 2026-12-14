@@ -1,6 +1,7 @@
 import { ResultAsync } from "neverthrow";
 import { apiHandlers } from "../../api/listings";
 import {
+  DELETE_MY_DATA,
   LOG_ENTRIES,
   THEME_CHANGED,
   replying,
@@ -13,6 +14,7 @@ import {
 import { mainWorldScripts } from "../../platforms/main-world";
 import { clearLogs, createLogger, markBackgroundContext, persistRelayedLogEntries } from "../../logger";
 import { showThemeIcon, watchTheme } from "../../background/theme-icon";
+import { deleteViewerData } from "../../background/delete-data";
 
 const log = createLogger("background");
 
@@ -57,6 +59,7 @@ export default defineBackground(() => {
       }
       if (msg.type === LOG_ENTRIES) return persistRelayedLogEntries(msg.arg);
       if (msg.type === THEME_CHANGED) return void showThemeIcon(msg.dark);
+      if (msg.type === DELETE_MY_DATA) return toReply(deleteViewerData());
       if (isApi(msg)) return toReply(callApi(msg.type, msg.arg));
     }),
   );

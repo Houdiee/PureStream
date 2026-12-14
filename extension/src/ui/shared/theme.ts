@@ -31,6 +31,8 @@ export const SECONDARY_BUTTON =
 // Controls inside a panel or toast: one height, one radius, one text size.
 export const CONTROL = "h-7 rounded-md text-xs transition-colors";
 export const CONTROL_PRIMARY = `${CONTROL} bg-white px-3 font-medium text-neutral-900 hover:bg-white/90 disabled:pointer-events-none disabled:bg-white/10 disabled:text-white/35`;
+// Only for what can't be undone ("Delete my data").
+export const CONTROL_DANGER = `${CONTROL} bg-red-500 px-3 font-medium text-white hover:bg-red-500/85 disabled:pointer-events-none disabled:opacity-40`;
 export const CONTROL_SECONDARY = `${CONTROL} bg-white/[0.07] px-2.5 text-white/75 hover:bg-white/15 hover:text-white disabled:pointer-events-none disabled:opacity-40`;
 
 // A choice in a set (severity, who it's for): the chosen one is filled.

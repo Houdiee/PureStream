@@ -46,7 +46,10 @@ export const createSceneStore = (context: ViewingContext, community: Range[], ow
   let saving = Promise.resolve(true);
   // The "Couldn't save" toast: a later failure replaces it, a success closes it.
   let failedToast: string | null = null;
+  // The viewer's data was deleted: nothing here is saved again, shared or personal.
+  let discarded = false;
   const save = (): Promise<boolean> => {
+    if (discarded) return saving;
     clearTimeout(saveTimer);
     saveTimer = undefined;
     pending = false;
@@ -76,6 +79,7 @@ export const createSceneStore = (context: ViewingContext, community: Range[], ow
 
   // Whether the edit was made: one that would take the viewer's shared reports past the API's limit isn't.
   const apply = ({ state: next, changed }: Edit): boolean => {
+    if (discarded) return false;
     if (!changed.shared && !changed.personal) return true;
     const shared = (s: SceneState) => s.shared.upvotes.length + s.shared.downvotes.length;
     if (changed.shared && shared(next) > MAX_OWN_REPORTS && shared(next) > shared(state)) {
@@ -132,6 +136,12 @@ export const createSceneStore = (context: ViewingContext, community: Range[], ow
     // Whether it was made (see apply).
     upvote: (segment: Range, options?: { replaces?: { key: string }; personal?: boolean }) => apply(upvote(state, segment, options)),
     downvote: (segment: Range) => apply(downvote(state, segment)),
+    // "Delete my data": drops what isn't saved yet, and saves nothing from here on.
+    discard: () => {
+      discarded = true;
+      clearTimeout(saveTimer);
+      pending = false;
+    },
     // Saves a pending change now; resolves to whether everything so far was saved.
     flush: (): Promise<boolean> => (pending ? save() : saving),
   };

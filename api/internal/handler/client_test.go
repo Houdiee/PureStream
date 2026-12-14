@@ -8,11 +8,11 @@ import (
 
 func TestNetworkOf(t *testing.T) {
 	cases := map[string]string{
-		"203.0.113.7":                  "203.0.113.7",
-		"::ffff:203.0.113.7":           "203.0.113.7",
-		"2001:db8:aa:bb:1:2:3:4":       "2001:db8:aa:bb::/64",
-		"2001:db8:aa:bb:ffff:ffff::99": "2001:db8:aa:bb::/64",
-		"not an address":               "",
+		"203.0.113.7":               "203.0.113.7",
+		"::ffff:203.0.113.7":        "203.0.113.7",
+		"2001:db8:aa:bb:1:2:3:4":    "2001:db8:aa::/48",
+		"2001:db8:aa:ffff:ffff::99": "2001:db8:aa::/48",
+		"not an address":            "",
 	}
 	for address, want := range cases {
 		if got := networkOf(address); got != want {
@@ -54,10 +54,10 @@ func TestFromOrigin(t *testing.T) {
 		t.Errorf("the health check without the secret: %d, want 200 (Railway calls it directly)", status)
 	}
 	_, one := throughOrigin(secret, request(path, secret, "2001:db8:aa:bb::1"))
-	_, sameHome := throughOrigin(secret, request(path, secret, "2001:db8:aa:bb::2"))
-	_, another := throughOrigin(secret, request(path, secret, "2001:db8:aa:cc::1"))
-	if one != sameHome || one == another {
-		t.Errorf("one IPv6 home is one network, another home another: %q %q %q", one, sameHome, another)
+	_, sameSite := throughOrigin(secret, request(path, secret, "2001:db8:aa:cc::1"))
+	_, another := throughOrigin(secret, request(path, secret, "2001:db8:ab:bb::1"))
+	if one != sameSite || one == another {
+		t.Errorf("one IPv6 /48 is one network, another /48 another: %q %q %q", one, sameSite, another)
 	}
 	// In development, without a secret, the connection's own address counts and the header is ignored.
 	_, forged := throughOrigin("", request(path, "", "198.51.100.1"))

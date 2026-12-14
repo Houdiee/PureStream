@@ -64,13 +64,9 @@ The project's standing rules, for anyone changing it, coding agents included. Th
   store listings' privacy policy) says exactly what's stored, received and kept in the browser: change it with any
   change to that, and to Firefox's `data_collection_permissions` (`extension/wxt.config.ts`).
 - **Publishing needs no consent screen in the extension:** sharing reports is its stated purpose (Chrome), and Firefox's
-  install prompt asks from the manifest (Firefox 140 or later). Deleting is per episode in the scene manager.
-- **Don't over-weight abuse.** Reporters are anonymous and every ID is one vote; don't gate features on accounts. There's
-  no moderation either: the safeguards are in how reports are counted (the floor of people needed, and the downvote
-  bar), never in manual review, since the goal is every show and movie, far more than anyone could moderate. Don't
-  assume trolls work on most episodes all the time: a constant that wins only because the harness's troll worlds
-  outnumber its clean ones isn't a win.
-- **Endpoints are scoped to a listing:** `/listings/{kind}/…`, the rest of the listing in the query.
+  install prompt asks from the manifest (Firefox 140 or later). Deleting is per episode in the scene manager, or everything at once with "Delete my data" in the popup's Settings.
+- **Endpoints are scoped to a listing:** `/listings/{kind}/…`, the rest of the listing in the query. The one exception is
+  `DELETE /reports`, all of the requester's reports at once.
 
 **Code**
 
@@ -164,7 +160,8 @@ scene").
 ```
 AGENTS.md            this file
 README.md            for people visiting the repo: what PureStream is, where it works, install, develop
-LICENSE              PolyForm Noncommercial 1.0.0: personal and other non-commercial use, changes and sharing; no commercial use
+LICENSE              PolyForm Noncommercial 1.0.0 for the code: personal and other non-commercial use, changes and sharing; no
+                     commercial use. The scenes the API serves are open data, CC BY 4.0 (README, _License_)
 PRIVACY.md           the privacy policy the store listings link to
 SECURITY.md          how to report a vulnerability privately
 CONTRIBUTING.md      for contributors: issues first, the docs, the checks
@@ -255,7 +252,8 @@ extension version still installed (`docs/api.md`, _The contract with the extensi
 3. **Its settings** are in the GitHub environment `stores` (add a required reviewer there to approve each upload): the
    secrets `CHROME_SERVICE_ACCOUNT_KEY` (a Google Cloud service account's JSON key, with the Chrome Web Store API turned
    on and the account added to the publisher in the developer dashboard), `FIREFOX_JWT_ISSUER` and `FIREFOX_JWT_SECRET`
-   (addons.mozilla.org's API keys), and the variables `CHROME_EXTENSION_ID` and `CHROME_PUBLISHER_ID`.
+   (addons.mozilla.org's API keys), and `CHROME_PUBLISHER_ID` (a variable or a secret). Both extension IDs are public and
+   in the workflow itself.
 4. **The stores** review each upload: the Chrome Web Store publishes it once approved, addons.mozilla.org signs it
    after its automated review. The listing text and images in `store/` are pasted by hand. Browsers then update on
    their own schedule.

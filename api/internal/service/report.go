@@ -21,6 +21,10 @@ func (s *ReportService) ReplaceOwnReports(ctx context.Context, reporterHash, ext
 	return s.reportRepo.ReplaceOwnReports(ctx, reporterHash, extensionVersion, network, viewing, own.Normalize())
 }
 
+func (s *ReportService) DeleteReporter(ctx context.Context, reporterHash string) error {
+	return s.reportRepo.DeleteReporter(ctx, reporterHash)
+}
+
 // The body of GET …/segments.
 type SegmentsResponse struct {
 	// Community segments from everyone else's reports.

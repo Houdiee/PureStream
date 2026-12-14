@@ -93,6 +93,26 @@ func (h *ReportHandler) PutReports(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
+// DELETE /reports: every report the requester made, on every listing.
+func (h *ReportHandler) DeleteReports(w http.ResponseWriter, r *http.Request) {
+	reporterHash, err := parseReporterHash(r)
+	if err == nil {
+		_, err = parseExtensionVersion(r)
+	}
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	ctx, cancel := context.WithTimeout(r.Context(), databaseTimeout)
+	defer cancel()
+	if err := h.service.DeleteReporter(ctx, reporterHash); err != nil {
+		slog.Error("Failed to delete a reporter's reports", "error", err)
+		http.Error(w, "Internal server error", http.StatusInternalServerError)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
 func (h *ReportHandler) GetSegments(w http.ResponseWriter, r *http.Request) {
 	req, ok := parseRequest(w, r)
 	if !ok {

@@ -34,7 +34,7 @@ const rejected = (response: Response) =>
 
 // Tried once (the error toast offers Retry). Every request says which version sent it, so the API can tell
 // versions still installed apart, and stores it with what's saved.
-const send = (method: "GET" | "PUT", path: string, searchParams: URLSearchParams, json?: unknown) =>
+const send = (method: "GET" | "PUT" | "DELETE", path: string, searchParams: URLSearchParams, json?: unknown) =>
   getReporterId()
     .andThen((id) =>
       request(url(path, searchParams), {
@@ -56,3 +56,5 @@ export const getJson = <T>(path: string, searchParams: URLSearchParams) =>
 
 export const putJson = (path: string, searchParams: URLSearchParams, json: unknown) =>
   send("PUT", path, searchParams, json).map(() => undefined);
+
+export const deleteAt = (path: string) => send("DELETE", path, new URLSearchParams()).map(() => undefined);
