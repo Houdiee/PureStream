@@ -46,7 +46,7 @@ Viewing, switching off and editing the episode's scenes.
   many are off, then Esc and close. Sharing has no place there: it's a line at the foot.
 - **The timeline is display-only.**
 - **Rows** show severity, start–end (never a length) and a tag for what the viewer did ("Yours", "You confirmed", "Just
-  me", "Changed for you", "Flagged by you").
+  me", "Changed for you", "Flagged by you"). A scene reported at two severities by different people shows as two rows.
   - A fix or override has a revert icon: the fix and its downvote go, so the original applies again.
   - The viewer's own reported or confirmed scene has a trash icon, which keeps its downvote of the original (Undo on
     the toast): a fix, and a "No" plus a report of one's own, are the same votes, so both are offered.

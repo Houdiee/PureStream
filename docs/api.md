@@ -102,6 +102,9 @@ Body `{ "upvotes": [{ "start": 15, "end": 30, "severity": 1 }], "downvotes": [..
     `X-Origin-Secret` to every request: the API refuses (403) any request without it but `/health`, which the host
     calls directly, since anyone reaching the server another way could set the visitor header to anything. In
     development (no secret) it's the connection's own address.
+  - Viewers behind one address share the limit: a mobile carrier, a VPN or a campus puts many on one IPv4 address, so
+    once 5 new IDs came from it in a day, the next new viewer's first save is refused until the next day. Revisit with
+    real traffic.
 - **A day's listings** (`MaxListingsPerDay`, 50; `withinDailyListings` in the repository): a save that adds reports to a
   listing the reporter hasn't added to in the last 24 hours is refused with a 429 ("You've reported on 50 episodes or
   movies today. Try again tomorrow") once they've added to 50 others, counted from `created_at`, an episode once per
@@ -159,8 +162,8 @@ other). A failure stops the server and leaves the database as it was before that
   `migrations/migrations.sum`; add it. The end-to-end test runs every migration on a fresh database.
 - **A shipped migration never changes.** Production has already run it, so an edit would reach only new databases, which
   would then quietly differ. `TestMigrationsUnchanged` checks every file against `migrations.sum`, and that they're
-  numbered from 00001 with no gaps. Until the first release, a migration that was never deployed may still be edited,
-  with its line updated.
+  numbered from 00001 with no gaps. A migration not yet on `main` (never deployed) may still be edited, with its
+  line updated.
 - **`-- +goose NO TRANSACTION`** on its own line runs a file outside a transaction, for what can't run in one
   (`CREATE INDEX CONCURRENTLY`).
 - **When deploys overlap** (the new server starts, passes `/health`, then the old one stops), the old code runs for a
@@ -197,7 +200,7 @@ The extension and the API share no code. **Change both sides in the same piece o
   request carries. The extension sends exactly those requests (`extension/tests/api/listings.test.ts`) and the API
   answers them with those replies (`cmd/api/api_test.go`). The rule for generic episode titles, written in both, is
   checked on both sides on the examples in `episode-titles.json` beside it.
-- **Once released, the contract only grows.** Installed extensions update on their browsers' schedule, so the API keeps
+- **The contract only grows.** Installed extensions update on their browsers' schedule, so the API keeps
   answering every version still out there: a field or parameter is added, never renamed, removed or given a new
   meaning. A request whose shape changes keeps its old example in `contract.json` beside the new one, and both are
   tested. The version header tells versions apart, for a change that must answer them differently.
@@ -234,10 +237,3 @@ The extension and the API share no code. **Change both sides in the same piece o
 - **Validation lives on the types** (`OwnReports.Validate`; a `Listing` exists only through `listing.New`), not in
   handlers.
 - **`gofmt`** formats everything.
-
-## Known issues
-
-- Not deployed yet: production is meant to use HTTPS (the root `AGENTS.md`, _Known gaps_) and a managed Postgres.
-- **Viewers behind one address share the new-reporter limit:** a mobile carrier, a VPN or a campus puts many viewers on
-  one IPv4 address, so once 5 new IDs came from it in a day, the next new viewer's first save is refused (429) until
-  the next day. Revisit with real traffic.

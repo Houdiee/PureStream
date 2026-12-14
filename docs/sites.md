@@ -165,6 +165,8 @@ Chrome_). "In the page's world" is `pnpm run live eval '<js>' --main`.
   same time, and `getDuration` is the content's length (live). The time is unknown (nothing filtered) until the player
   answers for the video in hand: never the video's own time, which counts the ads. A failed player read retries on the
   next; a failed seek message is logged (filtering's skip check tells the viewer).
+- **Its time moves in steps of about 0.25 s,** so a scene's start is caught up to 0.25 s late there (live). Taking the
+  time from the video between Netflix's updates would close that.
 - **Its time reads a seek's target as soon as it's asked,** before the video moves, and it runs one seek at a time,
   finishing its own before ours (live).
 - **Ads:** its playback state (`getPlaybackStateBySessionId`) lists the breaks: position, length, played. On a plan with
@@ -414,8 +416,4 @@ MusicKit.getInstance().currentPlaybackTime; // the whole video's, as its on-scre
 4. New error tags go into `PlatformError` and `ERROR_MESSAGES`.
 5. Its `tests/live/sites.ts` entry, its live tests, and the checks by hand (`docs/testing.md`).
 6. Its facts and how to drive it here, under _Each site_.
-
-## Known issues
-
-- Netflix's time moves in steps of about 0.25 s, so a scene's start is caught up to 0.25 s late there (live). Taking the
-  time from the video between Netflix's updates would fix it.
+7. The website's list of sites and the README's strip of their logos (`docs/website.md`, _Conventions_).

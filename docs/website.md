@@ -154,13 +154,10 @@ names, same sizes), then `bash shots/render.sh` again, for the store images and 
   PureStream isn't affiliated with them.
 - **What the page claims must be true of the extension:** the sites in `PLATFORMS`, the severities and their
   descriptions (`SEVERITY_LABELS`), the actions, the keys.
+- **The supported sites are listed by hand,** in `index.html` and in the README's strip of their logos
+  (`docs/images/works-on.png`: the logos in `public/logos/` on a dark strip like the landing page's, 960 × 96 px with a
+  20 px radius, rendered at 2× by headless Chrome on a transparent background). Update both when a site is added.
 - **Say what the viewer gets, not how it works:** no matching rules, thresholds or fine-grained controls in the copy,
   and no reassurance about problems the page never raised.
 - **No audience claims;** the purpose is stated as it is in the root `AGENTS.md`.
 - **The privacy policy is `PRIVACY.md` on GitHub,** linked from the footer, never a copy here.
-
-## Known issues
-
-- **The supported sites are listed by hand,** in `index.html` and in the README's strip of their logos
-  (`docs/images/works-on.png`: the logos in `public/logos/` on a dark strip like the landing page's, 960 × 96 px with a
-  20 px radius, rendered at 2× by headless Chrome on a transparent background). Update both when a site is added.

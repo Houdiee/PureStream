@@ -100,6 +100,8 @@ it, so they say what someone actually saw.
   follow on within 3 s, the same toast counting up): "Did you skip a sexual scene? 10 s", answered with the severity. An answer is an upvote
   from 0.75 s before their first jump (`REACTION_S`: the scene was already showing while they reacted) to
   where they landed, extended in place by the jumps that follow on after it; its end overshoots the scene's by up to one jump. Not asked over a scene already known.
+- **"Yes" copies the shown timing,** so many "Yes" answers on a segment outvote a later correction. Accepted, because
+  "Yes" is only offered to viewers who saw the scene and accepted its bounds.
 - **"Yes" is worth keeping:** without confirmations the harness scores 0.042 ± 0.004 lower
   (_Simulation_).
 - **The skip question is worth having:** with it the harness scores 0.027 ± 0.005 higher on the
@@ -135,6 +137,8 @@ from another site never relabels it; the rest are deleted and the new ones store
    - _Why:_ a lone report counts in a quiet episode, so without a cap one report could blank a
      whole movie. It caps one report, not one person.
    - _Why cut after merging:_ touching pieces would otherwise get around the cap.
+   - _So a genuine scene longer than 10 minutes_ is filtered only for its first 10, unless someone reports the rest
+     separately, with a gap.
    - _Why cut instead of reject:_ the extension applies a change before it's saved. A rejected
      save would make every later save fail in the session. The extension's scene store applies the
      same cut, so the viewer sees what's saved.
@@ -164,6 +168,15 @@ A report applies to what a viewer is watching when:
   restart at E1), so matching numbers on another site could be a different episode. A generic
   title carries only the number, so it would "agree" on exactly those. Within one site the numbers
   are its own, so they suffice.
+- **What the rule shares, and what it misses:**
+  - a show without real episode titles shares only within its site; reading episode titles on every site that shows
+    them widens sharing;
+  - same-named works share: a remake with the same title and kind (_The Little Mermaid_, 1989 and 2023) pools with
+    the original;
+  - unlabelled cuts share (a regional edit, an unmarked extended version, the same episode cut differently on two
+    sites), with their offsets unmeasured; labelled ones ("… Extended Edition") don't;
+  - a site that names or numbers a show differently (a localized title, a different season number) keeps its own
+    reports: a miss, never a wrong episode.
 - **Platforms are kept on every report,** so offsets between sites' cuts of a title can be measured once
   data exists.
 
@@ -206,6 +219,8 @@ neighbouring values, so 0.5 would be the ordinary median.
 - _Why a little early and a little late:_ people press start after a scene has begun and stop
   after it ends. Sitting the start early recovers the seconds they miss. This trades a little more
   wrongly filtered time for less missed content; see _Choosing the trade-off_.
+- _Pieces from different people shrink:_ 100–120 and 120–140 from two people give 106–132 (one person's touching
+  pieces are merged before this, _Saving your reports_).
 - _Why hundredths of a second, not whole seconds:_ rounding added up to a second of error to every
   report and segment, and made the extension's clock disagree with the player's. The viewer still
   sees whole seconds. Against whole seconds rounded outward, measured with reporters timed
@@ -249,7 +264,9 @@ filtered ⇔ support ≥ Floor(people voting)   and   support ≥ UpvotersPerDow
 
 Surviving scenes are kept to the hundredth of a second, with zero-length results dropped, and
 sorted by start. Different severities may overlap; playback lets the highest severity win at each
-moment.
+moment. So one person can raise a scene's severity: ten people report Severity 2 and one reports 3, and in a quiet
+episode that lone report stands in its own layer, so viewers with a stricter setting for Severity 3 get that action.
+This errs towards filtering.
 The response is:
 
 ```json
@@ -431,24 +448,3 @@ On 24 held-out seeds, per viewing of a 45-minute episode:
 - Most worlds are busier than a likely episode today. At ~15 votes per episode (about 8 voters)
   the floor is always 1, downvotes rarely reach the 2:1 bar, and every constant was at its best
   value or tied with it.
-
-## Known limitations
-
-- **One person can upgrade a scene's severity:** ten people report Severity 2 and one reports 3.
-  In a quiet episode the Severity 3 report stands alone in its layer, so viewers with a stricter
-  setting for Severity 3 get that action. This errs towards filtering.
-- **Pieces from different people shrink:** 100–120 and 120–140 from two people give 106–132.
-- **"Yes" copies the shown timing:** many "Yes" answers on a segment outvote a later correction.
-  This is accepted, because "Yes" is only offered to viewers who saw the scene and accepted its
-  bounds.
-- **Genuine scenes longer than 10 minutes** are filtered only for their first 10 minutes, unless
-  someone reports the rest separately with a gap.
-- **Shows without real episode titles don't share across sites:** each site shares only with
-  itself. Reading episode titles on every site that shows them widens sharing.
-- **Same-named works share:** a remake with the same title and kind (_The Little Mermaid_, 1989 and 2023) pools with the original.
-- **Unlabelled cuts:** different cuts listed under the same title (a regional edit, an unmarked
-  extended version, the same episode cut differently on two sites) share; the offsets are
-  unmeasured. Labelled ones ("… Extended Edition") don't.
-- **Listed differently, not shared:** a site that names or numbers a show differently (Netflix's
-  Steel Ball Run S1 vs another site's S6, a localized title) keeps its own reports. A miss, never a
-  wrong episode.

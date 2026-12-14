@@ -304,7 +304,7 @@ saves what changed.
 | Key                                                                                                                             | Written by          | Holds                                                                                                                                                                                                                                                                                                                      |
 | ------------------------------------------------------------------------------------------------------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `sync:config`                                                                                                                   | the popup           | `Config`: `enabled`, `severities` (per severity `{ action, mute }`), `promptsEnabled` (the question), `skipPromptsEnabled` (the skip question; missing, it follows `promptsEnabled`, the one switch for both in 1.0.0), `communityReportsEnabled`. Defaults: on, Skip everything, no mute, both questions on, community on |
-| `sync:reporterId`                                                                                                               | the background      | the anonymous reporter UUID (a secret: never display it); sync carries it between a user's browsers                                                                                                                                                                                                                        |
+| `sync:reporterId`                                                                                                               | the background      | the anonymous reporter UUID (a secret: never display it); sync carries it between a user's browsers; a browser without sync makes a new one, and the viewer loses their shared reports                                                                                                                                     |
 | `local:debugLogs`                                                                                                               | the background only | the last 2000 log entries, cleared on every install, update or reload (in dev, every rebuild)                                                                                                                                                                                                                              |
 | `local:personalReports:show:<platform>:<title>:<season>:<episode>` / `…:movie:<title>`, the title normalized (`normalizeTitle`) | the content script  | `PersonalReports` `{ upvotes, downvotes, off, overrides, link }`; removed when empty (a link's set is kept); a show stays on its site                                                                                                                                                                                      |
 | `local:donation`                                                                                                                | the content script  | the donation ask's count (`docs/ui.md`, _Donations_)                                                                                                                                                                                                                                                                       |
@@ -318,7 +318,7 @@ saves what changed.
 
 ### Storage and updates
 
-Once released, an update must still read what older versions stored. Reading merges over defaults (`loadConfig`,
+An update must still read what older versions stored. Reading merges over defaults (`loadConfig`,
 `loadPersonalReports`), so **adding a field needs nothing**. Renaming, re-meaning or re-keying does:
 
 - **A field renamed:** read the new name, falling back to the old (`new ?? old ?? default`), and write the new. For synced
@@ -413,8 +413,3 @@ Every feature works in both builds.
 - **Everything at once:** "Copy logs" in the popup's Settings copies every persisted log. Ask the reporter for it when you
   can't reproduce something.
 - **Driving the dev Chrome** (`pnpm run live`, localhost:9222): `docs/testing.md`, _Driving the dev Chrome_.
-
-## Known issues
-
-- Losing the reporter ID (a new browser without sync) loses the viewer's shared reports.
-- A scene reported at two severities by different people shows as two rows.

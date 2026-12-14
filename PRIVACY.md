@@ -1,6 +1,6 @@
 # PureStream privacy policy
 
-Last updated 5 December 2026.
+Last updated 14 December 2026.
 
 PureStream is a browser extension that filters sexual content out of shows and movies, using scene
 reports shared by its viewers. It's run by Houdiee (https://github.com/Houdiee/PureStream).
@@ -26,8 +26,8 @@ the title, without your ID.
 
 The server sees your IP address with each request. It keeps none of them: for the current day only, it counts how
 many new anonymous IDs each network brought in, under a keyed hash of the network (never the address, and never
-linked to your ID or your reports), so one machine can't make endless IDs. The server's host may log IP addresses. PureStream's server isn't running publicly yet; this page
-will name the host when it is.
+linked to your ID or your reports), so one machine can't make endless IDs. The server runs on Railway, behind Cloudflare, which passes requests on to it: both see the IP address of each
+request, as any web host does, and may log it.
 
 ## What stays in your browser
 

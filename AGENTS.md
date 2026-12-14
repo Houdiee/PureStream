@@ -19,7 +19,8 @@ for.
   scenes is usually the wrong call.
 - **Per severity, the viewer picks an action:** Skip, Blur, Blackout or Nothing, each optionally muted.
 - **Cross-browser:** a Chromium build (MV3) on the Chrome Web Store, which Edge, Brave, Opera, Vivaldi and Arc
-  install from too, and a Firefox build (MV2). Every feature works in both.
+  install from too, and a Firefox build (MV2). Every feature works in both; Firefox is checked by hand, not every detail
+  yet (`docs/extension.md`, _Cross-browser_).
 - **Released** on the Chrome Web Store and addons.mozilla.org; the website's store buttons link to both.
 
 ## The docs
@@ -64,7 +65,9 @@ The project's standing rules, for anyone changing it, coding agents included. Th
   change to that, and to Firefox's `data_collection_permissions` (`extension/wxt.config.ts`).
 - **Publishing needs no consent screen in the extension:** sharing reports is its stated purpose (Chrome), and Firefox's
   install prompt asks from the manifest (Firefox 140 or later). Deleting is per episode in the scene manager.
-- **Don't over-weight abuse.** Reporters are anonymous and every ID is one vote; don't gate features on accounts. Don't
+- **Don't over-weight abuse.** Reporters are anonymous and every ID is one vote; don't gate features on accounts. There's
+  no moderation either: the safeguards are in how reports are counted (the floor of people needed, and the downvote
+  bar), never in manual review, since the goal is every show and movie, far more than anyone could moderate. Don't
   assume trolls work on most episodes all the time: a constant that wins only because the harness's troll worlds
   outnumber its clean ones isn't a win.
 - **Endpoints are scoped to a listing:** `/listings/{kind}/…`, the rest of the listing in the query.
@@ -79,8 +82,7 @@ The project's standing rules, for anyone changing it, coding agents included. Th
   environment (`api/.env.local` locally, the host's variables in production). The website's one secret is the donate
   checkout's Stripe restricted key: in Cloudflare's settings, or the gitignored `website/.env.local` locally, with one
   set of Stripe settings per environment and the key deciding test or live (`docs/website.md`).
-- **Data must survive updates once released.** Until the first release nothing is deployed, so a change to the schema,
-  the API's shapes or what the extension stores may reset local state. After it, the database changes only through
+- **Data must survive updates.** The database changes only through
   migrations (`docs/api.md`, _Migrations_), the extension still reads what older versions stored (`docs/extension.md`,
   _Storage and updates_), and the API keeps answering the extension versions still installed (`docs/api.md`, _The
   contract with the extension_).
@@ -96,8 +98,9 @@ The project's standing rules, for anyone changing it, coding agents included. Th
   has the history).
 - **State each fact once,** in the doc that owns it, and point to it from elsewhere. Update the affected doc in the same
   change.
-- **One shape for every doc:** a title and what it covers, then overview, layout, how it works, reference, conventions
-  and known issues, in that order, leaving out what a doc doesn't need.
+- **One shape for every doc:** a title and what it covers, then overview, layout, how it works, reference and
+  conventions, in that order, leaving out what a doc doesn't need. A limit or flaw goes beside the part it's about,
+  never in a section of its own.
 - **Readable:** short bullets led by their point in bold, tables for what's looked up, paths in backticks. "Live" marks
   a fact confirmed on a real site. Prettier formats every doc (`cd extension && pnpm run format`).
 
@@ -227,7 +230,9 @@ leave your Postgres container running.
 
 ## Releasing
 
-Only the extension has versions. The API and the website deploy from `main`; what they keep is the contract with every
+Only the extension has versions. The API and the website deploy from `main`: the API on Railway with its Postgres,
+behind Cloudflare at `https://api.purestream.dev/` (HTTPS only: the reporter ID is effectively a password); the website
+on a Cloudflare Worker at `purestream.dev` (`docs/website.md`, _Hosting_). What they keep is the contract with every
 extension version still installed (`docs/api.md`, _The contract with the extension_).
 
 1. **The version** is in `extension/package.json` (WXT puts it in the manifest): 1 to 4 numbers, no suffix, higher than
@@ -264,15 +269,3 @@ Zips built by hand land where `pnpm run dev` writes, replacing the dev build unt
 2. **A lock on the popup's settings,** so they can't be changed without it.
 3. **Follow a curator:** subscribe to a trusted person's or group's reports (the ad-block filter list model);
    precedence own → curators → community. Needs a separate **public** code, never the secret reporter ID.
-
-## Known gaps
-
-- **No accounts or moderation.** Reporters are anonymous, so the safeguards are in how reports are counted (the floor
-  of people needed, and the downvote bar), never in manual review: the goal is every show and movie, far more than
-  anyone could moderate. Rate limits are to be set at the HTTPS proxy.
-- **No production deployment.** It must use HTTPS (the reporter ID is effectively a password), and release builds of
-  the extension call `https://api.purestream.dev/`, so it must be served there. `PRIVACY.md` then names the host. The
-  website's domain is `purestream.dev` (Cloudflare), the extension's `SITE_URL` in release builds; it isn't hosted
-  there yet (`docs/website.md`).
-- **Checked live:** every site, its facts and recipes in `docs/sites.md`; fullscreen and Firefox by hand, though not
-  every Firefox detail yet (`docs/extension.md`, _Cross-browser_).
