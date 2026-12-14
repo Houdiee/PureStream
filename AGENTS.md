@@ -20,7 +20,7 @@ for.
 - **Per severity, the viewer picks an action:** Skip, Blur, Blackout or Nothing, each optionally muted.
 - **Cross-browser:** a Chromium build (MV3) on the Chrome Web Store, which Edge, Brave, Opera, Vivaldi and Arc
   install from too, and a Firefox build (MV2). Every feature works in both.
-- **Not released yet:** no production API, website or store listing (_Known gaps_).
+- **Released** on the Chrome Web Store and addons.mozilla.org; the website's store buttons link to both.
 
 ## The docs
 

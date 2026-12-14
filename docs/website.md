@@ -161,9 +161,6 @@ names, same sizes), then `bash shots/render.sh` again, for the store images and 
 
 ## Known issues
 
-- **The store links are placeholders** (`href="#"` on the `data-store` buttons: twice in `index.html`, the hero and the
-  closing band, and in `share/index.html`): put in the Chrome Web Store and addons.mozilla.org addresses
-  once the listings exist.
 - **The supported sites are listed by hand,** in `index.html` and in the README's strip of their logos
   (`docs/images/works-on.png`: the logos in `public/logos/` on a dark strip like the landing page's, 960 × 96 px with a
   20 px radius, rendered at 2× by headless Chrome on a transparent background). Update both when a site is added.
