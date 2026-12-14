@@ -2,7 +2,7 @@
 
 The text for the Chrome Web Store and addons.mozilla.org, which ask for the same. Each code block is one dashboard field: copy it as it is (one line per paragraph, so the store wraps it). The images are in `images/`, drawn by `website/shots/` (`docs/website.md`).
 
-The description is written the way the best-used extensions' are: one line saying what you get, short headings phrased as what the viewer gets with a sentence or two each, in the screenshots' order, and a short trust line at the end. It follows the website's conventions (`docs/website.md`, _Conventions_): what the viewer gets, never a claim that every title is filtered, no audience claims, and no list of the services' names (the Chrome Web Store rejected one as keyword spam): the website lists them.
+The description says what the screenshots can't: PureStream's purpose and how it works, the sites it works on (a ✓ each), the levels and actions in full, and what to know (what's filtered, privacy, cost, the source and data). It follows the website's conventions (`docs/website.md`, _Conventions_): never a claim that every title is filtered, and no audience claims. The Chrome Web Store once rejected a bare list of the services' names as keyword spam, so the list sits under a heading that says what it is, with the browsers beside it; if it's rejected again, replace the list with "Works on popular streaming sites, listed at https://purestream.dev" for that store.
 
 ## Name
 
@@ -19,26 +19,35 @@ Watch shows and movies without the sexual content: skips, blurs or blacks out se
 ## Description
 
 ```text
-Watch shows and movies without the sexual content.
+PureStream censors sexual content in shows and movies on the streaming sites you already use. It skips, blurs or blacks out each sexual scene as it plays, the way you choose, so you can watch without it.
 
-PureStream skips, blurs or blacks out sexual scenes on the streaming sites you already use, automatically, as they play. Scenes are marked by the people who watch them: every viewer helps, and the more people join, the more shows and movies are covered.
+WHY PURESTREAM
+Its goal is to take sexual content out of every show and movie. Streaming video is encrypted, so no extension can look at the picture itself. PureStream works from the scenes its viewers mark instead: where each one starts and ends, and how far it goes. A scene marked once is filtered for everyone who watches that title after, and the more people use PureStream, the more shows and movies are covered.
 
-SKIP, BLUR OR BLACK IT OUT
-Choose what happens at each of three levels, from a kiss to nudity, with the sound on or muted. Changed your mind? One tap lets the scene play.
+WORKS ON THESE STREAMING SITES
+✓ Netflix
+✓ Prime Video
+✓ Disney+
+✓ HBO Max
+✓ Paramount+
+✓ Crunchyroll
+✓ Apple TV
+In Firefox, Chrome, Edge, Brave and other Chromium browsers.
 
-KEPT ACCURATE BY VIEWERS
-After a scene, one tap says whether it was right. Skip past something nobody marked, and PureStream asks what it was. Every answer improves it for everyone.
+THREE LEVELS, YOUR RULES
+• Suggestive: kissing or innuendo
+• Revealing: underwear or implied sex
+• Explicit: nudity or sex shown
+For each level, choose Skip, Blur, Blackout or nothing, and whether to mute it. With Blur and Blackout the sound and subtitles carry on unless you mute them, so you don't lose the story.
 
-ADD YOUR OWN CENSORS
-Spotted something it missed? Mark the start and end, choose how severe it was, and share it with everyone or keep it just for you.
-
-EVERY SCENE IN ONE PLACE
-See what's coming before it plays, switch a scene off just for you, or send everything you've screened to someone with a link.
-
-Free · No account · No ads
-Your settings stay in your browser. Works in Firefox, Chrome and other Chromium browsers.
-Supported sites: https://purestream.dev
-Source code: https://github.com/Houdiee/PureStream
+GOOD TO KNOW
+• Only marked scenes are filtered: a title nobody has marked yet plays as it is until someone does.
+• A scene marked on one site counts on the others too, for the same show or movie.
+• Your own scenes apply to you straight away. "Just me" scenes never leave your browser.
+• No account or sign-in. Your settings stay in your browser; the server keeps only the scenes viewers share, under an anonymous ID it stores hashed. "Delete my data" in Settings removes it all.
+• Free, with no ads. Now and then PureStream asks if you'd like to donate; it's never required.
+• Open: the source code is on GitHub (https://github.com/Houdiee/PureStream), and the scene data is open data (CC BY 4.0).
+• More at https://purestream.dev. PureStream isn't affiliated with any streaming service.
 ```
 
 ## Category
