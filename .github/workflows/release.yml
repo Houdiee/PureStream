@@ -120,8 +120,8 @@ jobs:
           VERSION: ${{ needs.version.outputs.version }}
           KEY: ${{ secrets.CHROME_SERVICE_ACCOUNT_KEY }}
           CHROME_API_VERSION: v2
-          CHROME_EXTENSION_ID: ${{ vars.CHROME_EXTENSION_ID }}
-          CHROME_PUBLISHER_ID: ${{ vars.CHROME_PUBLISHER_ID }}
+          CHROME_EXTENSION_ID: cpfnlnbojmpdfealgokpadkinbbaknbi
+          CHROME_PUBLISHER_ID: ${{ vars.CHROME_PUBLISHER_ID || secrets.CHROME_PUBLISHER_ID }}
         run: |
           pnpm install --frozen-lockfile
           # The service account's JSON key, as Google Cloud downloads it.
